@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prabod & Sanduni | Wedding Invitation | WedLanka</title>
+  <meta name="description" content="You are cordially invited to the wedding of Prabod Kumara & Sanduni Perera on September 20, 2025 at The Grand Kandyan Ballroom, Kandy." />
+  <meta property="og:title" content="Prabod & Sanduni | Wedding Invitation" />
+  <meta property="og:description" content="Join us to celebrate our special day — September 20, 2025 at The Grand Kandyan Ballroom, Kandy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wedlanka.lk/invite/prabod-sanduni" />
+  <meta name="theme-color" content="#C9A84C" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================
+       CSS CUSTOM PROPERTIES
+    ======================================== */
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #8B6914;
+      --crimson: #7C1B2E;
+      --crimson-dark: #4A0011;
+      --ivory: #FAF6EF;
+      --ivory-dark: #F0EAE0;
+      --dark: #0F0A05;
+      --dark-surface: #1C1208;
+      --dark-mid: #2A1A0A;
+      --text-dark: #2C1810;
+      --text-medium: #6B4C30;
+      --white: #FFFFFF;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(201, 168, 76, 0.25);
+      --glow-gold: 0 0 30px rgba(201, 168, 76, 0.4);
+      --glow-crimson: 0 0 30px rgba(124, 27, 46, 0.4);
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-sinhala: 'Noto Sans Sinhala', sans-serif;
+      --font-body: 'Inter', sans-serif;
+
+      --grad-hero: linear-gradient(135deg, #0F0A05 0%, #1C0A12 50%, #0A0A1A 100%);
+      --grad-gold: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A, #C9A84C);
+      --grad-crimson: linear-gradient(135deg, #4A0011, #7C1B2E, #A0253D);
+    }
+
+    /* ========================================
+       RESET & BASE
+    ======================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    #cursor {
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+      mix-blend-mode: screen;
+    }
+    #cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(201,168,76,0.5);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s ease, width 0.2s ease, height 0.2s ease;
+    }
+
+    /* Sparkle canvas */
+    #sparkle-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 99997;
+    }
+
+    /* ========================================
+       LANGUAGE TOGGLE
+    ======================================== */
+    #lang-toggle {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 9999;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4), var(--glow-gold);
+    }
+    #lang-toggle button {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #lang-toggle button.active {
+      background: var(--grad-gold);
+      color: var(--dark);
+      border-radius: 2rem;
+    }
+    #lang-toggle button:hover:not(.active) { color: var(--gold); }
+
+    /* Back button */
+    #back-btn {
+      position: fixed;
+      top: 1.25rem;
+      left: 1.25rem;
+      z-index: 9999;
+      background: rgba(15,10,5,0.7);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      color: var(--gold);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.5rem 1.1rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.3s ease;
+    }
+    #back-btn:hover {
+      background: rgba(201,168,76,0.15);
+      box-shadow: var(--glow-gold);
+      transform: translateX(-2px);
+    }
+
+    /* ========================================
+       ENVELOPE INTRO
+    ======================================== */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--grad-hero);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #envelope-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Grain overlay on envelope screen */
+    #envelope-screen::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      perspective: 900px;
+      position: relative;
+    }
+    .envelope {
+      width: min(340px, 88vw);
+      height: min(220px, 56vw);
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    /* Envelope body */
+    .env-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #2a1505 0%, #1a0c02 100%);
+      border-radius: 6px;
+      border: 1px solid rgba(201,168,76,0.35);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 40px rgba(201,168,76,0.15);
+      overflow: hidden;
+    }
+    .env-body::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 55%;
+      background: linear-gradient(180deg, rgba(201,168,76,0.03) 0%, rgba(201,168,76,0.08) 100%);
+      clip-path: polygon(0 100%, 50% 0%, 100% 100%);
+    }
+    .env-body::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.015) 0%, transparent 60%);
+    }
+
+    /* V bottom fold */
+    .env-bottom { 
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 55%;
+      background: linear-gradient(180deg, #251205, #1a0a02);
+      clip-path: polygon(0 100%, 50% 0%, 100% 100%);
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+    /* Left fold */
+    .env-left {
+      position: absolute;
+      top: 0; left: 0;
+      width: 52%;
+      height: 100%;
+      background: linear-gradient(135deg, #1e1005, #150b03);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      border-right: 1px solid rgba(201,168,76,0.15);
+    }
+    /* Right fold */
+    .env-right {
+      position: absolute;
+      top: 0; right: 0;
+      width: 52%;
+      height: 100%;
+      background: linear-gradient(225deg, #1e1005, #150b03);
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+      border-left: 1px solid rgba(201,168,76,0.15);
+    }
+
+    /* Seal */
+    .env-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      z-index: 10;
+    }
+    .env-seal svg { width: 100%; height: 100%; }
+
+    /* Flap */
+    .env-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 55%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      z-index: 5;
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .env-flap-inner {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #2a1505, #1c0d03);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+      backface-visibility: hidden;
+    }
+    .env-flap-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #1a0b02, #120802);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform: rotateY(180deg);
+      backface-visibility: hidden;
+    }
+    .env-flap.open {
+      transform: rotateX(-180deg);
+    }
+
+    /* Letter coming out */
+    .env-letter {
+      position: absolute;
+      top: 10%;
+      left: 8%;
+      right: 8%;
+      height: 80%;
+      background: linear-gradient(160deg, #faf6ef, #f0e8d8);
+      border-radius: 4px;
+      z-index: 3;
+      transform: translateY(0);
+      transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1) 0.8s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .env-letter.rise {
+      transform: translateY(-70%);
+    }
+    .env-letter-content {
+      text-align: center;
+      padding: 0.5rem;
+    }
+    .env-letter-content .letter-names {
+      font-family: var(--font-script);
+      font-size: 1.3rem;
+      color: var(--crimson);
+      display: block;
+    }
+    .env-letter-content .letter-and {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--gold-dark);
+    }
+    .env-letter-content .letter-date {
+      font-family: var(--font-body);
+      font-size: 0.55rem;
+      color: var(--text-medium);
+      margin-top: 0.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .envelope-label {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      color: var(--gold-light);
+      letter-spacing: 0.15em;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+    .envelope-subtitle {
+      font-family: var(--font-sinhala);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+
+    #skip-btn {
+      background: transparent;
+      border: 1px solid rgba(201,168,76,0.35);
+      color: rgba(255,255,255,0.5);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+    #skip-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    /* ========================================
+       MAIN CONTENT (hidden until envelope done)
+    ======================================== */
+    #main-content {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    #main-content.visible { opacity: 1; }
+
+    /* ========================================
+       GRAIN TEXTURE OVERLAY
+    ======================================== */
+    .grain-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.5;
+    }
+
+    /* ========================================
+       HERO SECTION
+    ======================================== */
+    #hero {
+      min-height: 100dvh;
+      background: var(--grad-hero);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    /* Bokeh particles canvas */
+    #bokeh-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+    /* SVG Decorative corners */
+    .corner-deco {
+      position: absolute;
+      width: clamp(80px, 16vw, 160px);
+      height: clamp(80px, 16vw, 160px);
+      opacity: 0.55;
+      z-index: 2;
+    }
+    .corner-deco.tl { top: 1.5rem; left: 1.5rem; }
+    .corner-deco.tr { top: 1.5rem; right: 1.5rem; transform: scaleX(-1); }
+    .corner-deco.bl { bottom: 1.5rem; left: 1.5rem; transform: scaleY(-1); }
+    .corner-deco.br { bottom: 1.5rem; right: 1.5rem; transform: scale(-1,-1); }
+
+    .hero-invite-text {
+      font-family: var(--font-display);
+      font-size: clamp(0.75rem, 2vw, 0.95rem);
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      opacity: 0.85;
+    }
+    .hero-invite-sinhala {
+      font-family: var(--font-sinhala);
+      font-size: clamp(0.75rem, 2vw, 0.9rem);
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-names {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+    .hero-names .name-en {
+      font-family: var(--font-script);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      display: block;
+      animation: shimmer 4s ease-in-out infinite;
+      background-size: 200% 200%;
+    }
+    .hero-names .name-si {
+      font-family: var(--font-sinhala);
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      color: rgba(232,201,122,0.75);
+      font-weight: 300;
+      display: block;
+      margin-top: 0.3rem;
+      letter-spacing: 0.06em;
+    }
+    .hero-and {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+      margin: 0.2rem 0;
+      text-shadow: 0 0 30px rgba(201,168,76,0.6);
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Gold divider */
+    .gold-divider {
+      width: clamp(120px, 40vw, 280px);
+      height: 1px;
+      margin: 2rem auto;
+      position: relative;
+      overflow: visible;
+    }
+    .gold-divider::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--grad-gold);
+      animation: expandLine 1.5s ease forwards;
+      transform-origin: center;
+      transform: scaleX(0);
+    }
+    .gold-divider::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--gold);
+      font-size: 0.7rem;
+      background: var(--dark);
+      padding: 0 0.5rem;
+    }
+    @keyframes expandLine {
+      to { transform: scaleX(1); }
+    }
+    .gold-divider.animated::before { animation: expandLine 1.5s ease forwards; }
+
+    .hero-date {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .hero-date-si {
+      font-family: var(--font-sinhala);
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.4rem;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      z-index: 2;
+      animation: floatBounce 2s ease-in-out infinite;
+    }
+    .scroll-indicator span {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+    .scroll-arrow {
+      width: 22px;
+      height: 22px;
+      border-right: 1.5px solid rgba(201,168,76,0.5);
+      border-bottom: 1.5px solid rgba(201,168,76,0.5);
+      transform: rotate(45deg);
+    }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ========================================
+       SECTIONS COMMON
+    ======================================== */
+    section {
+      padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      text-align: center;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .section-title-si {
+      font-family: var(--font-sinhala);
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .gold-line {
+      width: 60px;
+      height: 2px;
+      background: var(--grad-gold);
+      margin: 0.8rem auto 0.5rem;
+      border-radius: 2px;
+    }
+
+    /* Scroll-reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* Glass card */
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.3), transparent 50%, rgba(201,168,76,0.1));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(201,168,76,0.12);
+    }
+
+    /* ========================================
+       CEREMONY SECTION
+    ======================================== */
+    #ceremony { background: linear-gradient(180deg, #0F0A05, #140802); }
+
+    .ceremony-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 600px) { .ceremony-grid { grid-template-columns: 1fr; } }
+
+    .ceremony-card {
+      background: rgba(201,168,76,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .ceremony-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad-gold);
+      transform: scaleX(0);
+      transition: transform 0.5s ease;
+    }
+    .ceremony-card:hover::after { transform: scaleX(1); }
+    .ceremony-card:hover { background: rgba(201,168,76,0.08); }
+
+    .ceremony-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .ceremony-label {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .ceremony-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .ceremony-name-si {
+      font-family: var(--font-sinhala);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 1rem;
+    }
+    .ceremony-time {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .ceremony-sub {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.3rem;
+    }
+
+    .nekath-box {
+      background: linear-gradient(135deg, rgba(124,27,46,0.15), rgba(201,168,76,0.08));
+      border: 1px solid rgba(201,168,76,0.25);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .nekath-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .nekath-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .nekath-text {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+    .nekath-text-si {
+      font-family: var(--font-sinhala);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.3rem;
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       COUNTDOWN SECTION
+    ======================================== */
+    #countdown { background: linear-gradient(135deg, #0A0A1A 0%, #1C0A12 50%, #0F0A05 100%); }
+
+    .countdown-grid {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .countdown-box {
+      min-width: 90px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .countdown-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--grad-gold);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .countdown-box:hover::before { opacity: 0.04; }
+    .countdown-box:hover {
+      border-color: rgba(201,168,76,0.5);
+      box-shadow: 0 0 25px rgba(201,168,76,0.15);
+      transform: scale(1.04);
+    }
+    .countdown-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      font-weight: 700;
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      line-height: 1;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .countdown-num.tick { transform: scale(1.15); }
+    .countdown-label {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 0.5rem;
+      display: block;
+    }
+    #married-msg {
+      display: none;
+      text-align: center;
+    }
+    #married-msg .married-text {
+      font-family: var(--font-script);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ========================================
+       VENUE SECTION
+    ======================================== */
+    #venue { background: linear-gradient(180deg, #0F0A05, #0A0A1A); }
+
+    .venue-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 700px) { .venue-content { grid-template-columns: 1fr; } }
+
+    .venue-info .venue-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+    .venue-info .venue-name-si {
+      font-family: var(--font-sinhala);
+      font-size: 1rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 1.5rem;
+    }
+    .venue-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .venue-detail-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .venue-detail-text {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+    .venue-detail-text strong {
+      display: block;
+      color: var(--gold-light);
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.1rem;
+    }
+
+    .directions-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      background: var(--grad-gold);
+      color: var(--dark);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(201,168,76,0.35);
+    }
+    .directions-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(201,168,76,0.5);
+    }
+
+    .map-container {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.2);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.08);
+      height: 280px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: saturate(0.7) contrast(1.1);
+    }
+
+    /* ========================================
+       GALLERY SECTION
+    ======================================== */
+    #gallery { background: linear-gradient(180deg, #0A0A1A, #1C0A12); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 500px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      background: linear-gradient(135deg, #1a0d05, #0d0822);
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    }
+    .gallery-item:hover {
+      transform: scale(1.04) translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 25px rgba(201,168,76,0.2);
+      z-index: 5;
+    }
+    .gallery-item:nth-child(even) { aspect-ratio: 3/4; }
+    .gallery-item:first-child { grid-row: span 1; }
+
+    .gallery-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Placeholder gradient when no real image */
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(
+        from var(--angle, 0deg),
+        rgba(201,168,76,0.15),
+        rgba(124,27,46,0.2),
+        rgba(201,168,76,0.1),
+        rgba(201,168,76,0.15)
+      );
+      animation: rotateBg 8s linear infinite;
+    }
+    @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    @keyframes rotateBg { to { --angle: 360deg; } }
+
+    .gallery-placeholder-icon {
+      font-size: 2rem;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 8px rgba(201,168,76,0.5));
+    }
+    .gallery-placeholder-text {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      color: rgba(201,168,76,0.6);
+      letter-spacing: 0.1em;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Gold shimmer overlay on gallery */
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0), rgba(201,168,76,0.12), rgba(201,168,76,0));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 50000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+    #lightbox.open { display: flex; }
+    #lightbox-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.3);
+      box-shadow: 0 0 80px rgba(201,168,76,0.2);
+    }
+    #lightbox-img {
+      display: block;
+      max-width: 80vw;
+      max-height: 80vh;
+      object-fit: contain;
+      background: linear-gradient(135deg, #1a0d05, #0d0822);
+      min-width: 300px;
+      min-height: 400px;
+    }
+    #lightbox-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #lightbox-close:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* ========================================
+       RSVP SECTION
+    ======================================== */
+    #rsvp { background: linear-gradient(180deg, #1C0A12, #0F0A05); }
+
+    .rsvp-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .rsvp-deadline {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 1rem;
+      background: rgba(124,27,46,0.15);
+      border: 1px solid rgba(124,27,46,0.3);
+      border-radius: 10px;
+    }
+    .rsvp-deadline-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .rsvp-deadline-date {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      margin-top: 0.3rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    .form-input:focus {
+      border-color: rgba(201,168,76,0.6);
+      background: rgba(201,168,76,0.05);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .form-input.error {
+      border-color: rgba(255,80,80,0.6);
+      box-shadow: 0 0 0 3px rgba(255,80,80,0.1);
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.2); }
+    textarea.form-input { resize: vertical; min-height: 100px; }
+
+    .error-msg {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: #ff6b6b;
+      margin-top: 0.4rem;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* Attend toggle */
+    .attend-toggle {
+      display: flex;
+      gap: 1rem;
+    }
+    .attend-btn {
+      flex: 1;
+      padding: 0.9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(201,168,76,0.2);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.5);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .attend-btn.selected-yes {
+      background: rgba(100,200,100,0.1);
+      border-color: rgba(100,200,100,0.5);
+      color: #7ddf7d;
+      box-shadow: 0 0 15px rgba(100,200,100,0.1);
+    }
+    .attend-btn.selected-no {
+      background: rgba(220,80,80,0.1);
+      border-color: rgba(220,80,80,0.5);
+      color: #ff8080;
+      box-shadow: 0 0 15px rgba(220,80,80,0.1);
+    }
+
+    /* Guest stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .stepper-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.3);
+      background: transparent;
+      color: var(--gold);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stepper-btn:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+    }
+    .stepper-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold);
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1.1rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--grad-gold);
+      color: var(--dark);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+      box-shadow: 0 8px 25px rgba(201,168,76,0.35);
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(201,168,76,0.5);
+    }
+    .submit-btn:active { transform: scale(0.98); }
+
+    /* Thank you message */
+    #rsvp-thankyou {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    #rsvp-thankyou.show { display: block; }
+    .thankyou-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .thankyou-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+    .thankyou-sub {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       WISHES SECTION
+    ======================================== */
+    #wishes { background: linear-gradient(180deg, #0F0A05, #0A0A1A); }
+
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .wish-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      animation: wishCardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes wishCardIn {
+      from { opacity: 0; transform: scale(0.85) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .wish-card::before {
+      content: '"';
+      position: absolute;
+      top: -0.5rem;
+      left: 1rem;
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .wish-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      background: rgba(201,168,76,0.05);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+    .wish-author {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 0.7rem;
+    }
+    .wish-text {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+    .wish-text.si-text { font-family: var(--font-sinhala); font-size: 0.87rem; line-height: 1.8; }
+    .wish-emoji { margin-left: 0.3rem; }
+    .wish-time {
+      margin-top: 0.8rem;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.25);
+      font-family: var(--font-body);
+    }
+
+    /* Wish input */
+    .wish-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 500px) { .wish-input-row { grid-template-columns: 1fr; } }
+    .wish-name-input { grid-column: 1 / -1; }
+    .wish-submit-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.9rem 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+    .wish-submit-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+      box-shadow: 0 0 20px rgba(201,168,76,0.4);
+    }
+
+    /* ========================================
+       SHARE SECTION
+    ======================================== */
+    #share { background: linear-gradient(180deg, #0A0A1A, #1C0A12); }
+
+    .share-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 2rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      border: none;
+    }
+    .share-btn-wa {
+      background: linear-gradient(135deg, #128c3e, #25d366);
+      color: white;
+      box-shadow: 0 8px 20px rgba(37,211,102,0.3);
+    }
+    .share-btn-wa:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(37,211,102,0.4); }
+    .share-btn-fb {
+      background: linear-gradient(135deg, #1565c0, #1877f2);
+      color: white;
+      box-shadow: 0 8px 20px rgba(24,119,242,0.3);
+    }
+    .share-btn-fb:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(24,119,242,0.4); }
+    .share-btn-copy {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+    }
+    .share-btn-copy:hover {
+      background: rgba(201,168,76,0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(201,168,76,0.2);
+    }
+
+    .qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .qr-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+    }
+    .qr-sublabel {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.1em;
+    }
+    .qr-img-wrap {
+      padding: 1rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(201,168,76,0.2);
+    }
+    .qr-img-wrap img { display: block; width: 150px; height: 150px; }
+
+    /* Calendar buttons */
+    .calendar-section {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .calendar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 2rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(201,168,76,0.3);
+      background: rgba(255,255,255,0.04);
+      color: var(--white);
+      text-decoration: none;
+    }
+    .calendar-btn:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(201,168,76,0.15);
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    footer {
+      background: #070400;
+      border-top: 1px solid rgba(201,168,76,0.12);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      background: var(--grad-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+    .footer-credit {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.2);
+      line-height: 1.8;
+    }
+    .footer-credit a {
+      color: rgba(201,168,76,0.5);
+      text-decoration: none;
+    }
+    .footer-credit a:hover { color: var(--gold); }
+    .footer-heart { color: var(--crimson); animation: heartbeat 1.2s ease-in-out infinite; }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* ========================================
+       TOAST NOTIFICATION
+    ======================================== */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(15,10,5,0.95);
+      border: 1px solid rgba(201,168,76,0.4);
+      backdrop-filter: blur(20px);
+      color: var(--gold-light);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.8rem 2rem;
+      border-radius: 2rem;
+      z-index: 99990;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), var(--glow-gold);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      opacity: 0;
+      white-space: nowrap;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ========================================
+       KEYFRAME ANIMATIONS
+    ======================================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+      100% { box-shadow: 0 0 0 20px rgba(201,168,76,0); }
+    }
+
+    /* ========================================
+       RESPONSIVE TWEAKS
+    ======================================== */
+    @media (max-width: 480px) {
+      .share-buttons { gap: 0.75rem; }
+      .share-btn { padding: 0.8rem 1.2rem; font-size: 0.8rem; }
+      .countdown-box { min-width: 70px; padding: 1rem 0.75rem; }
+      .countdown-num { font-size: clamp(2rem, 5vw, 2.5rem); }
+    }
+
+    /* Language-specific display */
+    [data-lang="si"] { display: none; }
+    body.lang-si [data-lang="en"] { display: none; }
+    body.lang-si [data-lang="si"] { display: block; }
+    .inline-si { display: none; }
+    body.lang-si .inline-si { display: inline; }
+    body.lang-si .inline-en { display: none; }
+
+    /* section bg alternation accent */
+    .section-accent-top::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--grad-gold);
+      opacity: 0.25;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="sparkle-canvas"></canvas>
+
+<!-- Toast -->
+<div id="toast" role="alert" aria-live="polite"></div>
+
+<!-- Back Button -->
+<a href="../index.html" id="back-btn" aria-label="Back to WedLanka">
+  ← <span>WedLanka</span>
+</a>
+
+<!-- Language Toggle -->
+<div id="lang-toggle" role="group" aria-label="Language selector">
+  <button id="btn-en" class="active" onclick="setLang('en')" aria-pressed="true">EN</button>
+  <button id="btn-si" onclick="setLang('si')" aria-pressed="false">සිං</button>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox" onclick="closeLightbox(event)">
+  <div id="lightbox-content">
+    <div id="lightbox-img" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;color:rgba(201,168,76,0.5);">
+      <div style="font-size:4rem;">💍</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;">Our Story</div>
+    </div>
+    <button id="lightbox-close" onclick="closeLightbox()" aria-label="Close lightbox">✕</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     ENVELOPE INTRO SCREEN
+============================================================ -->
+<div id="envelope-screen" aria-label="Wedding invitation envelope" role="presentation">
+  <p class="envelope-label">You Have A Wedding Invitation</p>
+  <p class="envelope-subtitle">ඔබව විවාහ උත්සවයකට ආරාධනා කෙරේ</p>
+
+  <div class="envelope-wrapper">
+    <div class="envelope" id="envelope">
+      <!-- Body layers -->
+      <div class="env-body"></div>
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-bottom"></div>
+
+      <!-- Letter -->
+      <div class="env-letter" id="env-letter">
+        <div class="env-letter-content">
+          <span class="letter-names">Prabod & Sanduni</span>
+          <span class="letter-and">Wedding Invitation</span>
+          <p class="letter-date">20 September 2025 · Kandy</p>
+        </div>
+      </div>
+
+      <!-- Flap -->
+      <div class="env-flap" id="env-flap">
+        <div class="env-flap-inner"></div>
+        <div class="env-flap-back"></div>
+        <!-- Seal SVG -->
+        <div class="env-seal">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+            <circle cx="30" cy="30" r="22" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"/>
+            <text x="30" y="35" font-family="'Cormorant Garamond', serif" font-size="13" fill="#C9A84C" text-anchor="middle" font-weight="600">P&S</text>
+            <path d="M30 8 L32 14 L38 14 L33 18 L35 24 L30 20 L25 24 L27 18 L22 14 L28 14 Z" fill="#C9A84C" opacity="0.5" transform="scale(0.5) translate(30,5)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="skip-btn" onclick="openInvitation()" aria-label="Skip envelope animation and open invitation">
+    Open Invitation ↓
+  </button>
+</div>
+
+<!-- ============================================================
+     MAIN INVITATION CONTENT
+============================================================ -->
+<div id="main-content">
+
+  <!-- ============================================================
+       HERO / COVER SECTION
+  ============================================================ -->
+  <section id="hero" aria-label="Wedding invitation cover">
+    <canvas id="bokeh-canvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Corner decorations -->
+    <svg class="corner-deco tl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M5 5 L5 45 Q5 5 45 5" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity="0.7"/>
+      <path d="M5 5 L5 65 Q5 5 65 5" stroke="#C9A84C" stroke-width="0.7" fill="none" opacity="0.35"/>
+      <circle cx="5" cy="5" r="3" fill="#C9A84C" opacity="0.8"/>
+      <circle cx="45" cy="5" r="1.5" fill="#C9A84C" opacity="0.5"/>
+      <circle cx="5" cy="45" r="1.5" fill="#C9A84C" opacity="0.5"/>
+      <path d="M18 18 Q18 10 26 10 Q18 10 18 18" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.4"/>
+      <path d="M18 18 Q10 18 10 26 Q10 18 18 18" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.4"/>
+    </svg>
+    <svg class="corner-deco tr" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M5 5 L5 45 Q5 5 45 5" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity="0.7"/>
+      <path d="M5 5 L5 65 Q5 5 65 5" stroke="#C9A84C" stroke-width="0.7" fill="none" opacity="0.35"/>
+      <circle cx="5" cy="5" r="3" fill="#C9A84C" opacity="0.8"/>
+      <circle cx="45" cy="5" r="1.5" fill="#C9A84C" opacity="0.5"/>
+      <circle cx="5" cy="45" r="1.5" fill="#C9A84C" opacity="0.5"/>
+    </svg>
+    <svg class="corner-deco bl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M5 5 L5 45 Q5 5 45 5" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity="0.7"/>
+      <path d="M5 5 L5 65 Q5 5 65 5" stroke="#C9A84C" stroke-width="0.7" fill="none" opacity="0.35"/>
+      <circle cx="5" cy="5" r="3" fill="#C9A84C" opacity="0.8"/>
+    </svg>
+    <svg class="corner-deco br" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M5 5 L5 45 Q5 5 45 5" stroke="#C9A84C" stroke-width="1.5" fill="none" opacity="0.7"/>
+      <path d="M5 5 L5 65 Q5 5 65 5" stroke="#C9A84C" stroke-width="0.7" fill="none" opacity="0.35"/>
+      <circle cx="5" cy="5" r="3" fill="#C9A84C" opacity="0.8"/>
+    </svg>
+
+    <div class="hero-content">
+      <p class="hero-invite-text" data-lang="en">You Are Cordially Invited To The Wedding Of</p>
+      <p class="hero-invite-text" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:clamp(0.7rem,1.8vw,0.9rem)">ඔබව සාදරයෙන් ආරාධනා කරනු ලැබේ</p>
+
+      <div class="hero-names" aria-label="Bride and groom names">
+        <span class="name-en" data-lang="en">Prabod</span>
+        <span class="name-si" data-lang="si">ප්‍රබෝධ්</span>
+        <span class="hero-and">&amp;</span>
+        <span class="name-en" data-lang="en">Sanduni</span>
+        <span class="name-si" data-lang="si">සැන්ඩුනි</span>
+      </div>
+
+      <div class="gold-divider animated" aria-hidden="true"></div>
+
+      <p class="hero-date" data-lang="en">Saturday, 20<sup>th</sup> September 2025</p>
+      <p class="hero-date" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:clamp(0.9rem,2vw,1.2rem)">සෙනසුරාදා, සැප්තැම්බර් 20, 2025</p>
+      <p class="hero-date-si" data-lang="en">The Grand Kandyan Ballroom, Kandy</p>
+      <p class="hero-date-si" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ග්‍රෑන්ඩ් කන්දියන් බෝල්රූම්, මහනුවර</p>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CEREMONY DETAILS
+  ============================================================ -->
+  <section id="ceremony" class="section-accent-top" aria-label="Ceremony details">
+    <div class="section-inner">
+      <h2 class="section-title reveal" data-lang="en">The Ceremony</h2>
+      <h2 class="section-title reveal" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">මංගල උත්සවය</h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="en">Join us for a day of love, tradition & celebration</p>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:clamp(0.85rem,2vw,1.1rem)">ආදරය, සාම්ප්‍රදාය සහ සිරිතෙන් සැදුම් ලත් දිනයකට</p>
+
+      <div class="ceremony-grid" style="margin-top:2.5rem;">
+        <div class="ceremony-card reveal reveal-delay-2">
+          <span class="ceremony-icon">🪔</span>
+          <p class="ceremony-label" data-lang="en">Poruwa Ceremony</p>
+          <p class="ceremony-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">පොරොව උත්සවය</p>
+          <h3 class="ceremony-name" data-lang="en">Wedding Ceremony</h3>
+          <h3 class="ceremony-name" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:1.2rem;">විවාහ උත්සවය</h3>
+          <p class="ceremony-name-si" data-lang="en">The Grand Kandyan Ballroom</p>
+          <p class="ceremony-name-si" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ග්‍රෑන්ඩ් කන්දියන් බෝල්රූම්</p>
+          <p class="ceremony-time">10:00 <small style="font-size:1rem;">AM</small></p>
+          <p class="ceremony-sub" data-lang="en">Nekath Time: 10:17 AM</p>
+          <p class="ceremony-sub" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">නෙකත් වේලාව: පෙ.ව. 10:17</p>
+        </div>
+
+        <div class="ceremony-card reveal reveal-delay-3">
+          <span class="ceremony-icon">🥂</span>
+          <p class="ceremony-label" data-lang="en">Evening Reception</p>
+          <p class="ceremony-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">සාද සංග්‍රහය</p>
+          <h3 class="ceremony-name" data-lang="en">Reception Dinner</h3>
+          <h3 class="ceremony-name" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:1.2rem;">රාත්‍රී භෝජන සත්කාරය</h3>
+          <p class="ceremony-name-si" data-lang="en">The Grand Kandyan Ballroom</p>
+          <p class="ceremony-name-si" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ග්‍රෑන්ඩ් කන්දියන් බෝල්රූම්</p>
+          <p class="ceremony-time">7:00 <small style="font-size:1rem;">PM</small></p>
+          <p class="ceremony-sub" data-lang="en">onwards · Dinner & Dancing</p>
+          <p class="ceremony-sub" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">සාදය · රාත්‍රී භෝජනය</p>
+        </div>
+      </div>
+
+      <div class="nekath-box reveal reveal-delay-4">
+        <span class="nekath-icon">⭐</span>
+        <div>
+          <p class="nekath-title" data-lang="en">About the Nekath (Auspicious Time)</p>
+          <p class="nekath-title" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">නෙකත් වේලාව පිළිබඳ</p>
+          <p class="nekath-text" data-lang="en">According to Sri Lankan tradition, the Poruwa ceremony will be held precisely at the auspicious time of <strong style="color:var(--gold-light)">10:17 AM</strong>. This is the moment when the couple officially becomes joined in matrimony under the blessings of the universe.</p>
+          <p class="nekath-text si-text" data-lang="si">ශ්‍රී ලංකාවේ සිරිත් අනුව, පොරොව උත්සවය <strong style="color:var(--gold-light)">පෙ.ව. 10:17</strong> ට නිවැරදිව ආරම්භ වේ. මෙය යුවළ දෙදෙනා විශ්වයේ ආශිර්වාද යටතේ ශාස්ත්‍රීය ලෙස ගැළපෙන ශුභ මොහොතයි.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COUNTDOWN TIMER
+  ============================================================ -->
+  <section id="countdown" class="section-accent-top" aria-label="Wedding countdown timer">
+    <div class="section-inner">
+      <h2 class="section-title reveal" data-lang="en">Counting Down To Our Big Day</h2>
+      <h2 class="section-title reveal" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:clamp(1.4rem,3.5vw,2.5rem)">විශේෂ දිනය වෙත ගණන් ගනිමු</h2>
+      <div class="gold-line reveal"></div>
+      <br/>
+
+      <div id="married-msg" class="reveal">
+        <p class="married-text">We Are Married! 💍</p>
+        <p style="font-family:'Noto Sans Sinhala',sans-serif;color:rgba(255,255,255,0.5);margin-top:1rem;" data-lang="si">අපි විවාහ වී ඇත! 💍</p>
+        <p style="font-family:'Inter',sans-serif;font-size:0.9rem;color:rgba(255,255,255,0.4);margin-top:0.5rem;" data-lang="en">Thank you for being part of our journey</p>
+      </div>
+
+      <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+        <div class="countdown-box reveal reveal-delay-1">
+          <span class="countdown-num" id="cd-days">00</span>
+          <span class="countdown-label" data-lang="en">Days</span>
+          <span class="countdown-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">දින</span>
+        </div>
+        <div class="countdown-box reveal reveal-delay-2">
+          <span class="countdown-num" id="cd-hours">00</span>
+          <span class="countdown-label" data-lang="en">Hours</span>
+          <span class="countdown-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">පැය</span>
+        </div>
+        <div class="countdown-box reveal reveal-delay-3">
+          <span class="countdown-num" id="cd-mins">00</span>
+          <span class="countdown-label" data-lang="en">Minutes</span>
+          <span class="countdown-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">මිනිත්තු</span>
+        </div>
+        <div class="countdown-box reveal reveal-delay-4">
+          <span class="countdown-num" id="cd-secs">00</span>
+          <span class="countdown-label" data-lang="en">Seconds</span>
+          <span class="countdown-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">තත්පර</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VENUE
+  ============================================================ -->
+  <section id="venue" class="section-accent-top" aria-label="Venue information">
+    <div class="section-inner">
+      <h2 class="section-title reveal" data-lang="en">Where To Find Us</h2>
+      <h2 class="section-title reveal" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ස්ථානය</h2>
+      <div class="gold-line reveal"></div>
+      <br/><br/>
+
+      <div class="venue-content">
+        <div class="venue-info reveal reveal-delay-1">
+          <h3 class="venue-name" data-lang="en">The Grand Kandyan Ballroom</h3>
+          <h3 class="venue-name" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:clamp(1.2rem,2.5vw,1.8rem)">ග්‍රෑන්ඩ් කන්දියන් බෝල්රූම්</h3>
+          <p class="venue-name-si" data-lang="en">Kandy, Sri Lanka</p>
+          <p class="venue-name-si" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:0.9rem;">මහනුවර, ශ්‍රී ලංකාව</p>
+
+          <div class="venue-detail">
+            <span class="venue-detail-icon">📍</span>
+            <div class="venue-detail-text">
+              <strong data-lang="en">Address</strong>
+              <strong data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ලිපිනය</strong>
+              <span data-lang="en">56 Dalada Veediya, Kandy 20000, Sri Lanka</span>
+              <span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">56 දළදා වීදිය, මහනුවර 20000</span>
+            </div>
+          </div>
+
+          <div class="venue-detail">
+            <span class="venue-detail-icon">🕙</span>
+            <div class="venue-detail-text">
+              <strong data-lang="en">Ceremony Time</strong>
+              <strong data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">උත්සව වේලාව</strong>
+              <span data-lang="en">10:00 AM — Poruwa · 7:00 PM — Reception</span>
+              <span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">පෙ.ව. 10:00 — පොරොව · ප.ව. 7:00 — සාදය</span>
+            </div>
+          </div>
+
+          <div class="venue-detail">
+            <span class="venue-detail-icon">🚗</span>
+            <div class="venue-detail-text">
+              <strong data-lang="en">Getting There</strong>
+              <strong data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ළඟා වීම</strong>
+              <span data-lang="en">Located in the heart of Kandy, near the Temple of the Tooth Relic. Ample parking available.</span>
+              <span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">දළදා මාළිගාව අසලින්, නගර කේන්ද්‍රය ළඟ. ගාල් කිරීමේ පහසුකම් ඇත.</span>
+            </div>
+          </div>
+
+          <a href="https://maps.google.com/?q=Temple+of+the+Tooth+Relic,Kandy,Sri+Lanka" target="_blank" rel="noopener" class="directions-btn" aria-label="Get directions to venue on Google Maps">
+            🗺️ <span data-lang="en">Get Directions</span><span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">මාර්ගය ලබා ගන්න</span>
+          </a>
+        </div>
+
+        <div class="map-container reveal reveal-delay-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.7!2d80.6337!3d7.2906!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae368e67a9ff6f5%3A0xeb0c6da3df0fe53b!2sTemple+of+the+Tooth!5e0!3m2!1sen!2slk!4v1620000000000!5m2!1sen!2slk"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Venue location map — The Grand Kandyan Ballroom, Kandy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PHOTO GALLERY
+  ============================================================ -->
+  <section id="gallery" class="section-accent-top" aria-label="Photo gallery">
+    <div class="section-inner">
+      <h2 class="section-title reveal" data-lang="en">Our Story</h2>
+      <h2 class="section-title reveal" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">අපේ කතාව</h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="en">A journey of love, captured in moments</p>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:0.95rem">ආදරයේ ගමන, මොහොතින් මොහොත...</p>
+      <br/>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(0)" role="button" tabindex="0" aria-label="Gallery photo 1 — How we met" onkeypress="if(event.key==='Enter')openLightbox(0)">
+          <div class="gallery-placeholder">
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1a0d05 0%,#0d0822 60%,#1C0A12 100%);"></div>
+            <span class="gallery-placeholder-icon">💑</span>
+            <span class="gallery-placeholder-text">How We Met</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-2" onclick="openLightbox(1)" role="button" tabindex="0" aria-label="Gallery photo 2 — First adventure" onkeypress="if(event.key==='Enter')openLightbox(1)">
+          <div class="gallery-placeholder">
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg,#0a1820 0%,#1a0d05 100%);"></div>
+            <span class="gallery-placeholder-icon">🌄</span>
+            <span class="gallery-placeholder-text">First Adventure</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-3" onclick="openLightbox(2)" role="button" tabindex="0" aria-label="Gallery photo 3 — The proposal" onkeypress="if(event.key==='Enter')openLightbox(2)">
+          <div class="gallery-placeholder">
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1C0A12 0%,#0d0822 100%);"></div>
+            <span class="gallery-placeholder-icon">💍</span>
+            <span class="gallery-placeholder-text">The Proposal</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-4" onclick="openLightbox(3)" role="button" tabindex="0" aria-label="Gallery photo 4 — Engagement day" onkeypress="if(event.key==='Enter')openLightbox(3)">
+          <div class="gallery-placeholder">
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg,#0d1a0a 0%,#1C0A12 100%);"></div>
+            <span class="gallery-placeholder-icon">🌸</span>
+            <span class="gallery-placeholder-text">Engagement Day</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-5" onclick="openLightbox(4)" role="button" tabindex="0" aria-label="Gallery photo 5 — Pre-shoot" onkeypress="if(event.key==='Enter')openLightbox(4)">
+          <div class="gallery-placeholder">
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1a1505 0%,#0d0822 100%);"></div>
+            <span class="gallery-placeholder-icon">📸</span>
+            <span class="gallery-placeholder-text">Pre-Shoot</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal reveal-delay-1" onclick="openLightbox(5)" role="button" tabindex="0" aria-label="Gallery photo 6 — Forever begins" onkeypress="if(event.key==='Enter')openLightbox(5)">
+          <div class="gallery-placeholder">
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg,#0a0a1a 0%,#1a0d05 100%);"></div>
+            <span class="gallery-placeholder-icon">✨</span>
+            <span class="gallery-placeholder-text">Forever Begins</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       RSVP SECTION
+  ============================================================ -->
+  <section id="rsvp" class="section-accent-top" aria-label="RSVP form">
+    <div class="section-inner">
+      <h2 class="section-title reveal" data-lang="en">Kindly Reply</h2>
+      <h2 class="section-title reveal" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ආරාධනාව ප්‍රතිචාර දක්වන්න</h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="en">We would love to know if you can join us on our special day</p>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:0.95rem">ඔබ අප සමග සිටිනු ඇතැයි බලාපොරොත්තු වෙමු</p>
+      <br/>
+
+      <div class="rsvp-container">
+        <div class="rsvp-deadline reveal reveal-delay-2">
+          <p class="rsvp-deadline-label" data-lang="en">RSVP by</p>
+          <p class="rsvp-deadline-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ප්‍රතිචාරය යවන්නේ මෙදිනට පෙර</p>
+          <p class="rsvp-deadline-date" data-lang="en">Monday, September 1, 2025</p>
+          <p class="rsvp-deadline-date" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">සඳුදා, සැප්තැම්බර් 1, 2025</p>
+        </div>
+
+        <!-- RSVP Form -->
+        <form id="rsvp-form" class="reveal reveal-delay-3" novalidate onsubmit="submitRSVP(event)" aria-label="RSVP form">
+          <div class="form-group">
+            <label class="form-label" for="rsvp-name" data-lang="en">Your Full Name</label>
+            <label class="form-label" for="rsvp-name" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ඔබේ සම්පූර්ණ නම</label>
+            <input
+              type="text"
+              id="rsvp-name"
+              class="form-input"
+              placeholder="e.g. Amara Perera"
+              autocomplete="name"
+              aria-required="true"
+            />
+            <p class="error-msg" id="err-name" role="alert">Please enter your full name.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-phone" data-lang="en">Phone Number</label>
+            <label class="form-label" for="rsvp-phone" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">දුරකථන අංකය</label>
+            <input
+              type="tel"
+              id="rsvp-phone"
+              class="form-input"
+              placeholder="+94 77 000 0000"
+              autocomplete="tel"
+              aria-required="true"
+            />
+            <p class="error-msg" id="err-phone" role="alert">Please enter a valid phone number.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" data-lang="en">Will You Attend?</label>
+            <label class="form-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ඔබ සහභාගි වේද?</label>
+            <div class="attend-toggle" role="group" aria-label="Attendance selection">
+              <button
+                type="button"
+                id="attend-yes"
+                class="attend-btn"
+                onclick="setAttend('yes')"
+                aria-pressed="false"
+              >✅ <span data-lang="en">Yes, I'll be there!</span><span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ඔව්, මම එනවා!</span></button>
+              <button
+                type="button"
+                id="attend-no"
+                class="attend-btn"
+                onclick="setAttend('no')"
+                aria-pressed="false"
+              >❌ <span data-lang="en">Sorry, I can't make it</span><span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">කනගාටුයි, මට නොහැකියි</span></button>
+            </div>
+            <p class="error-msg" id="err-attend" role="alert">Please select your attendance.</p>
+          </div>
+
+          <div class="form-group" id="guest-count-group">
+            <label class="form-label" data-lang="en">Number of Guests (including yourself)</label>
+            <label class="form-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">අමුත්තන් ගණන (ඔබ ද ඇතුළුව)</label>
+            <div class="stepper" role="group" aria-label="Guest count stepper">
+              <button type="button" class="stepper-btn" onclick="changeGuests(-1)" aria-label="Decrease guests">−</button>
+              <span class="stepper-value" id="guest-count" aria-live="polite" aria-atomic="true">2</span>
+              <button type="button" class="stepper-btn" onclick="changeGuests(1)" aria-label="Increase guests">+</button>
+              <input type="hidden" id="rsvp-guests" value="2" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-msg" data-lang="en">A Message (Optional)</label>
+            <label class="form-label" for="rsvp-msg" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">පණිවිඩයක් (අමතරව)</label>
+            <textarea
+              id="rsvp-msg"
+              class="form-input"
+              placeholder="Send your warm wishes to the couple..."
+              aria-label="Optional message to the couple"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="rsvp-submit-btn">
+            <span data-lang="en">Send RSVP 💌</span>
+            <span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ප්‍රතිචාරය යවන්න 💌</span>
+          </button>
+        </form>
+
+        <!-- Thank You Message -->
+        <div id="rsvp-thankyou" aria-live="polite">
+          <div class="thankyou-icon" id="thankyou-icon">💌</div>
+          <h3 class="thankyou-title" id="thankyou-title">Thank You!</h3>
+          <p class="thankyou-sub" id="thankyou-sub">
+            We've received your RSVP and we're so excited to celebrate with you!<br/>
+            See you on September 20, 2025! 🥂
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GUEST WISHES
+  ============================================================ -->
+  <section id="wishes" class="section-accent-top" aria-label="Guest wishes">
+    <div class="section-inner">
+      <h2 class="section-title reveal" data-lang="en">Wishes From Our Loved Ones</h2>
+      <h2 class="section-title reveal" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:clamp(1.5rem,3.5vw,2.5rem)">ආශිර්වාද</h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="en">Kind words from family and friends</p>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:0.95rem">ඥාතීන් හා හිතවතුන්ගේ ආදරණීය වචන</p>
+      <br/>
+
+      <div class="wishes-grid" id="wishes-grid">
+        <div class="wish-card reveal reveal-delay-1">
+          <p class="wish-author">Nimal &amp; Kamani 💕</p>
+          <p class="wish-text">Wishing you both a lifetime of love, laughter, and endless happiness! May your home always be filled with joy. <span class="wish-emoji">💕</span></p>
+          <p class="wish-time">Family Friend · June 2025</p>
+        </div>
+        <div class="wish-card reveal reveal-delay-2">
+          <p class="wish-author">Amara Uncle 🙏</p>
+          <p class="wish-text si-text">ජය ශ්‍රී! ජීවිත කාලය පුරාම සතුටෙන් ජීවත් වෙන්න! ඔබ දෙදෙනාගේ ජීවිතය සුභ සහ සෞභාග්‍යය ලෙස වේවා! 🌺</p>
+          <p class="wish-time">Uncle · June 2025</p>
+        </div>
+        <div class="wish-card reveal reveal-delay-3">
+          <p class="wish-author">Dilanka Family 🌟</p>
+          <p class="wish-text">May your journey together be filled with laughter, adventure, and unconditional love. We are so proud of you both! <span class="wish-emoji">✨</span></p>
+          <p class="wish-time">Neighbors · June 2025</p>
+        </div>
+      </div>
+
+      <!-- Leave a Wish -->
+      <div class="glass-card reveal reveal-delay-4" style="max-width:600px;margin:0 auto;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold-light);margin-bottom:1.5rem;" data-lang="en">Leave Your Wishes 💝</h3>
+        <h3 style="font-family:'Noto Sans Sinhala',sans-serif;font-size:1.1rem;color:var(--gold-light);margin-bottom:1.5rem;" data-lang="si">ඔබේ ශුභ පැතුම් ලියන්න 💝</h3>
+        <form onsubmit="submitWish(event)" aria-label="Leave a wish form">
+          <div class="form-group">
+            <input type="text" id="wish-name" class="form-input wish-name-input" placeholder="Your name..." aria-label="Your name" aria-required="true" />
+          </div>
+          <div class="form-group wish-input-row">
+            <textarea id="wish-msg" class="form-input" placeholder="Write your wishes for the couple... 💕" aria-label="Your wish message" style="min-height:80px;" aria-required="true"></textarea>
+          </div>
+          <button type="submit" class="wish-submit-btn" style="width:100%;">
+            <span data-lang="en">Send Wishes 🌸</span>
+            <span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ශුභ පැතුම් යවන්න 🌸</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SHARE SECTION
+  ============================================================ -->
+  <section id="share" class="section-accent-top" aria-label="Share invitation">
+    <div class="section-inner" style="text-align:center;">
+      <h2 class="section-title reveal" data-lang="en">Share This Invitation</h2>
+      <h2 class="section-title reveal" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ආරාධනාව බෙදා ගන්න</h2>
+      <div class="gold-line reveal"></div>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="en">Help us spread the joy — share with friends and family</p>
+      <p class="section-title-si reveal reveal-delay-1" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:0.95rem">ඔබේ හිතවතුන් සමග බෙදාගන්න</p>
+      <br/>
+
+      <div class="share-buttons reveal reveal-delay-2">
+        <a
+          id="share-wa"
+          href="#"
+          class="share-btn share-btn-wa"
+          target="_blank"
+          rel="noopener"
+          aria-label="Share on WhatsApp"
+          onclick="shareWhatsApp(event)"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+        <a
+          id="share-fb"
+          href="#"
+          class="share-btn share-btn-fb"
+          target="_blank"
+          rel="noopener"
+          aria-label="Share on Facebook"
+          onclick="shareFacebook(event)"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <button
+          id="share-copy"
+          class="share-btn share-btn-copy"
+          onclick="copyLink()"
+          aria-label="Copy invitation link to clipboard"
+        >
+          🔗 <span data-lang="en">Copy Link</span><span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">සබැඳිය පිටපත් කරන්න</span>
+        </button>
+      </div>
+
+      <!-- QR Code -->
+      <div class="qr-section reveal reveal-delay-3">
+        <p class="qr-label" data-lang="en">📱 Show This QR at the Venue</p>
+        <p class="qr-label" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:1rem;">📱 ස්ථානයේ දී මෙම QR කේතය දක්වන්න</p>
+        <p class="qr-sublabel" data-lang="en">Scan to open the digital invitation</p>
+        <p class="qr-sublabel" data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;font-size:0.75rem;">ස්කෑන් කර ආරාධනාව විවෘත කරන්න</p>
+        <div class="qr-img-wrap">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wedlanka.lk/invite/prabod-sanduni&color=0F0A05&bgcolor=FFFFFF&qzone=1"
+            alt="QR code for Prabod and Sanduni wedding invitation"
+            width="150"
+            height="150"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Add to Calendar -->
+      <div class="calendar-section reveal reveal-delay-4">
+        <a
+          id="gcal-btn"
+          href="#"
+          class="calendar-btn"
+          target="_blank"
+          rel="noopener"
+          aria-label="Add wedding to Google Calendar"
+          onclick="addToGoogleCalendar(event)"
+        >
+          📅 <span data-lang="en">Google Calendar</span><span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">ගූගල් දින දර්ශනය</span>
+        </a>
+        <button
+          class="calendar-btn"
+          onclick="downloadICS()"
+          aria-label="Download .ics calendar file"
+        >
+          📥 <span data-lang="en">Download .ics</span><span data-lang="si" style="font-family:'Noto Sans Sinhala',sans-serif;">.ics බාගන්න</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-logo">WedLanka</div>
+    <p class="footer-tagline">Sri Lanka's Premier Digital Wedding Invitation Platform</p>
+    <p class="footer-credit">
+      Created with <span class="footer-heart">❤️</span> by <a href="../index.html">WedLanka</a> · <a href="https://wedlanka.lk" target="_blank">wedlanka.lk</a>
+      <br/>
+      Questions? Contact Prabod: <a href="tel:+94771234567">+94 77 123 4567</a>
+      <br/>
+      <span style="font-size:0.72rem;color:rgba(255,255,255,0.12);">© 2025 WedLanka · All Rights Reserved</span>
+    </p>
+  </footer>
+
+</div><!-- /#main-content -->
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+'use strict';
+
+/* ==========================================
+   GLOBAL STATE
+========================================== */
+const WEDDING_DATE = new Date('2025-09-20T10:00:00+05:30');
+const PAGE_URL = 'https://wedlanka.lk/invite/prabod-sanduni';
+const PAGE_TITLE = '🎊 Prabod & Sanduni are getting married! Join us on September 20, 2025 at The Grand Kandyan Ballroom, Kandy.';
+let currentLang = 'en';
+let attendStatus = null;
+let guestCount = 2;
+let envelopeDone = false;
+
+/* ==========================================
+   CURSOR SPARKLE EFFECT
+========================================== */
+(function initCursor() {
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  const canvas = document.getElementById('sparkle-canvas');
+  const ctx = canvas.getContext('2d');
+  let mx = -100, my = -100;
+  let rx = -100, ry = -100;
+  const particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+    // Occasionally emit a sparkle particle
+    if (Math.random() < 0.25) {
+      particles.push({
+        x: mx, y: my,
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: (Math.random() - 0.5) * 2.5 - 1,
+        size: Math.random() * 3 + 1,
+        life: 1,
+        color: Math.random() < 0.7 ? '#C9A84C' : '#E8C97A'
+      });
+    }
+  });
+
+  // Lag the ring
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+
+    // Draw sparkles
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.05; // gravity
+      p.life -= 0.035;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      // Draw a small star
+      const s = p.size;
+      ctx.moveTo(p.x, p.y - s);
+      ctx.lineTo(p.x + s*0.3, p.y - s*0.3);
+      ctx.lineTo(p.x + s, p.y);
+      ctx.lineTo(p.x + s*0.3, p.y + s*0.3);
+      ctx.lineTo(p.x, p.y + s);
+      ctx.lineTo(p.x - s*0.3, p.y + s*0.3);
+      ctx.lineTo(p.x - s, p.y);
+      ctx.lineTo(p.x - s*0.3, p.y - s*0.3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Scale cursor on interactive elements
+  document.querySelectorAll('a, button, [role="button"]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      ring.style.width = '52px';
+      ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+})();
+
+/* ==========================================
+   BOKEH BACKGROUND
+========================================== */
+(function initBokeh() {
+  const canvas = document.getElementById('bokeh-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const circles = [];
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Create bokeh circles
+  for (let i = 0; i < 55; i++) {
+    circles.push({
+      x: Math.random() * 1200,
+      y: Math.random() * 900,
+      r: Math.random() * 4 + 1,
+      maxR: Math.random() * 80 + 20,
+      opacity: Math.random() * 0.12 + 0.03,
+      speed: Math.random() * 0.25 + 0.08,
+      hue: Math.random() < 0.6 ? '#C9A84C' : (Math.random() < 0.5 ? '#7C1B2E' : '#E8C97A'),
+      phase: Math.random() * Math.PI * 2,
+      dx: (Math.random() - 0.5) * 0.3,
+      dy: (Math.random() - 0.5) * 0.2 - 0.1,
+    });
+  }
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    frame++;
+    circles.forEach(c => {
+      // Breathing size
+      const pulse = c.maxR + Math.sin(frame * c.speed * 0.04 + c.phase) * c.maxR * 0.3;
+      // Move slowly
+      c.x += c.dx;
+      c.y += c.dy;
+      if (c.x < -120) c.x = w + 120;
+      if (c.x > w + 120) c.x = -120;
+      if (c.y < -120) c.y = h + 120;
+      if (c.y > h + 120) c.y = -120;
+
+      const grad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, pulse);
+      grad.addColorStop(0, hexToRgba(c.hue, c.opacity));
+      grad.addColorStop(0.4, hexToRgba(c.hue, c.opacity * 0.5));
+      grad.addColorStop(1, hexToRgba(c.hue, 0));
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, pulse, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  function hexToRgba(hex, a) {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r},${g},${b},${a})`;
+  }
+})();
+
+/* ==========================================
+   ENVELOPE ANIMATION
+========================================== */
+(function initEnvelope() {
+  const flap = document.getElementById('env-flap');
+  const letter = document.getElementById('env-letter');
+  const screen = document.getElementById('envelope-screen');
+  const main = document.getElementById('main-content');
+
+  // Step 1: open flap after 0.8s
+  setTimeout(() => { flap.classList.add('open'); }, 800);
+  // Step 2: raise letter after 1.5s
+  setTimeout(() => { letter.classList.add('rise'); }, 1600);
+  // Step 3: hide envelope, show main after 3s
+  setTimeout(() => { openInvitation(); }, 3100);
+})();
+
+function openInvitation() {
+  if (envelopeDone) return;
+  envelopeDone = true;
+  const screen = document.getElementById('envelope-screen');
+  const main = document.getElementById('main-content');
+  screen.classList.add('hide');
+  setTimeout(() => {
+    main.classList.add('visible');
+    document.body.style.overflowY = 'auto';
+    initScrollReveal();
+    initCountdown();
+  }, 400);
+}
+
+// Prevent scroll while envelope is showing
+document.body.style.overflowY = 'hidden';
+
+/* ==========================================
+   LANGUAGE TOGGLE
+========================================== */
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('wl_lang', lang);
+  if (lang === 'si') {
+    document.body.classList.add('lang-si');
+  } else {
+    document.body.classList.remove('lang-si');
+  }
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-si').classList.toggle('active', lang === 'si');
+  document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en');
+  document.getElementById('btn-si').setAttribute('aria-pressed', lang === 'si');
+}
+
+// Restore language preference
+(function() {
+  const saved = localStorage.getItem('wl_lang');
+  if (saved === 'si') setLang('si');
+})();
+
+/* ==========================================
+   SCROLL REVEAL (IntersectionObserver)
+========================================== */
+function initScrollReveal() {
+  const elements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  elements.forEach(el => observer.observe(el));
+}
+
+/* ==========================================
+   COUNTDOWN TIMER
+========================================== */
+function initCountdown() {
+  function update() {
+    const now = new Date();
+    const diff = WEDDING_DATE - now;
+    if (diff <= 0) {
+      document.getElementById('countdown-grid').style.display = 'none';
+      document.getElementById('married-msg').style.display = 'block';
+      return;
+    }
+    const days = Math.floor(diff / 86400000);
+    const hrs = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+
+    setCountNum('cd-days', days);
+    setCountNum('cd-hours', hrs);
+    setCountNum('cd-mins', mins);
+    setCountNum('cd-secs', secs, true);
+  }
+  update();
+  setInterval(update, 1000);
+}
+
+function setCountNum(id, val, animate) {
+  const el = document.getElementById(id);
+  const str = String(val).padStart(2, '0');
+  if (el.textContent !== str) {
+    el.textContent = str;
+    if (animate) {
+      el.classList.remove('tick');
+      void el.offsetWidth; // reflow
+      el.classList.add('tick');
+      setTimeout(() => el.classList.remove('tick'), 300);
+    }
+  }
+}
+
+/* ==========================================
+   RSVP FORM
+========================================== */
+function setAttend(val) {
+  attendStatus = val;
+  const yesBtn = document.getElementById('attend-yes');
+  const noBtn = document.getElementById('attend-no');
+  yesBtn.className = 'attend-btn' + (val === 'yes' ? ' selected-yes' : '');
+  noBtn.className = 'attend-btn' + (val === 'no' ? ' selected-no' : '');
+  yesBtn.setAttribute('aria-pressed', val === 'yes');
+  noBtn.setAttribute('aria-pressed', val === 'no');
+  document.getElementById('err-attend').classList.remove('show');
+  // Hide guest count if not attending
+  document.getElementById('guest-count-group').style.opacity = val === 'yes' ? '1' : '0.4';
+}
+
+function changeGuests(delta) {
+  guestCount = Math.max(1, Math.min(5, guestCount + delta));
+  document.getElementById('guest-count').textContent = guestCount;
+  document.getElementById('rsvp-guests').value = guestCount;
+}
+
+function submitRSVP(e) {
+  e.preventDefault();
+  let valid = true;
+  const name = document.getElementById('rsvp-name').value.trim();
+  const phone = document.getElementById('rsvp-phone').value.trim();
+
+  // Validate name
+  if (!name) {
+    document.getElementById('rsvp-name').classList.add('error');
+    document.getElementById('err-name').classList.add('show');
+    valid = false;
+  } else {
+    document.getElementById('rsvp-name').classList.remove('error');
+    document.getElementById('err-name').classList.remove('show');
+  }
+
+  // Validate phone
+  if (!phone || phone.length < 9) {
+    document.getElementById('rsvp-phone').classList.add('error');
+    document.getElementById('err-phone').classList.add('show');
+    valid = false;
+  } else {
+    document.getElementById('rsvp-phone').classList.remove('error');
+    document.getElementById('err-phone').classList.remove('show');
+  }
+
+  // Validate attend
+  if (!attendStatus) {
+    document.getElementById('err-attend').classList.add('show');
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  // Show thank you
+  const form = document.getElementById('rsvp-form');
+  const ty = document.getElementById('rsvp-thankyou');
+  const icon = document.getElementById('thankyou-icon');
+  const title = document.getElementById('thankyou-title');
+  const sub = document.getElementById('thankyou-sub');
+
+  form.style.display = 'none';
+  ty.classList.add('show');
+
+  if (attendStatus === 'yes') {
+    icon.textContent = '🎉';
+    title.textContent = currentLang === 'si' ? 'ස්තූතියි!' : 'See You There!';
+    sub.innerHTML = currentLang === 'si'
+      ? `ආදරණීය ${name},<br/>ඔබේ ප්‍රතිචාරය ලැබුණි. ඔබව හමු වීමට අපි ඉතා ආශාවෙන් සිටිමු!<br/>සැප්තැම්බර් 20 දින හමු වෙමු! 🥂`
+      : `Dear ${name},<br/>We've received your RSVP — we are SO excited to celebrate with you!<br/>See you on September 20, 2025! 🥂`;
+  } else {
+    icon.textContent = '💌';
+    title.textContent = currentLang === 'si' ? 'ස්තූතියි!' : 'Thank You!';
+    sub.innerHTML = currentLang === 'si'
+      ? `ආදරණීය ${name},<br/>ඔබ සහභාගි විය නොහැකි වීම කනගාටුදායකය. ඔබේ ශුභ පැතුම් සතුටින් ලැබෙනු ඇත!`
+      : `Dear ${name},<br/>We're sad you can't make it, but we appreciate you letting us know. Your wishes mean the world to us! 💕`;
+  }
+  showToast('✅ RSVP submitted successfully!');
+}
+
+/* ==========================================
+   GUEST WISHES
+========================================== */
+function submitWish(e) {
+  e.preventDefault();
+  const name = document.getElementById('wish-name').value.trim();
+  const msg = document.getElementById('wish-msg').value.trim();
+  if (!name || !msg) {
+    showToast('⚠️ Please enter your name and wish.');
+    return;
+  }
+  addWishCard(name, msg);
+  document.getElementById('wish-name').value = '';
+  document.getElementById('wish-msg').value = '';
+  showToast('🌸 Your wish has been added!');
+}
+
+function addWishCard(name, msg) {
+  const grid = document.getElementById('wishes-grid');
+  const card = document.createElement('div');
+  card.className = 'wish-card';
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  card.innerHTML = `
+    <p class="wish-author">${escapeHTML(name)} 💝</p>
+    <p class="wish-text">${escapeHTML(msg)}</p>
+    <p class="wish-time">Guest · ${dateStr}</p>
+  `;
+  grid.insertBefore(card, grid.firstChild);
+}
+
+function escapeHTML(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+
+/* ==========================================
+   GALLERY LIGHTBOX
+========================================== */
+const galleryTitles = [
+  'How We Met 💑',
+  'Our First Adventure 🌄',
+  'The Proposal 💍',
+  'Engagement Day 🌸',
+  'Pre-Wedding Shoot 📸',
+  'Forever Begins ✨'
+];
+const galleryIcons = ['💑', '🌄', '💍', '🌸', '📸', '✨'];
+
+function openLightbox(idx) {
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  lb.classList.add('open');
+  lbImg.innerHTML = `
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;width:100%;height:100%;padding:3rem;background:linear-gradient(135deg,#1a0d05 0%,#0d0822 100%);">
+      <div style="font-size:5rem;filter:drop-shadow(0 0 20px rgba(201,168,76,0.5));">${galleryIcons[idx]}</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#E8C97A;text-align:center;">${galleryTitles[idx]}</div>
+      <div style="font-family:'Inter',sans-serif;font-size:0.8rem;color:rgba(255,255,255,0.3);letter-spacing:0.1em;text-transform:uppercase;">Prabod & Sanduni · 2025</div>
+    </div>
+  `;
+  document.body.style.overflow = 'hidden';
+  document.addEventListener('keydown', handleLightboxKey);
+}
+
+function closeLightbox(e) {
+  if (e && e.target !== document.getElementById('lightbox') && e.target !== document.getElementById('lightbox-close')) return;
+  const lb = document.getElementById('lightbox');
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+  document.removeEventListener('keydown', handleLightboxKey);
+}
+
+function handleLightboxKey(e) {
+  if (e.key === 'Escape') closeLightbox();
+}
+
+/* ==========================================
+   SHARE FUNCTIONS
+========================================== */
+function shareWhatsApp(e) {
+  e.preventDefault();
+  const msg = encodeURIComponent(`${PAGE_TITLE}\n${PAGE_URL}`);
+  window.open(`https://wa.me/?text=${msg}`, '_blank');
+}
+
+function shareFacebook(e) {
+  e.preventDefault();
+  const url = encodeURIComponent(PAGE_URL);
+  window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'width=600,height=400');
+}
+
+function copyLink() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(PAGE_URL).then(() => {
+      showToast('🔗 Link copied to clipboard!');
+    }).catch(() => fallbackCopy());
+  } else {
+    fallbackCopy();
+  }
+}
+
+function fallbackCopy() {
+  const ta = document.createElement('textarea');
+  ta.value = PAGE_URL;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('🔗 Link copied!');
+  } catch {
+    showToast('⚠️ Could not copy link.');
+  }
+  document.body.removeChild(ta);
+}
+
+/* ==========================================
+   CALENDAR
+========================================== */
+function addToGoogleCalendar(e) {
+  e.preventDefault();
+  const start = '20250920T100000';
+  const end = '20250921T000000';
+  const tz = 'Asia/Colombo';
+  const title = encodeURIComponent('Prabod & Sanduni Wedding');
+  const loc = encodeURIComponent('The Grand Kandyan Ballroom, 56 Dalada Veediya, Kandy 20000, Sri Lanka');
+  const details = encodeURIComponent('You are cordially invited to the wedding of Prabod Kumara & Sanduni Perera. Poruwa Ceremony at 10:00 AM (Nekath: 10:17 AM). Reception at 7:00 PM.');
+  const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&ctz=${tz}&location=${loc}&details=${details}`;
+  window.open(url, '_blank');
+}
+
+function downloadICS() {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//WedLanka//Wedding Invitation//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'DTSTART;TZID=Asia/Colombo:20250920T100000',
+    'DTEND;TZID=Asia/Colombo:20250920T235900',
+    'SUMMARY:Prabod & Sanduni Wedding 💍',
+    'LOCATION:The Grand Kandyan Ballroom\\, 56 Dalada Veediya\\, Kandy 20000\\, Sri Lanka',
+    'DESCRIPTION:You are cordially invited to the wedding of Prabod Kumara & Sanduni Perera.\\nPoruwa Ceremony: 10:00 AM (Nekath: 10:17 AM)\\nReception: 7:00 PM onwards\\nContact: +94 77 123 4567',
+    'URL:https://wedlanka.lk/invite/prabod-sanduni',
+    'STATUS:CONFIRMED',
+    'SEQUENCE:0',
+    'BEGIN:VALARM',
+    'TRIGGER:-P7D',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Wedding Reminder: Prabod & Sanduni - 1 week to go!',
+    'END:VALARM',
+    'BEGIN:VALARM',
+    'TRIGGER:-P1D',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Wedding Reminder: Prabod & Sanduni - Tomorrow!',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'prabod-sanduni-wedding.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('📅 Calendar event downloaded!');
+}
+
+/* ==========================================
+   TOAST NOTIFICATION
+========================================== */
+let toastTimer = null;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3000);
+}
+
+/* ==========================================
+   GOLD DIVIDER ANIMATION TRIGGER
+========================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const dividers = document.querySelectorAll('.gold-divider');
+  const dividerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('animated');
+        dividerObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  dividers.forEach(d => dividerObserver.observe(d));
+});
+</script>
+
+</body>
+</html>

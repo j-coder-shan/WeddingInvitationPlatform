@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Place your WedLanka digital wedding invitation order. Fill in your wedding details, customize your design, and receive your beautiful invitation within 24 hours." />
+  <meta name="keywords" content="order wedding invitation Sri Lanka, digital wedding card order, WedLanka order, Sinhala wedding invitation" />
+  <meta property="og:title" content="Place Your Order — WedLanka" />
+  <meta property="og:description" content="Order your premium Sri Lankan digital wedding invitation in minutes. No online payment required." />
+  <meta property="og:type" content="website" />
+  <title>Place Your Order — WedLanka | Sri Lankan Digital Wedding Invitations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================
+       CSS CUSTOM PROPERTIES
+    =========================== */
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #8B6914;
+      --crimson: #7C1B2E;
+      --crimson-dark: #4A0011;
+      --ivory: #FAF6EF;
+      --ivory-dark: #F0EAE0;
+      --dark: #0F0A05;
+      --dark-surface: #1C1208;
+      --dark-card: #1a1005;
+      --text-dark: #2C1810;
+      --text-medium: #6B4C30;
+      --white: #FFFFFF;
+      --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(201,168,76,0.2);
+      --shadow-gold: 0 0 30px rgba(201,168,76,0.15);
+      --gradient-hero: linear-gradient(135deg, #0F0A05 0%, #1C0A12 50%, #0A0A1A 100%);
+      --gradient-gold: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A, #C9A84C);
+      --gradient-crimson: linear-gradient(135deg, #4A0011, #7C1B2E, #A0253D);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-sinhala: 'Noto Sans Sinhala', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 16px;
+      --radius-sm: 8px;
+    }
+
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background-color: var(--dark);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      background: rgba(15, 10, 5, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      height: 60px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gradient-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--dark);
+      box-shadow: var(--shadow-gold);
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .logo-text .gold { color: var(--gold); }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 14px;
+      right: 14px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: center;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    /* Nav Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .lang-btn {
+      padding: 6px 12px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.6);
+      transition: var(--transition);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+    }
+    .lang-btn.active {
+      background: var(--gradient-gold);
+      color: var(--dark);
+      border-radius: 20px;
+    }
+    .btn-nav-login {
+      padding: 8px 20px;
+      border: 1.5px solid rgba(201,168,76,0.4);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      transition: var(--transition);
+    }
+    .btn-nav-login:hover { border-color: var(--gold); color: var(--gold-light); }
+    .btn-nav-start {
+      padding: 8px 22px;
+      background: var(--gradient-gold);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    }
+    .btn-nav-start:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(201,168,76,0.45); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1001;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile Nav Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 6, 2, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu.open { display: flex; opacity: 1; pointer-events: auto; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--white);
+      padding: 12px 32px;
+      transition: var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn-nav-login { display: none; }
+      .hamburger { display: flex; }
+      .lang-toggle { display: none; }
+    }
+
+    /* ===========================
+       PAGE HEADER
+    =========================== */
+    .page-header {
+      padding: 100px 5% 50px;
+      background: var(--gradient-hero);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,168,76,0.1) 0%, transparent 60%);
+    }
+    .page-header-content { position: relative; z-index: 2; }
+    .page-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.8rem;
+      padding: 5px 14px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50px;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700; line-height: 1.15;
+      background: linear-gradient(135deg, #FFFFFF 0%, #E8C97A 50%, #FFFFFF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+    }
+    .page-sinhala {
+      font-family: var(--font-sinhala);
+      font-size: 1.1rem; color: var(--gold-light); opacity: 0.8;
+    }
+
+    /* ===========================
+       PROGRESS STEPS
+    =========================== */
+    .progress-container {
+      padding: 1.5rem 5% 0;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-top: 1.5rem;
+    }
+    .progress-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      flex: 1;
+    }
+    .step-circle {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 2px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 600;
+      color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.03);
+      transition: var(--transition);
+      position: relative;
+      z-index: 2;
+    }
+    .step-circle.active {
+      border-color: var(--gold);
+      background: var(--gradient-gold);
+      color: var(--dark);
+      box-shadow: 0 0 20px rgba(201,168,76,0.35);
+    }
+    .step-circle.completed {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.15);
+      color: var(--gold);
+    }
+    .step-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .progress-step.active .step-label { color: var(--gold-light); }
+    .progress-step.completed .step-label { color: var(--gold); }
+    .step-connector {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 0 -1px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-connector.done { background: rgba(201,168,76,0.4); }
+    @media (max-width: 480px) {
+      .step-label { display: none; }
+      .step-circle { width: 30px; height: 30px; font-size: 0.75rem; }
+    }
+
+    /* ===========================
+       FORM CONTAINER
+    =========================== */
+    .order-main {
+      padding: 2.5rem 5% 5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* ===========================
+       STEP PANELS
+    =========================== */
+    .step-panel {
+      display: none;
+      animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1) both;
+    }
+    .step-panel.active { display: block; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-40px); }
+    }
+    .step-panel.sliding-out {
+      display: block;
+      animation: slideOut 0.3s cubic-bezier(0.4,0,0.2,1) both;
+    }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .step-subtitle {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 2rem;
+    }
+
+    /* ===========================
+       TEMPLATE MINI CARDS (STEP 1)
+    =========================== */
+    .mini-template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 600px) {
+      .mini-template-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .mini-card {
+      border: 2px solid rgba(201,168,76,0.15);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+    .mini-card:hover { border-color: rgba(201,168,76,0.45); transform: translateY(-3px); }
+    .mini-card.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(201,168,76,0.3);
+    }
+    .mini-card-thumb {
+      height: 100px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mini-card-thumb .mini-couple {
+      font-family: var(--font-script);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.75);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+      position: relative; z-index: 2;
+    }
+    .mini-card-thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+    }
+    .mini-card-info {
+      padding: 8px 10px;
+      background: rgba(28,18,8,0.95);
+    }
+    .mini-card-name {
+      font-family: var(--font-display);
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--white); margin-bottom: 2px;
+    }
+    .mini-card-price {
+      font-size: 0.7rem; color: var(--gold);
+      font-weight: 600;
+    }
+    .mini-check {
+      position: absolute;
+      top: 6px; right: 6px;
+      width: 22px; height: 22px;
+      background: var(--gradient-gold);
+      border-radius: 50%;
+      display: none;
+      align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      color: var(--dark);
+      font-weight: 700;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .mini-card.selected .mini-check { display: flex; }
+
+    .view-all-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.875rem; color: var(--gold-light);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding-bottom: 1px;
+      transition: var(--transition);
+    }
+    .view-all-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ===========================
+       FORM FIELDS
+    =========================== */
+    .form-section-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--gold-light);
+      margin: 2rem 0 1rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .form-section-title::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: rgba(201,168,76,0.15);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-grid.single { grid-template-columns: 1fr; }
+    .form-group {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .form-group.span-2 { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    label span.optional {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: rgba(255,255,255,0.28);
+      margin-left: 4px;
+      font-size: 0.72rem;
+    }
+    label span.required {
+      color: var(--crimson);
+      margin-left: 2px;
+    }
+    label .sinhala-note {
+      font-family: var(--font-sinhala);
+      font-size: 0.72rem;
+      color: rgba(201,168,76,0.5);
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    input[type="url"],
+    input[type="email"],
+    textarea,
+    select {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      color: var(--white);
+      width: 100%;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+      -webkit-appearance: none;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.7) sepia(1) saturate(2) hue-rotate(10deg);
+      cursor: pointer;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1), 0 0 20px rgba(201,168,76,0.08);
+      background: rgba(255,255,255,0.06);
+    }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.2); }
+    textarea { resize: vertical; min-height: 100px; }
+    select { color: rgba(255,255,255,0.7); cursor: pointer; }
+    select option { background: #1a1005; color: #fff; }
+
+    .field-error {
+      font-size: 0.72rem;
+      color: #FF6B6B;
+      display: none;
+      margin-top: 2px;
+    }
+    .field-error.show { display: block; }
+    input.error, textarea.error, select.error {
+      border-color: rgba(255,107,107,0.6);
+      box-shadow: 0 0 0 3px rgba(255,107,107,0.08);
+    }
+
+    /* ===========================
+       VENUE TOGGLE
+    =========================== */
+    .toggle-group {
+      display: flex; gap: 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.2);
+      width: fit-content;
+    }
+    .toggle-option {
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: var(--transition);
+      background: transparent;
+      border: none;
+    }
+    .toggle-option.active {
+      background: var(--gradient-gold);
+      color: var(--dark);
+      font-weight: 600;
+    }
+    .toggle-option:hover:not(.active) { color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.04); }
+
+    /* ===========================
+       LANGUAGE TOGGLE (STEP 4)
+    =========================== */
+    .lang-toggle-group {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .lang-btn {
+      padding: 10px 22px;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem; font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      transition: var(--transition);
+      background: transparent;
+    }
+    .lang-btn:hover { border-color: rgba(201,168,76,0.5); color: rgba(255,255,255,0.85); }
+    .lang-btn.active {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.12);
+      color: var(--gold-light);
+      box-shadow: 0 0 15px rgba(201,168,76,0.15);
+    }
+
+    /* ===========================
+       COLOR SWATCHES
+    =========================== */
+    .color-swatches {
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    }
+    .swatch-option {
+      position: relative;
+      cursor: pointer;
+    }
+    .swatch-option input[type="radio"] {
+      position: absolute; opacity: 0; width: 0; height: 0;
+    }
+    .swatch-circle {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      position: relative;
+    }
+    .swatch-option input:checked + .swatch-circle {
+      border-color: var(--white);
+      box-shadow: 0 0 0 2px var(--gold), 0 0 20px rgba(201,168,76,0.3);
+      transform: scale(1.1);
+    }
+    .swatch-circle::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.9);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .swatch-option input:checked + .swatch-circle::after { opacity: 1; }
+    .swatch-label {
+      text-align: center;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 4px;
+    }
+    .swatch-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+    /* ===========================
+       CHAR COUNTER
+    =========================== */
+    .char-counter {
+      text-align: right;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      margin-top: 4px;
+    }
+    .char-counter.warning { color: #FFB84C; }
+    .char-counter.over { color: #FF6B6B; }
+
+    /* ===========================
+       PHOTO UPLOAD
+    =========================== */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .upload-box {
+      border: 2px dashed rgba(201,168,76,0.2);
+      border-radius: var(--radius-sm);
+      min-height: 140px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,0.02);
+    }
+    .upload-box:hover { border-color: rgba(201,168,76,0.5); background: rgba(201,168,76,0.04); }
+    .upload-box.has-file { border-style: solid; border-color: rgba(201,168,76,0.4); }
+    .upload-icon { font-size: 1.8rem; opacity: 0.4; }
+    .upload-label-text { font-size: 0.72rem; color: rgba(255,255,255,0.35); text-align: center; line-height: 1.4; }
+    .upload-title { font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.5); text-align: center; }
+    .upload-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .upload-preview {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      display: none;
+    }
+    .upload-preview-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none; align-items: center; justify-content: center;
+      font-size: 0.72rem; color: #fff;
+    }
+    .upload-box:hover .upload-preview-overlay { display: flex; }
+    .upload-note {
+      font-size: 0.75rem; color: rgba(255,255,255,0.3);
+      line-height: 1.5;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    @media (max-width: 480px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    .gallery-item {
+      border: 2px dashed rgba(201,168,76,0.2);
+      border-radius: var(--radius-sm);
+      height: 100px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; cursor: pointer; transition: var(--transition);
+      position: relative; overflow: hidden;
+      background: rgba(255,255,255,0.02);
+      font-size: 1rem; color: rgba(255,255,255,0.25);
+    }
+    .gallery-item:hover { border-color: rgba(201,168,76,0.4); }
+    .gallery-item span { font-size: 0.65rem; color: rgba(255,255,255,0.25); }
+    .gallery-item input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+    /* ===========================
+       REVIEW SECTION (STEP 5)
+    =========================== */
+    .review-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .review-card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .review-card-title {
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 600;
+      color: var(--gold-light);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .review-edit-btn {
+      font-size: 0.75rem; font-weight: 500;
+      color: rgba(201,168,76,0.7);
+      padding: 4px 10px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 50px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .review-edit-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    .review-row {
+      display: flex; gap: 1rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+    .review-row dt {
+      color: rgba(255,255,255,0.35);
+      min-width: 140px;
+      font-weight: 500;
+    }
+    .review-row dd { color: rgba(255,255,255,0.8); }
+
+    /* Package Card */
+    .package-card {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .package-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--white);
+    }
+    .package-price {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 700;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Notice Box */
+    .notice-box {
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      background: rgba(201,168,76,0.05);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .notice-box::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--gradient-gold);
+      border-radius: 3px 0 0 3px;
+    }
+    .notice-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      margin-bottom: 0.8rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .notice-steps {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.6rem;
+      counter-reset: steps;
+    }
+    .notice-steps li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.85rem; color: rgba(255,255,255,0.65);
+      counter-increment: steps;
+    }
+    .notice-steps li::before {
+      content: counter(steps);
+      min-width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Bank Details */
+    .bank-details {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .bank-title {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+      margin-bottom: 0.75rem;
+    }
+    .bank-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      font-size: 0.875rem;
+    }
+    .bank-row:last-child { border-bottom: none; }
+    .bank-row dt { color: rgba(255,255,255,0.4); }
+    .bank-row dd { color: var(--white); font-weight: 500; }
+    .bank-row dd.highlight { color: var(--gold); font-weight: 700; font-family: var(--font-display); font-size: 1rem; }
+
+    /* Terms */
+    .terms-check {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+    }
+    .terms-check input[type="checkbox"] {
+      width: 18px; height: 18px; min-width: 18px;
+      accent-color: var(--gold);
+      cursor: pointer; margin-top: 2px;
+    }
+    .terms-check span {
+      font-size: 0.85rem; color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+    .terms-check span a { color: var(--gold); text-decoration: underline; }
+    .terms-error { font-size: 0.72rem; color: #FF6B6B; display: none; margin-top: -1rem; margin-bottom: 1rem; }
+    .terms-error.show { display: block; }
+
+    /* ===========================
+       NAVIGATION BUTTONS
+    =========================== */
+    .step-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2.5rem;
+      gap: 1rem;
+    }
+    .btn-back {
+      display: flex; align-items: center; gap: 6px;
+      padding: 12px 24px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      font-size: 0.9rem; font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      transition: var(--transition);
+    }
+    .btn-back:hover { border-color: rgba(255,255,255,0.25); color: rgba(255,255,255,0.8); }
+    .btn-next {
+      display: flex; align-items: center; gap: 8px;
+      padding: 13px 32px;
+      background: var(--gradient-gold);
+      border-radius: 10px;
+      font-size: 0.95rem; font-weight: 600;
+      color: var(--dark);
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+      margin-left: auto;
+    }
+    .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.45); }
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--gradient-gold);
+      border-radius: 12px;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--dark);
+      transition: var(--transition);
+      box-shadow: 0 4px 25px rgba(201,168,76,0.35);
+      letter-spacing: 0.03em;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(201,168,76,0.5); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ===========================
+       SUCCESS STATE
+    =========================== */
+    #successScreen {
+      display: none;
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+    #successScreen.show { display: block; }
+
+    .success-animation {
+      position: relative;
+      width: 100px; height: 100px;
+      margin: 0 auto 2rem;
+    }
+    .success-ring {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.1);
+      border: 2px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      animation: successPulse 2s ease infinite;
+      position: relative;
+    }
+    @keyframes successPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.3); }
+      50% { box-shadow: 0 0 0 20px rgba(201,168,76,0); }
+    }
+    .success-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 700;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .success-sinhala {
+      font-family: var(--font-sinhala);
+      font-size: 1rem; color: var(--gold-light);
+      opacity: 0.75; margin-bottom: 1rem;
+    }
+    .success-subtitle { font-size: 0.9rem; color: rgba(255,255,255,0.5); margin-bottom: 2rem; }
+
+    .order-ref-box {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border: 2px solid rgba(201,168,76,0.4);
+      border-radius: var(--radius-sm);
+      margin: 1rem auto 2rem;
+      background: rgba(201,168,76,0.05);
+    }
+    .order-ref-label {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+      margin-bottom: 4px;
+    }
+    .order-ref-number {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 700;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.05em;
+    }
+
+    .success-instructions {
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+    .success-bank-details {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-sm);
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .success-actions { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px;
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 10px;
+      font-size: 0.9rem; font-weight: 500;
+      color: var(--gold-light);
+      transition: var(--transition);
+    }
+    .btn-download:hover { border-color: var(--gold); background: rgba(201,168,76,0.06); }
+    .btn-home-link {
+      font-size: 0.85rem; color: rgba(255,255,255,0.35);
+      text-decoration: underline;
+    }
+    .btn-home-link:hover { color: rgba(255,255,255,0.6); }
+
+    /* Confetti */
+    .confetti-container {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 5000;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px; height: 10px;
+      top: -20px;
+      animation: confettiFall linear forwards;
+      border-radius: 2px;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg) translateX(var(--drift)); opacity: 0; }
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: #080503;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 3rem 5% 1.5rem;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand .logo-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+    .footer-logo-icon { width: 36px; height: 36px; background: var(--gradient-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .footer-logo-text { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; background: var(--gradient-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.7; }
+    .footer-brand .sinhala-tagline { font-family: var(--font-sinhala); font-size: 0.8rem; color: rgba(201,168,76,0.5); margin-top: 0.5rem; }
+    .footer-col h4 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul li a { font-size: 0.85rem; color: rgba(255,255,255,0.45); transition: color 0.25s; }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+    .footer-bottom a { color: var(--gold); }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; transition: var(--transition);
+    }
+    .footer-social a:hover { background: rgba(201,168,76,0.12); border-color: var(--gold); }
+
+    /* Misc */
+    .divider-line {
+      height: 1px;
+      background: rgba(255,255,255,0.05);
+      margin: 2rem 0;
+    }
+    .thumb-1 { background: linear-gradient(145deg, #3d2c00, #c9a84c, #faf0c8, #e8c97a); }
+    .thumb-2 { background: linear-gradient(145deg, #2a0008, #7c1b2e, #c9a84c, #4a0011); }
+    .thumb-4 { background: linear-gradient(145deg, #0a0a2a, #1a2a5a, #c9a84c, #2a3a7a); }
+    .thumb-9 { background: linear-gradient(145deg, #050505, #1a1a00, #c9a84c, #000000); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo" aria-label="WedLanka Home">
+        <div class="logo-icon">W</div>
+        <div class="logo-text"><span class="gold">ed</span>Lanka</div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" role="navigation" aria-label="Main navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="templates.html">Templates</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <!-- Desktop Actions -->
+      <div class="nav-actions">
+        <!-- Language Toggle -->
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button class="lang-btn active" id="lang-en" onclick="setLang('en')" aria-pressed="true">EN</button>
+          <button class="lang-btn" id="lang-si" onclick="setLang('si')" aria-pressed="false">සිං</button>
+        </div>
+        <a href="dashboard.html" class="btn-nav-login">Login</a>
+        <a href="order.html" class="btn-nav-start">Get Started</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu Drawer -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="templates.html" onclick="closeMobileMenu()">Templates</a>
+  <a href="index.html#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+  <a href="index.html#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+  <div class="mobile-menu-actions">
+    <a href="dashboard.html" class="btn-nav-login">Login</a>
+    <a href="order.html" class="btn-nav-start">Get Started</a>
+  </div>
+</div>
+
+  <!-- ===========================
+       PAGE HEADER
+  =========================== -->
+  <header class="page-header" role="banner">
+    <div class="page-header-content">
+      <span class="page-eyebrow">✦ New Order ✦</span>
+      <h1 class="page-title">Place Your Order</h1>
+      <p class="page-sinhala">ඔබේ ඇණවුම ලබා දෙන්න</p>
+
+      <!-- PROGRESS STEPS -->
+      <div class="progress-container" role="navigation" aria-label="Order progress">
+        <div class="progress-steps" id="progressSteps">
+          <div class="progress-step active" id="pStep1">
+            <div class="step-circle active" id="pCircle1">1</div>
+            <span class="step-label">Template</span>
+          </div>
+          <div class="step-connector" id="pConn1"></div>
+          <div class="progress-step" id="pStep2">
+            <div class="step-circle" id="pCircle2">2</div>
+            <span class="step-label">Details</span>
+          </div>
+          <div class="step-connector" id="pConn2"></div>
+          <div class="progress-step" id="pStep3">
+            <div class="step-circle" id="pCircle3">3</div>
+            <span class="step-label">Venue</span>
+          </div>
+          <div class="step-connector" id="pConn3"></div>
+          <div class="progress-step" id="pStep4">
+            <div class="step-circle" id="pCircle4">4</div>
+            <span class="step-label">Customize</span>
+          </div>
+          <div class="step-connector" id="pConn4"></div>
+          <div class="progress-step" id="pStep5">
+            <div class="step-circle" id="pCircle5">5</div>
+            <span class="step-label">Review</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===========================
+       MAIN FORM AREA
+  =========================== -->
+  <main class="order-main" role="main" aria-label="Order Form">
+    <div id="orderFormArea">
+
+      <!-- ================
+           STEP 1: TEMPLATE
+      ================ -->
+      <section class="step-panel active" id="step1Panel" aria-label="Step 1: Select Template" aria-current="step">
+        <h2 class="step-title">Select Your Template</h2>
+        <p class="step-subtitle">Choose the invitation design that speaks to your heart</p>
+
+        <div class="mini-template-grid" id="miniTemplateGrid">
+          <!-- Mini Card 1 -->
+          <div class="mini-card" data-template-id="1" data-template-name="Poruwa Elegance" data-template-price="LKR 5,000" onclick="selectTemplate(this)">
+            <div class="mini-check">✓</div>
+            <div class="mini-card-thumb thumb-1">
+              <span class="mini-couple">Amara &amp; Kamal</span>
+            </div>
+            <div class="mini-card-info">
+              <div class="mini-card-name">Poruwa Elegance</div>
+              <div class="mini-card-price">LKR 5,000</div>
+            </div>
+          </div>
+          <!-- Mini Card 2 -->
+          <div class="mini-card" data-template-id="2" data-template-name="Royal Kandyan" data-template-price="LKR 9,999" onclick="selectTemplate(this)">
+            <div class="mini-check">✓</div>
+            <div class="mini-card-thumb thumb-2">
+              <span class="mini-couple">Sanduni &amp; Prabod</span>
+            </div>
+            <div class="mini-card-info">
+              <div class="mini-card-name">Royal Kandyan</div>
+              <div class="mini-card-price">LKR 9,999</div>
+            </div>
+          </div>
+          <!-- Mini Card 4 -->
+          <div class="mini-card" data-template-id="4" data-template-name="Golden Heritage" data-template-price="LKR 9,999" onclick="selectTemplate(this)">
+            <div class="mini-check">✓</div>
+            <div class="mini-card-thumb thumb-4">
+              <span class="mini-couple">Nimesha &amp; Roshan</span>
+            </div>
+            <div class="mini-card-info">
+              <div class="mini-card-name">Golden Heritage</div>
+              <div class="mini-card-price">LKR 9,999</div>
+            </div>
+          </div>
+          <!-- Mini Card 9 -->
+          <div class="mini-card" data-template-id="9" data-template-name="Heritage Grand" data-template-price="LKR 19,999" onclick="selectTemplate(this)">
+            <div class="mini-check">✓</div>
+            <div class="mini-card-thumb thumb-9">
+              <span class="mini-couple">Chamodi &amp; Ashen</span>
+            </div>
+            <div class="mini-card-info">
+              <div class="mini-card-name">Heritage Grand</div>
+              <div class="mini-card-price">LKR 19,999</div>
+            </div>
+          </div>
+        </div>
+
+        <p id="step1Error" class="field-error" style="font-size:0.82rem; margin-bottom:1rem;">Please select a template to continue.</p>
+        <a href="templates.html" class="view-all-link">Or view all 9 templates →</a>
+
+        <div class="step-nav">
+          <div></div>
+          <button class="btn-next" id="nextStep1Btn" onclick="nextStep(1)">
+            Next: Wedding Details <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================
+           STEP 2: WEDDING DETAILS
+      ================ -->
+      <section class="step-panel" id="step2Panel" aria-label="Step 2: Wedding Details">
+        <h2 class="step-title">Wedding Details</h2>
+        <p class="step-subtitle">Tell us about the couple and the special day</p>
+
+        <div class="form-section-title">Bride's Information</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="brideNameEn">Bride's Full Name (English)<span class="required">*</span></label>
+            <input type="text" id="brideNameEn" name="brideNameEn" placeholder="e.g., Sanduni Perera" autocomplete="off" />
+            <span class="field-error" id="brideNameEnError">Please enter the bride's full name.</span>
+          </div>
+          <div class="form-group">
+            <label for="brideNameSi">Bride's Name (Sinhala)<span class="optional">optional</span><span class="sinhala-note">ස්ත්රීන් නාමය</span></label>
+            <input type="text" id="brideNameSi" name="brideNameSi" placeholder="e.g., සඳුනි පෙරේරා" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-section-title">Groom's Information</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="groomNameEn">Groom's Full Name (English)<span class="required">*</span></label>
+            <input type="text" id="groomNameEn" name="groomNameEn" placeholder="e.g., Prabod Hashanth" autocomplete="off" />
+            <span class="field-error" id="groomNameEnError">Please enter the groom's full name.</span>
+          </div>
+          <div class="form-group">
+            <label for="groomNameSi">Groom's Name (Sinhala)<span class="optional">optional</span></label>
+            <input type="text" id="groomNameSi" name="groomNameSi" placeholder="e.g., ප්‍රබෝද් හෂාන්ත්" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-section-title">Ceremony Details</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="weddingDate">Wedding Date<span class="required">*</span></label>
+            <input type="date" id="weddingDate" name="weddingDate" />
+            <span class="field-error" id="weddingDateError">Please select the wedding date.</span>
+          </div>
+          <div class="form-group">
+            <label for="ceremonyTime">Ceremony Start Time<span class="required">*</span></label>
+            <input type="time" id="ceremonyTime" name="ceremonyTime" />
+            <span class="field-error" id="ceremonyTimeError">Please enter the ceremony start time.</span>
+          </div>
+          <div class="form-group">
+            <label for="nekathTime">Nekath / Auspicious Time<span class="optional">optional</span></label>
+            <input type="time" id="nekathTime" name="nekathTime" />
+          </div>
+          <div class="form-group">
+            <label for="receptionTime">Reception Time<span class="optional">optional</span></label>
+            <input type="time" id="receptionTime" name="receptionTime" />
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-back" onclick="prevStep(2)">← Back</button>
+          <button class="btn-next" onclick="nextStep(2)">Next: Venue Details →</button>
+        </div>
+      </section>
+
+      <!-- ================
+           STEP 3: VENUE DETAILS
+      ================ -->
+      <section class="step-panel" id="step3Panel" aria-label="Step 3: Venue Details">
+        <h2 class="step-title">Venue Details</h2>
+        <p class="step-subtitle">Where will the celebration take place?</p>
+
+        <div class="form-section-title">Ceremony Venue</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ceremonyVenueName">Ceremony Venue Name<span class="required">*</span></label>
+            <input type="text" id="ceremonyVenueName" name="ceremonyVenueName" placeholder="e.g., Kandyan Arts Residency" />
+            <span class="field-error" id="ceremonyVenueNameError">Please enter the ceremony venue name.</span>
+          </div>
+          <div class="form-group">
+            <label for="ceremonyCity">City<span class="required">*</span></label>
+            <input type="text" id="ceremonyCity" name="ceremonyCity" placeholder="e.g., Kandy" />
+            <span class="field-error" id="ceremonyCityError">Please enter the city.</span>
+          </div>
+          <div class="form-group span-2">
+            <label for="ceremonyAddress">Full Address<span class="required">*</span></label>
+            <input type="text" id="ceremonyAddress" name="ceremonyAddress" placeholder="e.g., 125, Peradeniya Road, Kandy, 20000" />
+            <span class="field-error" id="ceremonyAddressError">Please enter the full address.</span>
+          </div>
+          <div class="form-group span-2">
+            <label for="ceremonyMapsLink">Google Maps Link<span class="optional">optional</span></label>
+            <input type="url" id="ceremonyMapsLink" name="ceremonyMapsLink" placeholder="https://maps.google.com/..." />
+          </div>
+        </div>
+
+        <div class="form-section-title">Reception Venue</div>
+        <div style="margin-bottom:1.2rem;">
+          <div class="toggle-group" role="group" aria-label="Reception venue location">
+            <button class="toggle-option active" id="venueToggleSame" onclick="toggleReceptionVenue('same')">Same as Ceremony</button>
+            <button class="toggle-option" id="venueToggleDiff" onclick="toggleReceptionVenue('different')">Different Venue</button>
+          </div>
+        </div>
+
+        <div id="receptionVenueFields" style="display:none;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="receptionVenueName">Reception Venue Name<span class="required">*</span></label>
+              <input type="text" id="receptionVenueName" name="receptionVenueName" placeholder="e.g., Helga's Folly" />
+              <span class="field-error" id="receptionVenueNameError">Please enter the reception venue name.</span>
+            </div>
+            <div class="form-group">
+              <label for="receptionCity">City</label>
+              <input type="text" id="receptionCity" name="receptionCity" placeholder="e.g., Kandy" />
+            </div>
+            <div class="form-group span-2">
+              <label for="receptionAddress">Reception Full Address<span class="required">*</span></label>
+              <input type="text" id="receptionAddress" name="receptionAddress" placeholder="Full address of reception venue" />
+              <span class="field-error" id="receptionAddressError">Please enter the reception venue address.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-back" onclick="prevStep(3)">← Back</button>
+          <button class="btn-next" onclick="nextStep(3)">Next: Customize →</button>
+        </div>
+      </section>
+
+      <!-- ================
+           STEP 4: CUSTOMIZE
+      ================ -->
+      <section class="step-panel" id="step4Panel" aria-label="Step 4: Customize">
+        <h2 class="step-title">Customize Your Invitation</h2>
+        <p class="step-subtitle">Make it uniquely yours with personal touches</p>
+
+        <!-- Language -->
+        <div class="form-section-title">Invitation Language</div>
+        <div class="lang-toggle-group" role="group" aria-label="Select invitation language">
+          <button class="lang-btn active" data-lang="english" id="langEnBtn" onclick="selectLang('english')">English</button>
+          <button class="lang-btn" data-lang="sinhala" id="langSiBtn" onclick="selectLang('sinhala')">සිංහල</button>
+          <button class="lang-btn" data-lang="both" id="langBothBtn" onclick="selectLang('both')">Both / දෙකම</button>
+        </div>
+        <input type="hidden" id="selectedLang" value="english" />
+
+        <!-- Color Theme -->
+        <div class="form-section-title">Color Theme</div>
+        <div class="color-swatches" role="group" aria-label="Select color theme">
+          <label class="swatch-option swatch-wrap">
+            <input type="radio" name="colorTheme" value="gold" id="colorGold" checked />
+            <div class="swatch-circle" style="background: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A);" title="Gold Classic"></div>
+            <span class="swatch-label">Gold Classic</span>
+          </label>
+          <label class="swatch-option swatch-wrap">
+            <input type="radio" name="colorTheme" value="crimson" id="colorCrimson" />
+            <div class="swatch-circle" style="background: linear-gradient(135deg, #4A0011, #7C1B2E, #A0253D);" title="Crimson Royal"></div>
+            <span class="swatch-label">Crimson Royal</span>
+          </label>
+          <label class="swatch-option swatch-wrap">
+            <input type="radio" name="colorTheme" value="navy" id="colorNavy" />
+            <div class="swatch-circle" style="background: linear-gradient(135deg, #0a1a4a, #1a3a8a, #2a5ac0);" title="Navy Blue"></div>
+            <span class="swatch-label">Navy Blue</span>
+          </label>
+          <label class="swatch-option swatch-wrap">
+            <input type="radio" name="colorTheme" value="green" id="colorGreen" />
+            <div class="swatch-circle" style="background: linear-gradient(135deg, #1a3a1a, #2d6a2d, #4a8a4a);" title="Garden Green"></div>
+            <span class="swatch-label">Garden Green</span>
+          </label>
+          <label class="swatch-option swatch-wrap">
+            <input type="radio" name="colorTheme" value="rose" id="colorRose" />
+            <div class="swatch-circle" style="background: linear-gradient(135deg, #8b2252, #c4527a, #e890b0);" title="Rose Pink"></div>
+            <span class="swatch-label">Rose Pink</span>
+          </label>
+        </div>
+
+        <!-- Personal Message -->
+        <div class="form-section-title">Personal Message</div>
+        <div class="form-group">
+          <label for="personalMessage">Message to Guests<span class="optional">optional — max 300 characters</span></label>
+          <textarea id="personalMessage" name="personalMessage" rows="4" placeholder="e.g., Together with our families, we joyfully invite you to share in the celebration of our marriage..." maxlength="300"></textarea>
+          <div class="char-counter" id="msgCounter">0 / 300</div>
+        </div>
+
+        <!-- Dress Code -->
+        <div class="form-group" style="margin-top:1rem;">
+          <label for="dressCode">Dress Code<span class="optional">optional</span></label>
+          <input type="text" id="dressCode" name="dressCode" placeholder="e.g., Traditional Sri Lankan attire preferred" />
+        </div>
+
+        <!-- Photo Upload -->
+        <div class="form-section-title">Photos</div>
+        <div class="upload-grid">
+          <!-- Bride Photo -->
+          <div>
+            <div class="upload-box" id="bridePhotoBox" onclick="triggerUpload('bridePhotoInput')">
+              <input type="file" id="bridePhotoInput" accept="image/jpeg,image/png" style="display:none;" onchange="handlePhotoUpload(this, 'bridePhotoBox', 'bridePreview')" />
+              <div class="upload-preview" id="bridePreview"></div>
+              <div class="upload-preview-overlay">Change Photo</div>
+              <div class="upload-icon">👰</div>
+              <div class="upload-title">Bride Photo</div>
+              <div class="upload-label-text">Click or drag to upload</div>
+            </div>
+          </div>
+          <!-- Groom Photo -->
+          <div>
+            <div class="upload-box" id="groomPhotoBox" onclick="triggerUpload('groomPhotoInput')">
+              <input type="file" id="groomPhotoInput" accept="image/jpeg,image/png" style="display:none;" onchange="handlePhotoUpload(this, 'groomPhotoBox', 'groomPreview')" />
+              <div class="upload-preview" id="groomPreview"></div>
+              <div class="upload-preview-overlay">Change Photo</div>
+              <div class="upload-icon">🤵</div>
+              <div class="upload-title">Groom Photo</div>
+              <div class="upload-label-text">Click or drag to upload</div>
+            </div>
+          </div>
+          <!-- Couple Photo -->
+          <div>
+            <div class="upload-box" id="couplePhotoBox" onclick="triggerUpload('couplePhotoInput')">
+              <input type="file" id="couplePhotoInput" accept="image/jpeg,image/png" style="display:none;" onchange="handlePhotoUpload(this, 'couplePhotoBox', 'couplePreview')" />
+              <div class="upload-preview" id="couplePreview"></div>
+              <div class="upload-preview-overlay">Change Photo</div>
+              <div class="upload-icon">💑</div>
+              <div class="upload-title">Couple Photo</div>
+              <div class="upload-label-text">Main photo (optional)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery -->
+        <div style="margin-top:1rem; margin-bottom:0.5rem;">
+          <label style="text-transform:none; font-size:0.82rem; letter-spacing:0; color:rgba(255,255,255,0.45);">Gallery Photos <span style="font-size:0.72rem; color:rgba(255,255,255,0.25)">(up to 6, optional)</span></label>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-item" onclick="triggerUpload('gallery1')">📷<span>Photo 1</span><input type="file" id="gallery1" accept="image/jpeg,image/png" onchange="handleGalleryUpload(this)" /></div>
+          <div class="gallery-item" onclick="triggerUpload('gallery2')">📷<span>Photo 2</span><input type="file" id="gallery2" accept="image/jpeg,image/png" onchange="handleGalleryUpload(this)" /></div>
+          <div class="gallery-item" onclick="triggerUpload('gallery3')">📷<span>Photo 3</span><input type="file" id="gallery3" accept="image/jpeg,image/png" onchange="handleGalleryUpload(this)" /></div>
+          <div class="gallery-item" onclick="triggerUpload('gallery4')">📷<span>Photo 4</span><input type="file" id="gallery4" accept="image/jpeg,image/png" onchange="handleGalleryUpload(this)" /></div>
+          <div class="gallery-item" onclick="triggerUpload('gallery5')">📷<span>Photo 5</span><input type="file" id="gallery5" accept="image/jpeg,image/png" onchange="handleGalleryUpload(this)" /></div>
+          <div class="gallery-item" onclick="triggerUpload('gallery6')">📷<span>Photo 6</span><input type="file" id="gallery6" accept="image/jpeg,image/png" onchange="handleGalleryUpload(this)" /></div>
+        </div>
+        <p class="upload-note" style="margin-top:0.75rem;">Max 5MB per photo. JPG &amp; PNG accepted. Files are uploaded securely after payment confirmation.</p>
+
+        <div class="step-nav">
+          <button class="btn-back" onclick="prevStep(4)">← Back</button>
+          <button class="btn-next" onclick="nextStep(4)">Next: Review & Submit →</button>
+        </div>
+      </section>
+
+      <!-- ================
+           STEP 5: REVIEW & SUBMIT
+      ================ -->
+      <section class="step-panel" id="step5Panel" aria-label="Step 5: Review and Submit">
+        <h2 class="step-title">Review Your Order</h2>
+        <p class="step-subtitle">Please check all details carefully before submitting</p>
+
+        <!-- Package Summary -->
+        <div class="package-card" id="reviewPackageCard">
+          <div>
+            <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:rgba(255,255,255,0.35); margin-bottom:4px;">Selected Package</div>
+            <div class="package-name" id="reviewTemplateName">—</div>
+          </div>
+          <div class="package-price" id="reviewTemplatePrice">—</div>
+        </div>
+
+        <!-- Review Cards -->
+        <div class="review-card" id="reviewWeddingCard">
+          <div class="review-card-header">
+            <div class="review-card-title">💑 Couple Details</div>
+            <button class="review-edit-btn" onclick="goToStep(2)">Edit</button>
+          </div>
+          <dl>
+            <div class="review-row"><dt>Bride (English)</dt><dd id="rv_brideEn">—</dd></div>
+            <div class="review-row"><dt>Bride (Sinhala)</dt><dd id="rv_brideSi">—</dd></div>
+            <div class="review-row"><dt>Groom (English)</dt><dd id="rv_groomEn">—</dd></div>
+            <div class="review-row"><dt>Groom (Sinhala)</dt><dd id="rv_groomSi">—</dd></div>
+            <div class="review-row"><dt>Wedding Date</dt><dd id="rv_date">—</dd></div>
+            <div class="review-row"><dt>Ceremony Time</dt><dd id="rv_ceremonyTime">—</dd></div>
+            <div class="review-row"><dt>Nekath Time</dt><dd id="rv_nekathTime">—</dd></div>
+            <div class="review-row"><dt>Reception Time</dt><dd id="rv_receptionTime">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="review-card" id="reviewVenueCard">
+          <div class="review-card-header">
+            <div class="review-card-title">📍 Venue Details</div>
+            <button class="review-edit-btn" onclick="goToStep(3)">Edit</button>
+          </div>
+          <dl>
+            <div class="review-row"><dt>Ceremony Venue</dt><dd id="rv_ceremonyVenue">—</dd></div>
+            <div class="review-row"><dt>Address</dt><dd id="rv_ceremonyAddress">—</dd></div>
+            <div class="review-row"><dt>City</dt><dd id="rv_ceremonyCity">—</dd></div>
+            <div class="review-row"><dt>Maps Link</dt><dd id="rv_mapsLink">—</dd></div>
+            <div class="review-row"><dt>Reception Venue</dt><dd id="rv_receptionVenue">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="review-card" id="reviewCustomCard">
+          <div class="review-card-header">
+            <div class="review-card-title">🎨 Customization</div>
+            <button class="review-edit-btn" onclick="goToStep(4)">Edit</button>
+          </div>
+          <dl>
+            <div class="review-row"><dt>Language</dt><dd id="rv_lang">—</dd></div>
+            <div class="review-row"><dt>Color Theme</dt><dd id="rv_color">—</dd></div>
+            <div class="review-row"><dt>Dress Code</dt><dd id="rv_dressCode">—</dd></div>
+            <div class="review-row"><dt>Personal Message</dt><dd id="rv_message" style="font-style:italic; color:rgba(255,255,255,0.5);">—</dd></div>
+          </dl>
+        </div>
+
+        <!-- Notice Box -->
+        <div class="notice-box" role="note" aria-label="Payment instructions">
+          <div class="notice-title">⚠️ No Online Payment Required</div>
+          <ol class="notice-steps">
+            <li>Note your <strong>Order Reference Number</strong> after submitting</li>
+            <li>Transfer the package amount to our bank account (details below)</li>
+            <li>WhatsApp us your <strong>payment slip</strong> at +94 77 XXX XXXX</li>
+            <li>We will review and create your invitation <strong>within 24 hours</strong></li>
+          </ol>
+        </div>
+
+        <!-- Bank Details -->
+        <div class="bank-details" role="complementary" aria-label="Bank payment details">
+          <div class="bank-title">Bank Transfer Details</div>
+          <dl>
+            <div class="bank-row"><dt>Bank</dt><dd>Commercial Bank of Ceylon</dd></div>
+            <div class="bank-row"><dt>Account Name</dt><dd>WedLanka (Pvt) Ltd</dd></div>
+            <div class="bank-row"><dt>Account Number</dt><dd class="highlight">1234567890</dd></div>
+            <div class="bank-row"><dt>Branch</dt><dd>Kandy</dd></div>
+            <div class="bank-row"><dt>Amount</dt><dd class="highlight" id="bankAmount">—</dd></div>
+          </dl>
+        </div>
+
+        <!-- Contact Info -->
+        <div style="text-align:center; margin-bottom:1.5rem; padding:1rem; background:rgba(255,255,255,0.02); border-radius:var(--radius-sm); border:1px solid rgba(255,255,255,0.05);">
+          <p style="font-size:0.82rem; color:rgba(255,255,255,0.35); margin-bottom:0.5rem;">Questions? Contact us:</p>
+          <div style="display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;">
+            <a href="mailto:hashanprabboth@gmail.com" style="font-size:0.85rem; color:var(--gold-light);">📧 hashanprabboth@gmail.com</a>
+            <a href="https://wa.me/94770000000" target="_blank" rel="noopener" style="font-size:0.85rem; color:var(--gold-light);">💬 WhatsApp: +94 77 XXX XXXX</a>
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <label class="terms-check" for="termsCheck">
+          <input type="checkbox" id="termsCheck" />
+          <span>I agree to the <a href="#" target="_blank">Terms &amp; Conditions</a> and <a href="#" target="_blank">Privacy Policy</a> of WedLanka. I understand that my invitation will be delivered after payment confirmation.</span>
+        </label>
+        <div class="terms-error" id="termsError">Please accept the terms and conditions to continue.</div>
+
+        <button class="btn-submit" id="submitOrderBtn" onclick="submitOrder()">
+          🎊 Submit Order
+        </button>
+
+        <div class="step-nav" style="margin-top:1rem;">
+          <button class="btn-back" onclick="prevStep(5)">← Back</button>
+        </div>
+      </section>
+
+    </div><!-- end #orderFormArea -->
+
+    <!-- ================
+         SUCCESS SCREEN
+    ================ -->
+    <div id="successScreen" role="region" aria-label="Order Submitted Successfully" aria-live="polite">
+      <div class="success-animation">
+        <div class="success-ring">🎉</div>
+      </div>
+
+      <h2 class="success-title">Order Submitted!</h2>
+      <p class="success-sinhala">ඔබේ ඇණවුම ලැබී ඇත!</p>
+      <p class="success-subtitle">Your wedding invitation order has been received. We'll get started as soon as we confirm your payment.</p>
+
+      <div class="order-ref-box">
+        <div class="order-ref-label">Your Order Reference Number</div>
+        <div class="order-ref-number" id="orderRefNumber">WL-2025-0000</div>
+      </div>
+
+      <div class="success-instructions">
+        <div class="notice-box" style="text-align:left;">
+          <div class="notice-title">📋 What to do next:</div>
+          <ol class="notice-steps">
+            <li>Save your order reference number: <strong id="orderRefInline"></strong></li>
+            <li>Transfer the amount to our Commercial Bank account</li>
+            <li>WhatsApp your payment slip to <strong>+94 77 XXX XXXX</strong></li>
+            <li>Receive your beautiful digital invitation within <strong>24 hours</strong></li>
+          </ol>
+        </div>
+
+        <div class="success-bank-details">
+          <div class="bank-title" style="margin-bottom:0.75rem;">Bank Transfer Details</div>
+          <dl>
+            <div class="bank-row"><dt>Bank</dt><dd>Commercial Bank of Ceylon</dd></div>
+            <div class="bank-row"><dt>Account Name</dt><dd>WedLanka (Pvt) Ltd</dd></div>
+            <div class="bank-row"><dt>Account No.</dt><dd class="highlight">1234567890</dd></div>
+            <div class="bank-row"><dt>Branch</dt><dd>Kandy</dd></div>
+            <div class="bank-row"><dt>Amount</dt><dd class="highlight" id="successBankAmount">—</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <button class="btn-download" onclick="downloadOrderSummary()">
+          📄 Download Order Summary
+        </button>
+        <a href="https://wa.me/94770000000" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; padding:12px 28px; background:linear-gradient(135deg,#1a7a2e,#25a244); border-radius:10px; font-size:0.9rem; font-weight:600; color:#fff; transition:var(--transition); box-shadow:0 4px 15px rgba(37,162,68,0.3);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Send Payment Slip on WhatsApp
+        </a>
+        <a href="index.html" class="btn-home-link">← Back to WedLanka Home</a>
+      </div>
+    </div><!-- end #successScreen -->
+
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+
+  </main>
+
+  <!-- ===========================
+       FOOTER
+  =========================== -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-wrap">
+            <div class="footer-logo-icon">💍</div>
+            <span class="footer-logo-text">WedLanka</span>
+          </div>
+          <p>Sri Lanka's premier digital wedding invitation platform. Creating beautiful moments, one invitation at a time.</p>
+          <p class="sinhala-tagline">ඔබේ විශේෂ දිනය අපි සමඟ සමරන්න</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="templates.html">Templates</a></li>
+            <li><a href="order.html">Place Order</a></li>
+            <li><a href="dashboard.html">My Dashboard</a></li>
+            <li><a href="invite/prabod-sanduni.html">Sample Invite</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hashanprabboth@gmail.com">hashanprabboth@gmail.com</a></li>
+            <li><a href="https://wa.me/94770000000" target="_blank" rel="noopener">WhatsApp Us</a></li>
+            <li><a href="#">Kandy, Sri Lanka</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 <a href="index.html">WedLanka</a>. All rights reserved. Made with ❤️ in Sri Lanka.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="https://wa.me/94770000000" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===========================
+       JAVASCRIPT
+  =========================== -->
+  <script>
+    'use strict';
+
+    /* ====================================
+       NAVBAR SCROLL EFFECT
+    ==================================== */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    /* ====================================
+       MOBILE MENU
+    ==================================== */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // Close mobile menu on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    /* ====================================
+       LANGUAGE TOGGLE
+    ==================================== */
+    function setLang(lang) {
+      const isEn = lang === 'en';
+      localStorage.setItem('prefLang', lang);
+
+      const btnEn = document.getElementById('lang-en');
+      const btnSi = document.getElementById('lang-si');
+      if (btnEn && btnSi) {
+        btnEn.classList.toggle('active', isEn);
+        btnSi.classList.toggle('active', !isEn);
+        btnEn.setAttribute('aria-pressed', isEn);
+        btnSi.setAttribute('aria-pressed', !isEn);
+      }
+    }
+    window.setLang = setLang;
+
+    /* =====================================
+       STATE
+    ===================================== */
+    let currentStep = 1;
+    const totalSteps = 5;
+    let selectedTemplateId = null;
+    let selectedTemplateName = '';
+    let selectedTemplatePrice = '';
+    let receptionSameAsCeremony = true;
+    let selectedLangValue = 'english';
+    let orderRef = '';
+
+
+
+    /* =====================================
+       URL PARAMS — pre-select template
+    ===================================== */
+    (function() {
+      // Load language preference
+      const savedLang = localStorage.getItem('prefLang') || 'en';
+      setLang(savedLang);
+
+      const params = new URLSearchParams(window.location.search);
+      const tid = params.get('template');
+      if (tid) {
+        const card = document.querySelector(`[data-template-id="${tid}"]`);
+        if (card) {
+          selectTemplate(card);
+        }
+      }
+    })();
+
+    /* =====================================
+       TEMPLATE SELECTION
+    ===================================== */
+    function selectTemplate(card) {
+      document.querySelectorAll('.mini-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedTemplateId = card.dataset.templateId;
+      selectedTemplateName = card.dataset.templateName;
+      selectedTemplatePrice = card.dataset.templatePrice;
+      document.getElementById('step1Error').classList.remove('show');
+    }
+    window.selectTemplate = selectTemplate;
+
+    /* =====================================
+       STEP NAVIGATION
+    ===================================== */
+    function goToStep(step) {
+      const current = document.getElementById(`step${currentStep}Panel`);
+      current.classList.remove('active');
+      const next = document.getElementById(`step${step}Panel`);
+      next.classList.add('active');
+      currentStep = step;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.goToStep = goToStep;
+
+    function nextStep(fromStep) {
+      if (!validateStep(fromStep)) return;
+      if (fromStep === 4) populateReview();
+      goToStep(fromStep + 1);
+    }
+    window.nextStep = nextStep;
+
+    function prevStep(fromStep) {
+      goToStep(fromStep - 1);
+    }
+    window.prevStep = prevStep;
+
+    function updateProgress() {
+      for (let i = 1; i <= totalSteps; i++) {
+        const circle = document.getElementById(`pCircle${i}`);
+        const step = document.getElementById(`pStep${i}`);
+        if (i < currentStep) {
+          circle.classList.remove('active');
+          circle.classList.add('completed');
+          circle.textContent = '✓';
+          step.classList.add('completed');
+          step.classList.remove('active');
+        } else if (i === currentStep) {
+          circle.classList.add('active');
+          circle.classList.remove('completed');
+          circle.textContent = i;
+          step.classList.add('active');
+          step.classList.remove('completed');
+        } else {
+          circle.classList.remove('active', 'completed');
+          circle.textContent = i;
+          step.classList.remove('active', 'completed');
+        }
+        if (i < totalSteps) {
+          const conn = document.getElementById(`pConn${i}`);
+          if (conn) conn.classList.toggle('done', i < currentStep);
+        }
+      }
+    }
+
+    /* =====================================
+       VALIDATION
+    ===================================== */
+    function validateStep(step) {
+      let valid = true;
+
+      function showError(inputId, errorId) {
+        const el = document.getElementById(inputId);
+        const errEl = document.getElementById(errorId);
+        if (!el || !errEl) return;
+        if (!el.value.trim()) {
+          el.classList.add('error');
+          errEl.classList.add('show');
+          if (valid) el.focus();
+          valid = false;
+        } else {
+          el.classList.remove('error');
+          errEl.classList.remove('show');
+        }
+      }
+
+      if (step === 1) {
+        if (!selectedTemplateId) {
+          document.getElementById('step1Error').classList.add('show');
+          valid = false;
+        }
+      }
+
+      if (step === 2) {
+        showError('brideNameEn', 'brideNameEnError');
+        showError('groomNameEn', 'groomNameEnError');
+        showError('weddingDate', 'weddingDateError');
+        showError('ceremonyTime', 'ceremonyTimeError');
+      }
+
+      if (step === 3) {
+        showError('ceremonyVenueName', 'ceremonyVenueNameError');
+        showError('ceremonyAddress', 'ceremonyAddressError');
+        showError('ceremonyCity', 'ceremonyCityError');
+        if (!receptionSameAsCeremony) {
+          showError('receptionVenueName', 'receptionVenueNameError');
+          showError('receptionAddress', 'receptionAddressError');
+        }
+      }
+
+      return valid;
+    }
+
+    // Live error clearing
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', function() {
+        this.classList.remove('error');
+        const errorEl = document.getElementById(this.id + 'Error');
+        if (errorEl) errorEl.classList.remove('show');
+      });
+    });
+
+    /* =====================================
+       RECEPTION VENUE TOGGLE
+    ===================================== */
+    function toggleReceptionVenue(mode) {
+      receptionSameAsCeremony = (mode === 'same');
+      const fields = document.getElementById('receptionVenueFields');
+      fields.style.display = receptionSameAsCeremony ? 'none' : 'block';
+      document.getElementById('venueToggleSame').classList.toggle('active', receptionSameAsCeremony);
+      document.getElementById('venueToggleDiff').classList.toggle('active', !receptionSameAsCeremony);
+    }
+    window.toggleReceptionVenue = toggleReceptionVenue;
+
+    /* =====================================
+       LANGUAGE SELECTION
+    ===================================== */
+    function selectLang(lang) {
+      selectedLangValue = lang;
+      document.getElementById('selectedLang').value = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`lang${lang.charAt(0).toUpperCase() + lang.slice(1).replace('ala','a').replace('lish','En').replace('th','Both')}Btn`) && null;
+      const map = { english: 'langEnBtn', sinhala: 'langSiBtn', both: 'langBothBtn' };
+      if (map[lang]) document.getElementById(map[lang]).classList.add('active');
+    }
+    window.selectLang = selectLang;
+
+    /* =====================================
+       CHAR COUNTER
+    ===================================== */
+    const msgTextarea = document.getElementById('personalMessage');
+    const msgCounter = document.getElementById('msgCounter');
+    msgTextarea.addEventListener('input', function() {
+      const len = this.value.length;
+      msgCounter.textContent = `${len} / 300`;
+      msgCounter.className = 'char-counter';
+      if (len > 270) msgCounter.classList.add('warning');
+      if (len >= 300) msgCounter.classList.add('over');
+    });
+
+    /* =====================================
+       PHOTO UPLOAD
+    ===================================== */
+    function triggerUpload(inputId) {
+      const input = document.getElementById(inputId);
+      if (input) input.click();
+    }
+    window.triggerUpload = triggerUpload;
+
+    function handlePhotoUpload(input, boxId, previewId) {
+      const file = input.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        alert('File size must be under 5MB. Please choose a smaller image.');
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const box = document.getElementById(boxId);
+        const preview = document.getElementById(previewId);
+        preview.style.backgroundImage = `url(${e.target.result})`;
+        preview.style.display = 'block';
+        box.classList.add('has-file');
+        // Hide placeholder content
+        box.querySelectorAll('.upload-icon, .upload-label-text, .upload-title').forEach(el => {
+          el.style.display = 'none';
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+    window.handlePhotoUpload = handlePhotoUpload;
+
+    function handleGalleryUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        alert('File size must be under 5MB.');
+        input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const parentItem = input.closest('.gallery-item');
+        parentItem.style.backgroundImage = `url(${e.target.result})`;
+        parentItem.style.backgroundSize = 'cover';
+        parentItem.style.backgroundPosition = 'center';
+        parentItem.innerHTML = `
+          <input type="file" id="${input.id}" accept="image/jpeg,image/png" onchange="handleGalleryUpload(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer;" />
+          <div style="position:absolute;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:rgba(255,255,255,0.7);opacity:0;transition:opacity 0.25s;">Change</div>
+        `;
+        parentItem.addEventListener('mouseenter', () => {
+          parentItem.querySelector('div').style.opacity = '1';
+        });
+        parentItem.addEventListener('mouseleave', () => {
+          if (parentItem.querySelector('div')) parentItem.querySelector('div').style.opacity = '0';
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+    window.handleGalleryUpload = handleGalleryUpload;
+
+    /* =====================================
+       FORMAT TIME
+    ===================================== */
+    function formatTime(timeStr) {
+      if (!timeStr) return '—';
+      const [h, m] = timeStr.split(':').map(Number);
+      const period = h >= 12 ? 'PM' : 'AM';
+      const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
+      return `${h12}:${m.toString().padStart(2, '0')} ${period}`;
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    /* =====================================
+       POPULATE REVIEW (STEP 5)
+    ===================================== */
+    function populateReview() {
+      // Template
+      document.getElementById('reviewTemplateName').textContent = selectedTemplateName || '—';
+      document.getElementById('reviewTemplatePrice').textContent = selectedTemplatePrice || '—';
+      document.getElementById('bankAmount').textContent = selectedTemplatePrice || '—';
+      document.getElementById('successBankAmount').textContent = selectedTemplatePrice || '—';
+
+      // Wedding details
+      document.getElementById('rv_brideEn').textContent = document.getElementById('brideNameEn').value || '—';
+      document.getElementById('rv_brideSi').textContent = document.getElementById('brideNameSi').value || '—';
+      document.getElementById('rv_groomEn').textContent = document.getElementById('groomNameEn').value || '—';
+      document.getElementById('rv_groomSi').textContent = document.getElementById('groomNameSi').value || '—';
+      document.getElementById('rv_date').textContent = formatDate(document.getElementById('weddingDate').value);
+      document.getElementById('rv_ceremonyTime').textContent = formatTime(document.getElementById('ceremonyTime').value);
+      document.getElementById('rv_nekathTime').textContent = formatTime(document.getElementById('nekathTime').value);
+      document.getElementById('rv_receptionTime').textContent = formatTime(document.getElementById('receptionTime').value);
+
+      // Venue
+      document.getElementById('rv_ceremonyVenue').textContent = document.getElementById('ceremonyVenueName').value || '—';
+      document.getElementById('rv_ceremonyAddress').textContent = document.getElementById('ceremonyAddress').value || '—';
+      document.getElementById('rv_ceremonyCity').textContent = document.getElementById('ceremonyCity').value || '—';
+      const mapsVal = document.getElementById('ceremonyMapsLink').value;
+      document.getElementById('rv_mapsLink').textContent = mapsVal || '—';
+      if (receptionSameAsCeremony) {
+        document.getElementById('rv_receptionVenue').textContent = 'Same as ceremony venue';
+      } else {
+        document.getElementById('rv_receptionVenue').textContent =
+          (document.getElementById('receptionVenueName').value || '—') + ', ' +
+          (document.getElementById('receptionCity').value || '');
+      }
+
+      // Customization
+      const langMap = { english: 'English', sinhala: 'සිංහල (Sinhala)', both: 'English & සිංහල' };
+      document.getElementById('rv_lang').textContent = langMap[selectedLangValue] || '—';
+      const colorInputs = document.querySelectorAll('input[name="colorTheme"]');
+      let selectedColor = '—';
+      colorInputs.forEach(inp => {
+        if (inp.checked) {
+          const colorMap = { gold: 'Gold Classic', crimson: 'Crimson Royal', navy: 'Navy Blue', green: 'Garden Green', rose: 'Rose Pink' };
+          selectedColor = colorMap[inp.value] || inp.value;
+        }
+      });
+      document.getElementById('rv_color').textContent = selectedColor;
+      document.getElementById('rv_dressCode').textContent = document.getElementById('dressCode').value || '—';
+      const msgVal = document.getElementById('personalMessage').value;
+      document.getElementById('rv_message').textContent = msgVal
+        ? (msgVal.length > 120 ? msgVal.substring(0, 120) + '...' : msgVal)
+        : 'No personal message added.';
+    }
+
+    /* =====================================
+       SUBMIT ORDER
+    ===================================== */
+    function submitOrder() {
+      const termsCheck = document.getElementById('termsCheck');
+      const termsError = document.getElementById('termsError');
+
+      if (!termsCheck.checked) {
+        termsError.classList.add('show');
+        return;
+      }
+      termsError.classList.remove('show');
+
+      // Generate order reference
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const year = new Date().getFullYear();
+      orderRef = `WL-${year}-${rand}`;
+
+      document.getElementById('orderRefNumber').textContent = orderRef;
+      document.getElementById('orderRefInline').textContent = orderRef;
+
+      // Hide form, show success
+      document.getElementById('orderFormArea').style.display = 'none';
+      document.getElementById('progressSteps').parentElement.parentElement.style.display = 'none';
+
+      const successScreen = document.getElementById('successScreen');
+      successScreen.classList.add('show');
+      successScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Launch confetti
+      launchConfetti();
+    }
+    window.submitOrder = submitOrder;
+
+    /* =====================================
+       CONFETTI
+    ===================================== */
+    function launchConfetti() {
+      const container = document.getElementById('confettiContainer');
+      const colors = ['#C9A84C', '#E8C97A', '#7C1B2E', '#FFFFFF', '#FFD700', '#A0253D', '#F0EAE0'];
+      const total = 80;
+
+      for (let i = 0; i < total; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const left = Math.random() * 100;
+        const drift = (Math.random() - 0.5) * 200;
+        const duration = 2 + Math.random() * 3;
+        const delay = Math.random() * 2;
+        const size = 6 + Math.random() * 8;
+
+        piece.style.cssText = `
+          left: ${left}%;
+          background: ${color};
+          width: ${size}px;
+          height: ${size}px;
+          --drift: ${drift}px;
+          animation-duration: ${duration}s;
+          animation-delay: ${delay}s;
+          border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+          opacity: 0;
+        `;
+        container.appendChild(piece);
+      }
+
+      // Cleanup after 6 seconds
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 6000);
+    }
+
+    /* =====================================
+       DOWNLOAD ORDER SUMMARY
+    ===================================== */
+    function downloadOrderSummary() {
+      const bride = document.getElementById('brideNameEn').value || '—';
+      const groom = document.getElementById('groomNameEn').value || '—';
+      const wDate = document.getElementById('weddingDate').value ? formatDate(document.getElementById('weddingDate').value) : '—';
+      const venue = document.getElementById('ceremonyVenueName').value || '—';
+      const address = document.getElementById('ceremonyAddress').value || '—';
+
+      const summary = `
+WedLanka — Order Summary
+========================
+Order Reference : ${orderRef}
+Date Submitted  : ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+
+COUPLE DETAILS
+--------------
+Bride           : ${bride}
+Groom           : ${groom}
+Wedding Date    : ${wDate}
+Ceremony Time   : ${formatTime(document.getElementById('ceremonyTime').value)}
+
+VENUE
+-----
+Ceremony Venue  : ${venue}
+Address         : ${address}
+City            : ${document.getElementById('ceremonyCity').value || '—'}
+
+PACKAGE
+-------
+Template        : ${selectedTemplateName}
+Price           : ${selectedTemplatePrice}
+
+PAYMENT INSTRUCTIONS
+--------------------
+Bank            : Commercial Bank of Ceylon
+Account Name    : WedLanka (Pvt) Ltd
+Account Number  : 1234567890
+Branch          : Kandy
+Amount          : ${selectedTemplatePrice}
+
+After transferring, please WhatsApp your payment slip to:
++94 77 XXX XXXX
+
+Email: hashanprabboth@gmail.com
+
+Your invitation will be ready within 24 hours of payment confirmation.
+
+Thank you for choosing WedLanka! 💍
+wedlanka.lk
+      `.trim();
+
+      const blob = new Blob([summary], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `WedLanka-Order-${orderRef}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+    window.downloadOrderSummary = downloadOrderSummary;
+
+    /* =====================================
+       DRAG & DROP FOR UPLOAD BOXES
+    ===================================== */
+    function setupDragDrop(boxId, inputId, previewId) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        box.style.borderColor = 'var(--gold)';
+      });
+      box.addEventListener('dragleave', () => {
+        box.style.borderColor = '';
+      });
+      box.addEventListener('drop', (e) => {
+        e.preventDefault();
+        box.style.borderColor = '';
+        const file = e.dataTransfer.files[0];
+        if (!file || !file.type.match('image.*')) return;
+        const fakeInput = { files: [file] };
+        handlePhotoUpload(fakeInput, boxId, previewId);
+      });
+    }
+    setupDragDrop('bridePhotoBox', 'bridePhotoInput', 'bridePreview');
+    setupDragDrop('groomPhotoBox', 'groomPhotoInput', 'groomPreview');
+    setupDragDrop('couplePhotoBox', 'couplePhotoInput', 'couplePreview');
+
+  </script>
+</body>
+</html>

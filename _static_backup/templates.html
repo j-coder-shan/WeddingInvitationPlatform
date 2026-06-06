@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse WedLanka's premium Sri Lankan wedding invitation templates. Choose from Buddhist Poruwa, Modern Elegance, Royal Heritage, and more styles." />
+  <meta name="keywords" content="Sri Lankan wedding invitations, digital wedding cards, Poruwa invitation, Sinhala wedding, WedLanka templates" />
+  <meta property="og:title" content="Browse Templates — WedLanka" />
+  <meta property="og:description" content="Discover handcrafted digital wedding invitation templates for every Sri Lankan wedding style." />
+  <meta property="og:type" content="website" />
+  <title>Browse Templates — WedLanka | Sri Lankan Digital Wedding Invitations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================
+       CSS CUSTOM PROPERTIES
+    =========================== */
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #8B6914;
+      --crimson: #7C1B2E;
+      --crimson-dark: #4A0011;
+      --ivory: #FAF6EF;
+      --ivory-dark: #F0EAE0;
+      --dark: #0F0A05;
+      --dark-surface: #1C1208;
+      --dark-card: #221508;
+      --text-dark: #2C1810;
+      --text-medium: #6B4C30;
+      --white: #FFFFFF;
+      --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(201,168,76,0.2);
+      --shadow-gold: 0 0 30px rgba(201,168,76,0.15);
+      --gradient-hero: linear-gradient(135deg, #0F0A05 0%, #1C0A12 50%, #0A0A1A 100%);
+      --gradient-gold: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A, #C9A84C);
+      --gradient-crimson: linear-gradient(135deg, #4A0011, #7C1B2E, #A0253D);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-sinhala: 'Noto Sans Sinhala', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 16px;
+      --radius-sm: 8px;
+    }
+
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background-color: var(--dark);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Grain texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* ===========================
+       SCROLLBAR
+    =========================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      background: rgba(15, 10, 5, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      height: 60px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--gradient-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--dark);
+      box-shadow: var(--shadow-gold);
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .logo-text .gold { color: var(--gold); }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 14px;
+      right: 14px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: center;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    /* Nav Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .lang-btn {
+      padding: 6px 12px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.6);
+      transition: var(--transition);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+    }
+    .lang-btn.active {
+      background: var(--gradient-gold);
+      color: var(--dark);
+      border-radius: 20px;
+    }
+    .btn-nav-login {
+      padding: 8px 20px;
+      border: 1.5px solid rgba(201,168,76,0.4);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      transition: var(--transition);
+    }
+    .btn-nav-login:hover { border-color: var(--gold); color: var(--gold-light); }
+    .btn-nav-start {
+      padding: 8px 22px;
+      background: var(--gradient-gold);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dark);
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    }
+    .btn-nav-start:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(201,168,76,0.45); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1001;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile Nav Drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(10, 6, 2, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu.open { display: flex; opacity: 1; pointer-events: auto; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--white);
+      padding: 12px 32px;
+      transition: var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn-nav-login { display: none; }
+      .hamburger { display: flex; }
+      .lang-toggle { display: none; }
+    }
+
+    /* ===========================
+       HERO SECTION
+    =========================== */
+    .hero-compact {
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 5% 60px;
+      overflow: hidden;
+      background: var(--gradient-hero);
+    }
+    .hero-compact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 20% 100%, rgba(124,27,46,0.15) 0%, transparent 50%);
+    }
+    /* Bokeh particles */
+    .hero-compact .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: bokehFloat 8s ease-in-out infinite;
+    }
+    @keyframes bokehFloat {
+      0% { opacity: 0; transform: translateY(0) scale(0.5); }
+      30% { opacity: 0.6; }
+      70% { opacity: 0.4; }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.2); }
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      padding: 6px 16px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #FFFFFF 0%, #E8C97A 50%, #FFFFFF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sinhala {
+      font-family: var(--font-sinhala);
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    /* Decorative line */
+    .hero-divider {
+      width: 80px; height: 1px;
+      background: var(--gradient-gold);
+      margin: 1.2rem auto;
+    }
+
+    /* ===========================
+       FILTER BAR
+    =========================== */
+    .filter-bar {
+      position: sticky;
+      top: 72px;
+      z-index: 500;
+      background: rgba(15,10,5,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      padding: 0.85rem 5%;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      transition: var(--transition);
+    }
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .filter-chip {
+      padding: 6px 16px;
+      border-radius: 50px;
+      border: 1px solid rgba(201,168,76,0.25);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      background: transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+    }
+    .filter-chip:hover { color: var(--gold-light); border-color: rgba(201,168,76,0.5); }
+    .filter-chip.active {
+      background: var(--gradient-gold);
+      color: var(--dark);
+      border-color: transparent;
+      font-weight: 600;
+      box-shadow: 0 2px 12px rgba(201,168,76,0.35);
+    }
+    .filter-sort {
+      position: relative;
+    }
+    .filter-sort select {
+      appearance: none;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 8px;
+      padding: 7px 32px 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      font-family: var(--font-body);
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+    }
+    .filter-sort select:hover { border-color: var(--gold); }
+    .filter-sort::after {
+      content: '▾';
+      position: absolute;
+      right: 10px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 0.75rem;
+      pointer-events: none;
+    }
+    .filter-count {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      white-space: nowrap;
+    }
+    .filter-count span { color: var(--gold); font-weight: 600; }
+
+    /* ===========================
+       MAIN CONTENT AREA
+    =========================== */
+    .templates-section {
+      padding: 3rem 5% 5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ===========================
+       TEMPLATE GRID
+    =========================== */
+    /* ===========================
+       TEMPLATE GRID
+    =========================== */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 1100px) { .template-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+    @media (max-width: 768px) { .template-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+    /* ===========================
+       TEMPLATE CARD
+    =========================== */
+    .template-card {
+      background: rgba(28,18,8,0.65);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+      animation: cardFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .template-card:hover {
+      transform: translateY(-6px) scale(1.005);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.65), 0 0 25px rgba(201,168,76,0.22);
+      border-color: var(--gold-light);
+    }
+    .template-card.hidden { display: none !important; }
+
+    /* Thumbnail Area */
+    .card-thumb {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: #0F0A05;
+    }
+    .card-thumb-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.5s ease;
+    }
+    .template-card:hover .card-thumb-inner { transform: scale(1.05); }
+
+    .card-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,10,5,0.95) 0%, rgba(15,10,5,0.4) 50%, rgba(15,10,5,0.2) 100%);
+      z-index: 1;
+    }
+
+    .card-ornament {
+      font-size: 4.5rem;
+      opacity: 0.35;
+      text-shadow: 0 0 20px rgba(201,168,76,0.3);
+      z-index: 1;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+    .template-card:hover .card-ornament { opacity: 0.6; transform: scale(1.1); }
+
+    .card-preview-details {
+      position: absolute;
+      bottom: 15px;
+      left: 15px;
+      right: 15px;
+      z-index: 2;
+      text-align: left;
+    }
+    .preview-title-design {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .preview-meta-style {
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Badges */
+    .card-badge-category {
+      position: absolute;
+      top: 12px; left: 12px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(28,18,8,0.85);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold-light);
+      backdrop-filter: blur(8px);
+      z-index: 3;
+    }
+    .card-badge-featured {
+      position: absolute;
+      top: 12px; right: 12px;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      background: rgba(124,27,46,0.9);
+      color: #FFD700;
+      backdrop-filter: blur(8px);
+      z-index: 3;
+    }
+    .card-badge-premium {
+      position: absolute;
+      top: 12px; right: 12px;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      background: rgba(201,168,76,0.9);
+      color: var(--dark);
+      backdrop-filter: blur(8px);
+      z-index: 3;
+    }
+    /* Shift category badge slightly if featured is present on top right to avoid overlap */
+    .template-card:has(.card-badge-featured) .card-badge-category {
+      max-width: calc(100% - 110px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    /* Technical Metas */
+    .card-meta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 12px;
+    }
+    .card-meta-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+    .meta-label {
+      color: rgba(255, 255, 255, 0.4);
+    }
+    .meta-value {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    /* Colors Row */
+    .card-colors-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+    .colors-label {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.4);
+    }
+    .colors-swatches {
+      display: flex;
+      gap: 6px;
+    }
+    .color-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+
+    .card-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 4px 0 14px 0;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .card-price {
+      display: flex;
+      flex-direction: column;
+    }
+    .card-price-label {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .card-price-amount {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* 3-Button Card Actions Grid */
+    .card-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn-card-preview {
+      grid-column: span 2;
+      padding: 10px;
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: rgba(201,168,76,0.02);
+      transition: var(--transition);
+      text-align: center;
+    }
+    .btn-card-preview:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.1);
+      color: var(--white);
+    }
+    .btn-card-customize {
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      background: transparent;
+      transition: var(--transition);
+      text-align: center;
+    }
+    .btn-card-customize:hover {
+      border-color: rgba(255,255,255,0.35);
+      color: var(--white);
+      background: rgba(255,255,255,0.04);
+    }
+    .btn-card-order {
+      padding: 10px;
+      background: var(--gradient-gold);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--dark);
+      transition: var(--transition);
+      box-shadow: 0 3px 12px rgba(201,168,76,0.2);
+      text-align: center;
+    }
+    .btn-card-order:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 18px rgba(201,168,76,0.35);
+    }
+
+    /* Animated Border Inset on Hover */
+    .template-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: calc(var(--radius) + 1px);
+      padding: 1px;
+      background: var(--gradient-gold);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .template-card:hover::before { opacity: 1; }
+
+    /* ===========================
+       NO RESULTS STATE
+    =========================== */
+    .no-results {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 1rem;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+    .no-results.show { display: flex; }
+    .no-results-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      opacity: 0.4;
+    }
+    .no-results h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 0.5rem;
+    }
+    .no-results p {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.95rem;
+    }
+
+    /* ===========================
+       PREVIEW MODAL (Dual Column)
+    =========================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5,3,1,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .modal-box {
+      background: linear-gradient(145deg, #181108, #0B0704);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 92vh;
+      overflow-y: auto;
+      transform: translateY(30px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 35px rgba(201,168,76,0.15);
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0) scale(1); }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 1.1rem;
+      z-index: 100;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .modal-close:hover { background: rgba(124,27,46,0.8); color: var(--white); border-color: transparent; }
+
+    /* Dual Column Layout */
+    .modal-content-wrap {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    @media (min-width: 768px) {
+      .modal-content-wrap {
+        flex-direction: row;
+      }
+    }
+
+    /* Left Column: Mobile Frame Preview */
+    .modal-mobile-preview-col {
+      flex: 1.1;
+      background: #090604;
+      padding: 3rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    @media (min-width: 768px) {
+      .modal-mobile-preview-col {
+        border-bottom: none;
+        border-right: 1px solid rgba(201,168,76,0.15);
+      }
+    }
+
+    .mobile-frame {
+      width: 290px;
+      height: 520px;
+      background: #1C1208;
+      border: 8px solid #3A2B1A;
+      border-radius: 38px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(201,168,76,0.12);
+      overflow: hidden;
+      position: relative;
+    }
+    .mobile-screen {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      background: transparent;
+      padding: 1.8rem 1.2rem;
+      position: relative;
+      z-index: 2;
+      scroll-behavior: smooth;
+    }
+    .mobile-screen::-webkit-scrollbar { width: 3px; }
+    .mobile-screen::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    .mobile-bg-glow {
+      position: absolute;
+      inset: 0;
+      opacity: 1;
+      pointer-events: none;
+      z-index: 1;
+      transition: background 0.6s ease;
+    }
+    .mobile-ornament-center {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-top: 1.5rem;
+      opacity: 0.8;
+      position: relative;
+      z-index: 2;
+    }
+    .mobile-content-box {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .mobile-invite-heading {
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+    .mobile-couple-names {
+      font-family: var(--font-script);
+      font-size: 2.3rem;
+      color: #FFFFFF;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+    .mobile-date {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .mobile-divider {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.2rem auto;
+    }
+    .mobile-preview-section {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .mobile-preview-section .section-title {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding-bottom: 4px;
+    }
+    .nekath-time {
+      font-size: 1.25rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+    .nekath-desc {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.4;
+    }
+    .gallery-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .gallery-preview-item {
+      height: 40px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      background-size: cover;
+      background-position: center;
+      transition: background 0.3s ease;
+    }
+    .rsvp-box-preview {
+      font-size: 0.72rem;
+    }
+    .form-preview-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 8px;
+      border-radius: 6px;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 8px;
+    }
+    .form-preview-btn-row {
+      display: flex;
+      gap: 6px;
+    }
+    .form-preview-btn-row .form-btn {
+      flex: 1;
+      text-align: center;
+      padding: 6px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 6px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.65rem;
+      font-weight: 500;
+    }
+    .form-preview-btn-row .form-btn.active {
+      background: var(--gradient-gold);
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    /* Light Theme styles for Mobile Mockup */
+    .mobile-screen.light-theme {
+      color: #1C1208;
+    }
+    .mobile-screen.light-theme .mobile-invite-heading {
+      color: #7C1B2E;
+    }
+    .mobile-screen.light-theme .mobile-couple-names {
+      color: #1C1208;
+      text-shadow: none;
+    }
+    .mobile-screen.light-theme .mobile-date {
+      color: rgba(28, 18, 8, 0.75);
+    }
+    .mobile-screen.light-theme .mobile-divider {
+      background: #7C1B2E;
+    }
+    .mobile-screen.light-theme .mobile-preview-section {
+      background: rgba(0, 0, 0, 0.04);
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+    .mobile-screen.light-theme .mobile-preview-section .section-title {
+      color: #7C1B2E;
+      border-bottom-color: rgba(0, 0, 0, 0.08);
+    }
+    .mobile-screen.light-theme .nekath-time {
+      color: #1C1208;
+    }
+    .mobile-screen.light-theme .nekath-desc {
+      color: rgba(28, 18, 8, 0.6);
+    }
+    .mobile-screen.light-theme .gallery-preview-item {
+      background: rgba(0, 0, 0, 0.04);
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+    .mobile-screen.light-theme .form-preview-item {
+      background: rgba(0, 0, 0, 0.03);
+      border-color: rgba(0, 0, 0, 0.06);
+      color: rgba(28, 18, 8, 0.5);
+    }
+    .mobile-screen.light-theme .form-preview-btn-row .form-btn {
+      background: rgba(0, 0, 0, 0.03);
+      color: rgba(28, 18, 8, 0.6);
+    }
+    .mobile-screen.light-theme .form-preview-btn-row .form-btn.active {
+      background: var(--gradient-gold);
+      color: var(--dark);
+    }
+    .mobile-screen.light-theme #modalMobileVenueName {
+      color: #1C1208 !important;
+    }
+    .mobile-screen.light-theme #modalMobileVenueCity {
+      color: rgba(28, 18, 8, 0.6) !important;
+    }
+
+    /* Right Column: Spec and Info Details */
+    .modal-info-col {
+      flex: 1;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .modal-info-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .modal-badges-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .modal-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+    .modal-badge.badge-featured {
+      background: rgba(124,27,46,0.15);
+      border-color: rgba(124,27,46,0.4);
+      color: #FFD700;
+    }
+    .modal-badge.badge-premium {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.3);
+      color: #FFD700;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+    }
+    .modal-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+    .modal-price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-top: 4px;
+    }
+    .modal-price {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .modal-price-note { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+    .modal-divider {
+      height: 1px;
+      background: rgba(201,168,76,0.12);
+      width: 100%;
+    }
+
+    /* Specifications Grid */
+    .modal-specs-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .specs-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .spec-item.full-width {
+      grid-column: span 2;
+    }
+    .spec-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .spec-value {
+      font-size: 0.85rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+    .swatches-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    /* Checklist */
+    .modal-checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem 1.2rem;
+    }
+    @media (max-width: 480px) { .modal-checklist { grid-template-columns: 1fr; } }
+    .modal-checklist li {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.68);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-checklist li::before {
+      content: '✓';
+      color: var(--gold-light);
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    /* Actions */
+    .modal-actions-wrap {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+    @media (max-width: 480px) {
+      .modal-actions-wrap {
+        flex-direction: column;
+      }
+    }
+    .btn-modal-order {
+      flex: 1.2;
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--gradient-gold);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dark);
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+    }
+    .btn-modal-order:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(201,168,76,0.45);
+    }
+    .btn-modal-customize {
+      flex: 1;
+      display: inline-block;
+      padding: 12px 24px;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      background: transparent;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .btn-modal-customize:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+      color: var(--white);
+    }
+
+    /* ===========================
+       CTA SECTION
+    =========================== */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(28,18,8,0.9), rgba(74,0,17,0.45));
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 4.5rem 5%;
+      text-align: center;
+      position: relative;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .cta-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.01em;
+    }
+    .cta-section p {
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      max-width: 600px;
+      margin-left: auto; margin-right: auto;
+      line-height: 1.7;
+    }
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 34px;
+      background: linear-gradient(135deg, #1b8a36, #2bb74b);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(43,183,75,0.3);
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(43,183,75,0.45); }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: #090604;
+      border-top: 1px solid rgba(201,168,76,0.12);
+      padding: 4rem 5% 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1.2fr; gap: 2rem; } }
+    @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    .footer-brand .logo-wrap {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 1.2rem;
+    }
+    .footer-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--gradient-gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .footer-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-brand p { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+    .footer-brand .sinhala-tagline { font-family: var(--font-sinhala); font-size: 0.82rem; color: rgba(201,168,76,0.65); margin-top: 0.6rem; }
+
+    .footer-col h4 { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.3rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .footer-col ul li a { font-size: 0.88rem; color: rgba(255,255,255,0.48); transition: color 0.25s; }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom a { color: var(--gold); }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .footer-social a:hover { background: rgba(201,168,76,0.12); border-color: var(--gold); transform: translateY(-2px); }
+
+    /* ===========================
+       SCROLL ANIMATIONS & REVEALS
+    =========================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo" aria-label="WedLanka Home">
+        <div class="logo-icon">W</div>
+        <div class="logo-text"><span class="gold">ed</span>Lanka</div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" role="navigation" aria-label="Main navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="templates.html" class="active">Templates</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <!-- Desktop Actions -->
+      <div class="nav-actions">
+        <!-- Language Toggle -->
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button class="lang-btn active" id="lang-en" onclick="setLang('en')" aria-pressed="true">EN</button>
+          <button class="lang-btn" id="lang-si" onclick="setLang('si')" aria-pressed="false">සිං</button>
+        </div>
+        <a href="dashboard.html" class="btn-nav-login">Login</a>
+        <a href="order.html" class="btn-nav-start">Get Started</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu Drawer -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="templates.html" class="active" onclick="closeMobileMenu()">Templates</a>
+  <a href="index.html#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+  <a href="index.html#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+  <div class="mobile-menu-actions">
+    <a href="dashboard.html" class="btn-nav-login">Login</a>
+    <a href="order.html" class="btn-nav-start">Get Started</a>
+  </div>
+</div>
+
+  <!-- ===========================
+       HERO (COMPACT)
+  =========================== -->
+  <section class="hero-compact" aria-label="Page Header">
+    <!-- Bokeh particles -->
+    <div class="particle" style="width:60px;height:60px;background:radial-gradient(circle,rgba(201,168,76,0.35),transparent);top:20%;left:10%;animation-delay:0s;animation-duration:9s;"></div>
+    <div class="particle" style="width:40px;height:40px;background:radial-gradient(circle,rgba(124,27,46,0.3),transparent);top:60%;left:80%;animation-delay:2s;animation-duration:11s;"></div>
+    <div class="particle" style="width:30px;height:30px;background:radial-gradient(circle,rgba(201,168,76,0.25),transparent);top:30%;left:70%;animation-delay:4s;animation-duration:8s;"></div>
+    <div class="particle" style="width:50px;height:50px;background:radial-gradient(circle,rgba(255,255,255,0.06),transparent);top:70%;left:25%;animation-delay:1s;animation-duration:12s;"></div>
+
+    <div class="hero-content">
+      <span class="hero-eyebrow">✦ Template Gallery ✦</span>
+      <h1 class="hero-title" id="hero-title-en">Choose Your Perfect Invitation</h1>
+      <h1 class="hero-title" id="hero-title-si" style="display: none; font-family: var(--font-sinhala); font-size: clamp(1.8rem, 4vw, 2.8rem);">ඔබේ සුන්දර ආරාධනාව තෝරන්න</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-subtitle" id="hero-subtitle-en">Handcrafted templates for every Sri Lankan wedding style — from traditional Poruwa ceremonies to elegant modern celebrations</p>
+      <p class="hero-subtitle" id="hero-subtitle-si" style="display: none; font-family: var(--font-sinhala);">සම්ප්‍රදායික පෝරුවේ චාරිත්‍රවල සිට නවීන මංගල උත්සව දක්වා සියලුම ශ්‍රී ලාංකික විවාහ විලාසිතාවන් සඳහා සකස් කරන ලද ආරාධනා පත්‍ර</p>
+    </div>
+  </section>
+
+  <!-- ===========================
+       FILTER BAR
+  =========================== -->
+  <div class="filter-bar" id="filterBar" role="toolbar" aria-label="Template Filters">
+    <div class="filter-chips" role="group" aria-label="Category filters">
+      <button class="filter-chip active" data-filter="all" id="filterAll">All</button>
+      <button class="filter-chip" data-filter="Buddhist Poruwa" id="filterBuddhist">Buddhist Poruwa</button>
+      <button class="filter-chip" data-filter="Kandyan Royal" id="filterKandyan">Kandyan Royal</button>
+      <button class="filter-chip" data-filter="Modern Elegance" id="filterModern">Modern Elegance</button>
+      <button class="filter-chip" data-filter="Garden Wedding" id="filterGarden">Garden Wedding</button>
+      <button class="filter-chip" data-filter="Church Wedding" id="filterChurch">Church Wedding</button>
+      <button class="filter-chip" data-filter="Hindu Wedding" id="filterHindu">Hindu Wedding</button>
+      <button class="filter-chip" data-filter="Muslim Wedding" id="filterMuslim">Muslim Wedding</button>
+      <button class="filter-chip" data-filter="Luxury Gold" id="filterLuxuryGold">Luxury Gold</button>
+      <button class="filter-chip" data-filter="Minimalist" id="filterMinimalist">Minimalist</button>
+      <button class="filter-chip" data-filter="Vintage" id="filterVintage">Vintage</button>
+      <button class="filter-chip" data-filter="Beach Wedding" id="filterBeach">Beach Wedding</button>
+    </div>
+    <div class="filter-sort">
+      <select id="sortSelect" aria-label="Sort templates">
+        <option value="popular">Most Popular</option>
+        <option value="newest">Newest</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="featured">Featured</option>
+      </select>
+    </div>
+    <div class="filter-count" aria-live="polite">
+      Showing <span id="visibleCount">25</span> of 25 templates
+    </div>
+  </div>
+
+  <!-- ===========================
+       TEMPLATES SECTION
+  =========================== -->
+  <main class="templates-section" id="templatesSection" aria-label="Template Gallery">
+    <div class="template-grid" id="templateGrid">
+
+      <!-- Cards will be dynamically loaded here by JavaScript -->
+
+      <!-- No Results -->
+      <div class="no-results" id="noResults" role="alert" aria-live="polite">
+        <div class="no-results-icon">🕊️</div>
+        <h3>No templates found</h3>
+        <p>No templates found for this category. Try selecting a different filter.</p>
+      </div>
+
+    </div><!-- end .template-grid -->
+  </main>
+
+  <!-- ===========================
+       CTA SECTION
+  =========================== -->
+  <section class="cta-section reveal" aria-label="Custom Design CTA">
+    <h2>Can't find what you're looking for?</h2>
+    <p>Our design team creates bespoke invitations tailored to your unique vision and cultural traditions.</p>
+    <a href="https://wa.me/94770000000?text=Hello%20WedLanka!%20I'm%20interested%20in%20a%20custom%20wedding%20invitation%20design."
+       class="btn-whatsapp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Contact us on WhatsApp for custom designs">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Contact Us for Custom Design
+    </a>
+  </section>
+
+  <!-- ===========================
+       FOOTER
+  =========================== -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-wrap">
+            <div class="footer-logo-icon">💍</div>
+            <span class="footer-logo-text">WedLanka</span>
+          </div>
+          <p>Sri Lanka's premier digital wedding invitation platform. Creating beautiful moments, one invitation at a time.</p>
+          <p class="sinhala-tagline">ඔබේ විශේෂ දිනය අපි සමඟ සමරන්න</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="templates.html">Templates</a></li>
+            <li><a href="order.html">Place Order</a></li>
+            <li><a href="dashboard.html">My Dashboard</a></li>
+            <li><a href="invite/prabod-sanduni.html">Sample Invite</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hashanprabboth@gmail.com">hashanprabboth@gmail.com</a></li>
+            <li><a href="https://wa.me/94770000000" target="_blank" rel="noopener">WhatsApp Us</a></li>
+            <li><a href="#">Kandy, Sri Lanka</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 <a href="index.html">WedLanka</a>. All rights reserved. Made with ❤️ in Sri Lanka.</p>
+        <div class="footer-social" role="list" aria-label="Social media links">
+          <a href="#" role="listitem" aria-label="Facebook">f</a>
+          <a href="#" role="listitem" aria-label="Instagram">📸</a>
+          <a href="https://wa.me/94770000000" role="listitem" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===========================
+       PREVIEW MODAL
+  =========================== -->
+  <div class="modal-overlay" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTemplateTitle">
+    <div class="modal-box" role="document">
+      <button class="modal-close" id="modalClose" aria-label="Close preview">✕</button>
+      <div class="modal-content-wrap">
+        
+        <!-- Left Column: Interactive Mobile Mockup -->
+        <div class="modal-mobile-preview-col">
+          <div class="mobile-frame">
+            <!-- Animated Background (Fixed in frame) -->
+            <div class="mobile-bg-glow" id="modalMobileBgGlow"></div>
+            <div class="mobile-screen" id="modalMobileScreen">
+              <div class="mobile-ornament-center" id="modalMobileOrnament">🪷</div>
+              
+              <!-- Mock Invite Content -->
+              <div class="mobile-content-box">
+                <div class="mobile-invite-heading">YOU ARE INVITED TO THE WEDDING OF</div>
+                <div class="mobile-couple-names" id="modalMobileCoupleNames">NAMES PREVIEW</div>
+                <div class="mobile-date" id="modalMobileDate">WEDDING DATE PREVIEW</div>
+                <div class="mobile-divider"></div>
+                
+                <!-- Auspicious Time / Nekath Preview -->
+                <div class="mobile-preview-section" id="modalMobileNekathSec">
+                  <div class="section-title">Auspicious Times (Nekath)</div>
+                  <div class="nekath-time">10:17 AM</div>
+                  <div class="nekath-desc">Traditions & Blessings Ceremony</div>
+                </div>
+
+                <!-- Venue Section Preview -->
+                <div class="mobile-preview-section" id="modalMobileVenueSec">
+                  <div class="section-title">The Venue</div>
+                  <div class="venue-name" id="modalMobileVenueName" style="font-size: 0.8rem; font-weight: 600; color: #FFFFFF; margin-bottom: 2px;">The Grand Kandyan Ballroom, Kandy</div>
+                  <div class="venue-city" id="modalMobileVenueCity" style="font-size: 0.68rem; color: rgba(255,255,255,0.5);">Kandy, Sri Lanka</div>
+                </div>
+                
+                <!-- Gallery Preview Grid -->
+                <div class="mobile-preview-section">
+                  <div class="section-title">Our Story Gallery</div>
+                  <div class="gallery-preview-grid">
+                    <span class="gallery-preview-item"></span>
+                    <span class="gallery-preview-item"></span>
+                    <span class="gallery-preview-item"></span>
+                    <span class="gallery-preview-item"></span>
+                  </div>
+                </div>
+                
+                <!-- RSVP Preview Form -->
+                <div class="mobile-preview-section rsvp-box-preview">
+                  <div class="section-title">RSVP Confirmation</div>
+                  <div class="form-preview-item">Your Name</div>
+                  <div class="form-preview-btn-row">
+                    <span class="form-btn active">Attending</span>
+                    <span class="form-btn">Declined</span>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Column: Specs and Details -->
+        <div class="modal-info-col">
+          <div class="modal-info-header">
+            <span class="modal-badge" id="modalCategory"></span>
+            <div class="modal-badges-row" id="modalBadgesRow"></div>
+            <h2 class="modal-title" id="modalTemplateTitle">Royal Kandyan Heritage</h2>
+            <div class="modal-price-block">
+              <span class="modal-price" id="modalPrice">LKR 18,500</span>
+              <span class="modal-price-note">starting package price</span>
+            </div>
+          </div>
+          
+          <p class="modal-desc" id="modalTemplateDesc">Template description details.</p>
+          <div class="modal-divider"></div>
+          
+          <!-- Design Specifications -->
+          <div class="modal-specs-section">
+            <h3 class="specs-title">Design Specifications</h3>
+            <div class="specs-grid">
+              <div class="spec-item">
+                <span class="spec-label">Typography / Fonts</span>
+                <span class="spec-value" id="modalSpecTypography">Cormorant Garamond</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Animation Transition</span>
+                <span class="spec-value" id="modalSpecAnimation">Cinematic Scroll</span>
+              </div>
+              <div class="spec-item full-width">
+                <span class="spec-label">Theme Colors</span>
+                <div class="spec-value swatches-row" id="modalSpecColors"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Included Sections Checklist -->
+          <div class="modal-specs-section">
+            <h3 class="specs-title">Included Event Sections</h3>
+            <ul class="modal-checklist" id="modalChecklist">
+              <li>Wedding Timeline</li>
+              <li>Nekath / Muhurtham timings</li>
+              <li>Google Maps Venue Guide</li>
+              <li>Guest Wishes Message Board</li>
+              <li>Self-Managed RSVP Panel</li>
+            </ul>
+          </div>
+          
+          <div class="modal-actions-wrap">
+            <a href="order.html" class="btn-modal-order" id="modalOrderBtn">Order Now</a>
+            <a href="order.html?customize=true" class="btn-modal-customize" id="modalCustomizeBtn">Customize</a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       JAVASCRIPT
+  =========================== -->
+  <script>
+    'use strict';
+
+    /* ====================================
+       COMPLETE 25 TEMPLATE DATASET
+       (Ready for database schema integration)
+    ==================================== */
+    const templatesDataset = [
+      {
+        id: 'WL-T001',
+        name: 'Royal Kandyan Heritage',
+        category: 'Kandyan Royal',
+        description: 'Deep crimson background with intricate gold filigree, liyawel borders, and Kandyan royalty symbols. Perfect for elegant, grand heritage weddings.',
+        price: 18500,
+        featured: true,
+        popular: true,
+        premium: true,
+        themeColors: ['#7C1B2E', '#C9A84C', '#1C1208'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Cinematic Scroll Reveal',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #4A0011 0%, #7C1B2E 65%, #C9A84C 100%)',
+        ornament: '👑',
+        tags: ['Kandyan', 'Royal', 'Crimson', 'Gold', 'Traditional'],
+        sampleSections: ['Nekath auspicious times', 'Dignitary blessings', 'Full timeline scheduler', 'Google Maps integration', 'Guest wishes board', 'Self-moderated RSVPs'],
+        typography: 'Cormorant Garamond & Great Vibes',
+        galleryLayout: 'Cinematic slider with lightbox'
+      },
+      {
+        id: 'WL-T002',
+        name: 'Temple Lotus Elegance',
+        category: 'Buddhist Poruwa',
+        description: 'Clean ivory backgrounds adorned with delicate watercolor pink lotus arches. Invokes feelings of peace, spiritual purity, and cultural beauty.',
+        price: 7500,
+        featured: false,
+        popular: true,
+        premium: false,
+        themeColors: ['#FAF6EF', '#E29578', '#8B6914'],
+        fontFamily: "'Noto Sans Sinhala', sans-serif",
+        animationType: 'Gentle Fade Reveal',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #FAF6EF 0%, #F5EBE6 60%, #E29578 100%)',
+        ornament: '🪷',
+        tags: ['Lotus', 'Poruwa', 'Buddhist', 'Ivory', 'Clean'],
+        sampleSections: ['Poruwa ceremony details', 'Nekath timings', 'Google Maps link', 'RSVP form', 'Add to calendar'],
+        typography: 'Noto Sans Sinhala & Inter',
+        galleryLayout: 'Standard masonry grid'
+      },
+      {
+        id: 'WL-T003',
+        name: 'Golden Poruwa Blessing',
+        category: 'Buddhist Poruwa',
+        description: 'Premium gold-rimmed dividers with traditional decorative arches set against a high-contrast charcoal canvas. Ideal for modern Buddhist ceremonies.',
+        price: 9500,
+        featured: true,
+        popular: true,
+        premium: true,
+        themeColors: ['#1C1208', '#C9A84C', '#FAF6EF'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Golden Shimmer Glow',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #0F0A05 0%, #1C1208 70%, #C9A84C 100%)',
+        ornament: '🪷',
+        tags: ['Gold', 'Poruwa', 'Auspicious', 'High Contrast'],
+        sampleSections: ['Nekath timeline', 'Seth Pirith details', 'Venue map location', 'Wishes feed', 'RSVP panel'],
+        typography: 'Cormorant Garamond & Great Vibes',
+        galleryLayout: 'Lightbox masonry grid'
+      },
+      {
+        id: 'WL-T004',
+        name: 'Nil Manel Dreams',
+        category: 'Buddhist Poruwa',
+        description: 'Inspired by the national blue water lily of Sri Lanka. Soft, cooling sapphire gradients with line-art flora frames that look spectacular on mobile.',
+        price: 8000,
+        featured: false,
+        popular: false,
+        premium: true,
+        themeColors: ['#0A192F', '#4A7C59', '#E0E1DD'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Liquid Wave Fade',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #0A1128 0%, #1C2541 65%, #00B4D8 100%)',
+        ornament: '🪷',
+        tags: ['Blue Lily', 'Nil Manel', 'Sapphire', 'Traditional', 'Modern'],
+        sampleSections: ['Poruwa timelines', 'Google Maps guidance', 'Downloadable .ics invite', 'RSVP form', 'Wishes feed'],
+        typography: 'Inter & Cormorant Garamond',
+        galleryLayout: 'Responsive polaroid grid'
+      },
+      {
+        id: 'WL-T005',
+        name: 'Cinnamon Garden Romance',
+        category: 'Garden Wedding',
+        description: 'Fresh botanical watercolors with sage green leaf overlays and dusty rose accents. Ideal for breezy outdoor receptions and nature-themed setups.',
+        price: 7500,
+        featured: false,
+        popular: true,
+        premium: false,
+        themeColors: ['#2F4F4F', '#D8B4F8', '#FAF6EF'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Leaf Drift Transition',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #1A3020 0%, #2D4A34 60%, #E8C97A 100%)',
+        ornament: '🌿',
+        tags: ['Green', 'Botanical', 'Outdoor', 'Garden', 'Spring'],
+        sampleSections: ['Welcome card', 'Dress code guide', 'Gift registry options', 'RSVP meal choice', 'Google Maps link'],
+        typography: 'Inter & Great Vibes',
+        galleryLayout: 'Minimalist carousel slider'
+      },
+      {
+        id: 'WL-T006',
+        name: 'Colonial Vintage Wedding',
+        category: 'Vintage',
+        description: 'Nostalgic sepia styling with distressed parchment textures and classical Dutch-colonial post stamp ornaments. Speaks of timeless Sri Lankan history.',
+        price: 9000,
+        featured: false,
+        popular: false,
+        premium: true,
+        themeColors: ['#3D2B1F', '#F0EAE0', '#6B4C30'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Classic Page Unfold',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #2B1D12 0%, #3D2B1F 70%, #F0EAE0 100%)',
+        ornament: '📜',
+        tags: ['Colonial', 'Vintage', 'Rustic', 'History', 'Sepia'],
+        sampleSections: ['Welcome invitation letter', 'Timeline cards', 'Google maps pointer', 'Contact card list', 'Wishes board'],
+        typography: 'Cormorant Garamond & Georgia',
+        galleryLayout: 'Polaroid style photo stacks'
+      },
+      {
+        id: 'WL-T007',
+        name: 'Ocean Breeze Ceremony',
+        category: 'Beach Wedding',
+        description: 'Sun-drenched aquamarine canvas detailed with light sand patterns and sea shell outline accents. Designed for coastal weddings in Bentota or Mirissa.',
+        price: 12000,
+        featured: true,
+        popular: false,
+        premium: true,
+        themeColors: ['#0077B6', '#D4A373', '#FAF6EF'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Sea Foam Ripple Fade',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #03045E 0%, #0077B6 65%, #90E0EF 100%)',
+        ornament: '🌊',
+        tags: ['Beach', 'Coast', 'Blue', 'Aquamarine', 'Sand'],
+        sampleSections: ['Beach attire details', 'Cocktails schedule', 'GPS location map', 'RSVP form', 'Wishes log'],
+        typography: 'Inter & Great Vibes',
+        galleryLayout: 'Grid layout with polaroid frames'
+      },
+      {
+        id: 'WL-T008',
+        name: 'White Chapel Love',
+        category: 'Church Wedding',
+        description: 'A classic, clean aesthetic featuring platinum and silver Christian crosses, delicate white roses, and formal church ceremony cards.',
+        price: 6500,
+        featured: false,
+        popular: false,
+        premium: false,
+        themeColors: ['#FAF6EF', '#D4AF37', '#7F8C8D'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Cross Fade Reveal',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #FFFFFF 0%, #F1F2F6 70%, #D4AF37 100%)',
+        ornament: '⛪',
+        tags: ['Church', 'White', 'Silver', 'Cross', 'Christian'],
+        sampleSections: ['Mass order of service', 'Seating map guidance', 'Reception cards', 'Google Maps link', 'RSVP panel'],
+        typography: 'Cormorant Garamond & Inter',
+        galleryLayout: 'Standard clean photo grid'
+      },
+      {
+        id: 'WL-T009',
+        name: 'Jasmine Blossom Wedding',
+        category: 'Floral',
+        description: 'Ethereal forest-green background layered with trailing hand-drawn jasmine (Pichcha) vines. Elegant, refreshing, and deeply organic.',
+        price: 7000,
+        featured: false,
+        popular: true,
+        premium: false,
+        themeColors: ['#1B4332', '#FFFFFF', '#D4AF37'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Blossom Drift Reveal',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #081C15 0%, #1B4332 65%, #FFFFFF 100%)',
+        ornament: '🌸',
+        tags: ['Floral', 'Jasmine', 'Green', 'Pichcha', 'Organic'],
+        sampleSections: ['Jasmine welcome banner', 'Timeline list', 'Google Maps integration', 'RSVP form', 'Add to calendar'],
+        typography: 'Cormorant Garamond & Inter',
+        galleryLayout: 'Floating fade lightbox grid'
+      },
+      {
+        id: 'WL-T010',
+        name: 'Peacock Royalty',
+        category: 'Kandyan Royal',
+        description: 'Shimmering peacock feather motifs overlaid on a royal blue background. Captures the opulent essence of Sri Lankan classical design heritage.',
+        price: 15000,
+        featured: false,
+        popular: true,
+        premium: true,
+        themeColors: ['#0A1128', '#D4AF37', '#134074'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Majestic Plume Expand',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #000814 0%, #0A1128 65%, #FFD700 100%)',
+        ornament: '🦚',
+        tags: ['Peacock', 'Royal Blue', 'Kandyan', 'Opulent', 'Gold'],
+        sampleSections: ['Grand arrival banner', 'Ceremony schedule details', 'Venue location pin', 'RSVP form with guests count', 'Wishes message board'],
+        typography: 'Cormorant Garamond & Great Vibes',
+        galleryLayout: 'Polished masonry grid'
+      },
+      {
+        id: 'WL-T011',
+        name: 'Saffron Muhurtham Blessing',
+        category: 'Hindu Wedding',
+        description: 'Vibrant marigold and deep saffron canvas with traditional Tamil floral mandalas and hanging brass bells. Beautiful South Asian ceremonial styling.',
+        price: 9800,
+        featured: false,
+        popular: false,
+        premium: true,
+        themeColors: ['#FF6B35', '#FFB703', '#D4AF37'],
+        fontFamily: "'Noto Sans Tamil', sans-serif",
+        animationType: 'Sacred Flame Reveal',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #E85D04 0%, #FF6B35 60%, #FFB703 100%)',
+        ornament: '🪔',
+        tags: ['Hindu', 'Muhurtham', 'Saffron', 'Mandalas', 'Tamil'],
+        sampleSections: ['Lord Ganesha invocation banner', 'Muhurtham auspicious timings', 'Wedding feast menu details', 'Google Maps venue link', 'RSVP panel'],
+        typography: 'Noto Sans Tamil & Inter',
+        galleryLayout: 'Vibrant grid with border borders'
+      },
+      {
+        id: 'WL-T012',
+        name: 'Crimson Mandapam Splendor',
+        category: 'Hindu Wedding',
+        description: 'Luxurious crimson-silk backdrop overlaid with heavy gold temple pillars, peacock borders, and hanging kalasam illustrations. Perfect for grand Hindu weddings.',
+        price: 14500,
+        featured: true,
+        popular: true,
+        premium: true,
+        themeColors: ['#7C1B2E', '#D4AF37', '#FAF6EF'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Silk Curtain Slide',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #4A0011 0%, #7C1B2E 70%, #D4AF37 100%)',
+        ornament: '🔱',
+        tags: ['Hindu', 'Temple', 'Mandapam', 'Crimson', 'Luxury'],
+        sampleSections: ['Ganesha header blessing', 'Saptapadi vows details', 'Mandapam venue directions', 'Guest wishes scroll', 'RSVP log'],
+        typography: 'Cormorant Garamond & Noto Sans Tamil',
+        galleryLayout: 'Premium sliding carousel with lightbox'
+      },
+      {
+        id: 'WL-T013',
+        name: 'Emerald Nikah Grace',
+        category: 'Muslim Wedding',
+        description: 'Deep emerald-green palette accented with golden geometric star patterns, intricate border frames, and calligraphic details. Perfect for Nikah ceremonies.',
+        price: 8500,
+        featured: false,
+        popular: false,
+        premium: true,
+        themeColors: ['#0F3420', '#C9A84C', '#FAF6EF'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Geometric Star Expand',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #071F13 0%, #0F3420 70%, #C9A84C 100%)',
+        ornament: '🕌',
+        tags: ['Muslim', 'Nikah', 'Emerald', 'Geometric', 'Islamic'],
+        sampleSections: ['Bismillah invocation card', 'Nikah contract timings', 'Walima banquet details', 'Google Maps link', 'RSVP form'],
+        typography: 'Cormorant Garamond & Inter',
+        galleryLayout: 'Symmetric geometric grid'
+      },
+      {
+        id: 'WL-T014',
+        name: 'Royal Ivory Walima',
+        category: 'Muslim Wedding',
+        description: 'Dreamy champagne-ivory silk texture background with glowing metallic gold borders and soft rose accents. High-end, pristine elegance.',
+        price: 11000,
+        featured: false,
+        popular: true,
+        premium: true,
+        themeColors: ['#FAF6EF', '#C9A84C', '#E2A8A8'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Pristine Silk Glow',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #FFFFFF 0%, #FAF6EF 70%, #C9A84C 100%)',
+        ornament: '⚜️',
+        tags: ['Walima', 'Ivory', 'Champagne', 'Muslim', 'Luxurious'],
+        sampleSections: ['Invitation details card', 'Banquet program schedule', 'Directions Google Map', 'RSVP attendance confirmation', 'Add to calendar'],
+        typography: 'Inter & Great Vibes',
+        galleryLayout: 'Soft fade masonry lightbox'
+      },
+      {
+        id: 'WL-T015',
+        name: 'Whispering Pines',
+        category: 'Rustic',
+        description: 'Warm cedar wood texture graphic background overlaid with delicate handdrawn twine, lanterns, and pine needle illustrations. Ideal for hillside receptions.',
+        price: 6000,
+        featured: false,
+        popular: false,
+        premium: false,
+        themeColors: ['#5C4033', '#8FBC8F', '#E6D2B5'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Rustic Fade In',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #3E2723 0%, #5C4033 65%, #C2B280 100%)',
+        ornament: '🌲',
+        tags: ['Rustic', 'Wood', 'Sage Green', 'Hill Country', 'Cozy'],
+        sampleSections: ['Welcome envelope graphic', 'Event timeline nodes', 'RSVP choices', 'Google Maps pointer', 'Wishes wall'],
+        typography: 'Inter & monospace',
+        galleryLayout: 'Vintage Polaroid stacks'
+      },
+      {
+        id: 'WL-T016',
+        name: 'Sun-Kissed Coastline',
+        category: 'Beach Wedding',
+        description: 'Vibrant coral orange combined with sea aquamarine watercolor backdrops. Accented with golden starfish silhouettes. Perfect for casual seaside dances.',
+        price: 9500,
+        featured: false,
+        popular: false,
+        premium: true,
+        themeColors: ['#FF6F59', '#2EC4B6', '#FFFFFF'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Ocean Wave Roll',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #FF6F59 0%, #2EC4B6 60%, #FFFFFF 100%)',
+        ornament: '🐚',
+        tags: ['Beach', 'Coastline', 'Coral', 'Tropical', 'Mirissa'],
+        sampleSections: ['Tropical welcome greetings', 'Seaside party details', 'RSVP form', 'Google Maps link', 'Guest wishes'],
+        typography: 'Inter & Montserrat',
+        galleryLayout: 'Polaroid style polaroid frames'
+      },
+      {
+        id: 'WL-T017',
+        name: 'Sunset Glow',
+        category: 'Contemporary',
+        description: 'Minimalist terracotta-peach backdrop featuring hand-drawn line-art couple overlays and modern flat-lay typography. Trendy, warm, and highly contemporary.',
+        price: 7500,
+        featured: false,
+        popular: true,
+        premium: false,
+        themeColors: ['#C97D60', '#FAF6EF', '#D4AF37'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Sunset Glow Fade',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #A85A42 0%, #C97D60 65%, #FAF6EF 100%)',
+        ornament: '🌇',
+        tags: ['Contemporary', 'Sunset', 'Minimalist', 'Line Art', 'Terracotta'],
+        sampleSections: ['Minimalist details sheet', 'Timeline schedule', 'Google Maps pin', 'RSVP panel', 'Calendar .ics file'],
+        typography: 'Inter & Cormorant Garamond',
+        galleryLayout: 'Clean masonry photo blocks'
+      },
+      {
+        id: 'WL-T018',
+        name: 'Lace & Pearl',
+        category: 'Vintage',
+        description: 'Detailed classical lace patterns laid over warm champagne backdrops. Surrounded by strands of pearls for an vintage, high-society aesthetic.',
+        price: 8000,
+        featured: false,
+        popular: false,
+        premium: true,
+        themeColors: ['#F7E7CE', '#B76E79', '#FFFFFF'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Vintage Unfold Fade',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #E8D7BC 0%, #F7E7CE 70%, #B76E79 100%)',
+        ornament: '💍',
+        tags: ['Vintage', 'Lace', 'Pearl', 'Classic', 'Romantic'],
+        sampleSections: ['Welcome card page', 'Schedule checklist', 'Venue address with map link', 'Wishes comments card', 'RSVP Form'],
+        typography: 'Cormorant Garamond & Great Vibes',
+        galleryLayout: 'Lace bordered lightbox frames'
+      },
+      {
+        id: 'WL-T019',
+        name: 'Minimalist Sand',
+        category: 'Minimalist',
+        description: 'Pure editorial focus utilizing deep sand-taupe fonts, clean ivory whites, and massive amounts of breathing room. Speaks of modern luxury.',
+        price: 5500,
+        featured: false,
+        popular: false,
+        premium: false,
+        themeColors: ['#B38B6D', '#FFFFFF', '#0F0A05'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Clean Vertical Slide',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #FAF6EF 0%, #E6D8D0 75%, #B38B6D 100%)',
+        ornament: '▫️',
+        tags: ['Minimalist', 'Taupe', 'Sand', 'Editorial', 'Clean'],
+        sampleSections: ['Essential wedding details card', 'Simple venue text with map link', 'RSVP form', 'Add to calendar'],
+        typography: 'Inter & Cormorant Garamond',
+        galleryLayout: 'Clean whitespace carousel'
+      },
+      {
+        id: 'WL-T020',
+        name: 'Platinum Elegance',
+        category: 'Contemporary',
+        description: 'Sleek, dark, and futuristic. Obsidian-black backgrounds offset with geometric chrome-silver border dividers. Created for high-end city hotel receptions.',
+        price: 12500,
+        featured: false,
+        popular: true,
+        premium: true,
+        themeColors: ['#0B090A', '#E5E5E5', '#161A1D'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Metallic Shine Sweep',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #000000 0%, #0B090A 70%, #E5E5E5 100%)',
+        ornament: '💠',
+        tags: ['Contemporary', 'Platinum', 'Black', 'Geometric', 'Hotel'],
+        sampleSections: ['Premium city invitation text', 'Reception details card', 'Google Maps guidance', 'VIP guest check-in code', 'RSVP panel'],
+        typography: 'Montserrat & Cormorant Garamond',
+        galleryLayout: 'High contrast photo slider'
+      },
+      {
+        id: 'WL-T021',
+        name: 'Frangipani Breeze',
+        category: 'Floral',
+        description: 'Bright sunshine-yellow Araliya (Frangipani) watercolor florals surrounding crisp ivory canvas borders. Captures local tropical breeze.',
+        price: 7200,
+        featured: false,
+        popular: false,
+        premium: false,
+        themeColors: ['#FFD000', '#FFFFFF', '#1B4332'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Tropical Bloom Fade',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #FFFFFF 0%, #FFF2CC 65%, #FFD000 100%)',
+        ornament: '🏵️',
+        tags: ['Floral', 'Frangipani', 'Yellow', 'Araliya', 'Tropical'],
+        sampleSections: ['Florals welcome note', 'Timeline checklist', 'Google Maps link', 'RSVP log card', 'Add to calendar'],
+        typography: 'Cormorant Garamond & Inter',
+        galleryLayout: 'Standard gallery lightbox'
+      },
+      {
+        id: 'WL-T022',
+        name: '24K Gold Splendor',
+        category: 'Luxury Gold',
+        description: 'Opulent liquid gold paint textures splashed across pure charcoal sheets, complete with solid metallic borders. The ultimate gold luxury theme.',
+        price: 19500,
+        featured: true,
+        popular: true,
+        premium: true,
+        themeColors: ['#D4AF37', '#000000', '#1C1208'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Golden Liquid Shimmer',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #000000 0%, #1A1A1A 65%, #D4AF37 100%)',
+        ornament: '⚜️',
+        tags: ['Gold', 'Luxury', 'Charcoal', 'Opulent', 'Splendor'],
+        sampleSections: ['Illuminated invite banner', 'Grand timeline list', 'Double venue Google Maps', 'Wishes feed scroll', 'RSVP VIP panel'],
+        typography: 'Cormorant Garamond & Great Vibes',
+        galleryLayout: 'Gold-accented masonry lightbox'
+      },
+      {
+        id: 'WL-T023',
+        name: 'Rose Gold Minimalist',
+        category: 'Minimalist',
+        description: 'Soft rose-gold metallic line detailing and clean geometric shapes layered on pastel peach-ivory backdrops. Understated elegance.',
+        price: 6800,
+        featured: false,
+        popular: false,
+        premium: false,
+        themeColors: ['#B76E79', '#FFF3F0', '#0F0A05'],
+        fontFamily: "'Inter', sans-serif",
+        animationType: 'Elegant Fade In',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #FFF3F0 0%, #FFE5DF 65%, #B76E79 100%)',
+        ornament: '📿',
+        tags: ['Minimalist', 'Rose Gold', 'Peach', 'Pastel', 'Clean'],
+        sampleSections: ['Minimalist welcome sheet', 'Simple directions card', 'RSVP form panel', 'Add to calendar'],
+        typography: 'Inter & Montserrat',
+        galleryLayout: 'Delicate fade photo blocks'
+      },
+      {
+        id: 'WL-T024',
+        name: 'Gilded Crimson',
+        category: 'Luxury Gold',
+        description: 'Magnificent combination of deep royal crimson and gilded gold borders. Radiates classical luxury, perfect for premium traditional events.',
+        price: 16500,
+        featured: false,
+        popular: false,
+        premium: true,
+        themeColors: ['#7C1B2E', '#D4AF37', '#FAF6EF'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Royal Curtain Reveal',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #4A0011 0%, #7C1B2E 70%, #D4AF37 100%)',
+        ornament: '⚜️',
+        tags: ['Crimson', 'Gold', 'Luxury', 'Gilded', 'Traditional'],
+        sampleSections: ['Grand royal invite card', 'Ceremony timeline', 'Double venue directions', 'RSVP panel with count', 'Guest wishes board'],
+        typography: 'Cormorant Garamond & Great Vibes',
+        galleryLayout: 'Gilded gallery slider'
+      },
+      {
+        id: 'WL-T025',
+        name: 'Liyawel Folk Heritage',
+        category: 'Traditional Sri Lankan',
+        description: 'Detailed line art representing traditional Sri Lankan Liyawel folk paintings, set against mustard yellow and clay-red backdrops.',
+        price: 9990,
+        featured: false,
+        popular: true,
+        premium: true,
+        themeColors: ['#FFCC00', '#990000', '#FAF6EF'],
+        fontFamily: "'Cormorant Garamond', serif",
+        animationType: 'Traditional Folk Scroll',
+        status: 'ACTIVE',
+        thumbnailGradient: 'linear-gradient(135deg, #990000 0%, #D4AF37 60%, #FFCC00 100%)',
+        ornament: '🪷',
+        tags: ['Traditional', 'Liyawel', 'Folk Art', 'Mustard', 'Sinhala'],
+        sampleSections: ['Heritage invitation header', 'Poruwa timeline schedule', 'Directions Kandy', 'Guest wishes scroll', 'RSVP details'],
+        typography: 'Cormorant Garamond & Noto Sans Sinhala',
+        galleryLayout: 'Polaroid stack with folk borders'
+      }
+    ];
+
+    /* ====================================
+       NAVBAR SCROLL EFFECT
+    ==================================== */
+    const navbar = document.getElementById('navbar');
+    const filterBar = document.getElementById('filterBar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+        if (filterBar) filterBar.style.top = '60px';
+      } else {
+        navbar.classList.remove('scrolled');
+        if (filterBar) filterBar.style.top = '72px';
+      }
+    }, { passive: true });
+
+    /* ====================================
+       MOBILE MENU
+    ==================================== */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // Close mobile menu on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    /* ====================================
+       LANGUAGE TOGGLE
+    ==================================== */
+    function setLang(lang) {
+      const isEn = lang === 'en';
+      localStorage.setItem('prefLang', lang);
+
+      const titleEn = document.getElementById('hero-title-en');
+      const titleSi = document.getElementById('hero-title-si');
+      const subEn = document.getElementById('hero-subtitle-en');
+      const subSi = document.getElementById('hero-subtitle-si');
+
+      if (titleEn) titleEn.style.display = isEn ? 'block' : 'none';
+      if (titleSi) titleSi.style.display = isEn ? 'none' : 'block';
+      if (subEn) subEn.style.display = isEn ? 'block' : 'none';
+      if (subSi) subSi.style.display = isEn ? 'none' : 'block';
+
+      const btnEn = document.getElementById('lang-en');
+      const btnSi = document.getElementById('lang-si');
+      if (btnEn && btnSi) {
+        btnEn.classList.toggle('active', isEn);
+        btnSi.classList.toggle('active', !isEn);
+        btnEn.setAttribute('aria-pressed', isEn);
+        btnSi.setAttribute('aria-pressed', !isEn);
+      }
+    }
+    window.setLang = setLang; // Make global for inline click handlers
+
+    /* ====================================
+       DYNAMIC RENDERING LOGIC
+    ==================================== */
+    let activeFilter = 'all';
+    let activeSort = 'popular';
+
+    const templateGrid = document.getElementById('templateGrid');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const noResults = document.getElementById('noResults');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const sortSelect = document.getElementById('sortSelect');
+
+    // Generate Card HTML dynamically from templatesDataset
+    function renderTemplates(data) {
+      // Clear existing dynamic cards
+      const cards = templateGrid.querySelectorAll('.template-card');
+      cards.forEach(c => c.remove());
+
+      data.forEach((t, idx) => {
+        const article = document.createElement('article');
+        article.className = 'template-card reveal';
+        article.dataset.category = t.category;
+        article.dataset.price = t.price;
+        article.dataset.popularity = t.popular ? 95 : 70;
+        article.dataset.date = t.id === 'WL-T001' || t.id === 'WL-T012' ? '2026-05' : '2025-01'; // Newest mock dates
+        article.dataset.featured = t.featured ? 'true' : 'false';
+        article.dataset.id = t.id;
+        article.id = `card-${t.id}`;
+        article.setAttribute('onclick', `openModal('${t.id}')`);
+        article.style.animationDelay = `${idx * 0.05}s`;
+
+        article.innerHTML = `
+          <div class="card-thumb">
+            <div class="card-thumb-inner" style="background: ${t.thumbnailGradient}">
+              <div class="card-thumb-overlay"></div>
+              <div class="card-ornament">${t.ornament}</div>
+              <div class="card-preview-details">
+                <div class="preview-title-design">PREVIEW TEMPLATE</div>
+                <div class="preview-meta-style">${t.typography.split('&')[0].trim()} / ${t.animationType}</div>
+              </div>
+            </div>
+            <div class="card-badge-category">${t.category}</div>
+            ${t.featured ? '<div class="card-badge-featured">Featured ⭐</div>' : ''}
+            ${t.premium ? '<div class="card-badge-premium">Premium ✦</div>' : ''}
+          </div>
+          <div class="card-body">
+            <h2 class="card-name">${t.name}</h2>
+            <p class="card-desc">${t.description}</p>
+            <div class="card-meta-row">
+              <div class="card-meta-item">
+                <span class="meta-label">Typography:</span>
+                <span class="meta-value">${t.typography}</span>
+              </div>
+              <div class="card-meta-item">
+                <span class="meta-label">Transition:</span>
+                <span class="meta-value">${t.animationType}</span>
+              </div>
+            </div>
+            <div class="card-colors-row">
+              <span class="colors-label">Theme Colors:</span>
+              <div class="colors-swatches">
+                ${t.themeColors.map(c => `<span class="color-swatch" style="background-color: ${c}" title="${c}"></span>`).join('')}
+              </div>
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-footer">
+              <div class="card-price">
+                <span class="card-price-label">Starting Price</span>
+                <span class="card-price-amount">LKR ${t.price.toLocaleString()}</span>
+              </div>
+            </div>
+            <div class="card-actions-grid">
+              <button class="btn-card-preview" onclick="event.stopPropagation(); openModal('${t.id}')">Preview Template</button>
+              <a href="order.html?template=${t.id}&customize=true" class="btn-card-customize" onclick="event.stopPropagation()">Customize</a>
+              <a href="order.html?template=${t.id}" class="btn-card-order" onclick="event.stopPropagation()">Order Now</a>
+            </div>
+          </div>
+        `;
+        
+        // Insert before noResults element
+        templateGrid.insertBefore(article, noResults);
+        
+        // Wire up intersection observer on the newly created element
+        observer.observe(article);
+      });
+    }
+
+    // Filters and Sort implementation
+    function applyFiltersAndSort() {
+      let filtered = [...templatesDataset];
+
+      // Filter logic
+      if (activeFilter !== 'all') {
+        filtered = filtered.filter(t => t.category === activeFilter);
+      }
+
+      // Sort logic
+      filtered.sort((a, b) => {
+        if (activeSort === 'price-asc') return a.price - b.price;
+        if (activeSort === 'price-desc') return b.price - a.price;
+        if (activeSort === 'newest') return b.id.localeCompare(a.id); // Sorted by ID sequence or mock date
+        if (activeSort === 'featured') {
+          // Sort featured true to top
+          if (a.featured && !b.featured) return -1;
+          if (!a.featured && b.featured) return 1;
+          return b.price - a.price; // secondary tie-break
+        }
+        // default: popular (high price/special sorting)
+        const scoreA = (a.popular ? 200 : 100) + (a.featured ? 50 : 0);
+        const scoreB = (b.popular ? 200 : 100) + (b.featured ? 50 : 0);
+        return scoreB - scoreA;
+      });
+
+      // Render cards
+      renderTemplates(filtered);
+
+      // Update count badge
+      visibleCountEl.textContent = filtered.length;
+
+      // Toggle no results banner
+      if (filtered.length === 0) {
+        noResults.classList.add('show');
+      } else {
+        noResults.classList.remove('show');
+      }
+    }
+
+    // Filter Chips Event Binding
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilter = chip.dataset.filter;
+        applyFiltersAndSort();
+      });
+    });
+
+    // Sort Dropdown Binding
+    sortSelect.addEventListener('change', () => {
+      activeSort = sortSelect.value;
+      applyFiltersAndSort();
+    });
+
+    /* ====================================
+       INTERSECTION OBSERVER FOR SCROLLS
+    ==================================== */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    /* ====================================
+       PREVIEW MODAL LOGIC
+    ==================================== */
+    const modal = document.getElementById('previewModal');
+    const modalClose = document.getElementById('modalClose');
+
+    const modalCategory = document.getElementById('modalCategory');
+    const modalBadgesRow = document.getElementById('modalBadgesRow');
+    const modalTemplateTitle = document.getElementById('modalTemplateTitle');
+    const modalTemplateDesc = document.getElementById('modalTemplateDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalSpecTypography = document.getElementById('modalSpecTypography');
+    const modalSpecAnimation = document.getElementById('modalSpecAnimation');
+    const modalSpecColors = document.getElementById('modalSpecColors');
+    const modalChecklist = document.getElementById('modalChecklist');
+    const modalOrderBtn = document.getElementById('modalOrderBtn');
+    const modalCustomizeBtn = document.getElementById('modalCustomizeBtn');
+
+    // Mobile mock DOM elements
+    const modalMobileBgGlow = document.getElementById('modalMobileBgGlow');
+    const modalMobileOrnament = document.getElementById('modalMobileOrnament');
+    const modalMobileCoupleNames = document.getElementById('modalMobileCoupleNames');
+    const modalMobileDate = document.getElementById('modalMobileDate');
+    const modalMobileNekathSec = document.getElementById('modalMobileNekathSec');
+
+    // Unsplash gallery images
+    const traditionalGallery = [
+      "https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?q=80&w=200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1519225495810-7512c696505a?q=80&w=200&auto=format&fit=crop"
+    ];
+    const modernGallery = [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1507504038482-7621c37d0361?q=80&w=200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=200&auto=format&fit=crop"
+    ];
+
+    function hexToHsl(hex) {
+      hex = hex.replace(/^#/, '');
+      let r = parseInt(hex.substring(0, 2), 16) / 255;
+      let g = parseInt(hex.substring(2, 4), 16) / 255;
+      let b = parseInt(hex.substring(4, 6), 16) / 255;
+
+      let max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h, s, l = (max + min) / 2;
+
+      if (max === min) {
+        h = s = 0;
+      } else {
+        let d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return {
+        h: Math.round(h * 360),
+        s: Math.round(s * 100),
+        l: Math.round(l * 100)
+      };
+    }
+
+    function changePreviewTheme(hexColor, btn) {
+      const buttons = document.querySelectorAll('.color-swatch-btn');
+      buttons.forEach(b => {
+        b.style.border = '2px solid transparent';
+      });
+      if (btn) {
+        btn.style.border = '2px solid var(--gold)';
+      }
+
+      const hsl = hexToHsl(hexColor);
+      const darkStop = `hsl(${hsl.h}, ${hsl.s}%, ${Math.max(4, hsl.l - 24)}%)`;
+      const midStop = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+      const lightStop = `hsl(${hsl.h}, ${hsl.s}%, ${Math.min(96, hsl.l + 14)}%)`;
+      const newGradient = `linear-gradient(135deg, ${darkStop} 0%, ${midStop} 70%, ${lightStop} 100%)`;
+
+      const modalMobileBgGlow = document.getElementById('modalMobileBgGlow');
+      if (modalMobileBgGlow) {
+        modalMobileBgGlow.style.background = newGradient;
+      }
+
+      const mobileScreen = document.getElementById('modalMobileScreen');
+      if (mobileScreen) {
+        if (hsl.l > 65) {
+          mobileScreen.classList.add('light-theme');
+        } else {
+          mobileScreen.classList.remove('light-theme');
+        }
+      }
+    }
+    window.changePreviewTheme = changePreviewTheme;
+
+    function openModal(templateId) {
+      const t = templatesDataset.find(item => item.id === templateId);
+      if (!t) return;
+
+      // Specs mapping
+      modalCategory.textContent = t.category;
+      modalTemplateTitle.textContent = t.name;
+      modalTemplateDesc.textContent = t.description;
+      modalPrice.textContent = `LKR ${t.price.toLocaleString()}`;
+      modalSpecTypography.textContent = t.typography;
+      modalSpecAnimation.textContent = t.animationType;
+
+      // Render Badges
+      modalBadgesRow.innerHTML = '';
+      if (t.featured) {
+        modalBadgesRow.innerHTML += '<span class="modal-badge badge-featured">Featured ⭐</span>';
+      }
+      if (t.premium) {
+        modalBadgesRow.innerHTML += '<span class="modal-badge badge-premium">Premium ✦</span>';
+      }
+
+      // Render Swatches
+      modalSpecColors.innerHTML = t.themeColors.map((c, idx) => `
+        <button class="color-swatch-btn" 
+                style="background-color: ${c}; width: 22px; height: 22px; border-radius: 50%; border: 2px solid ${idx === 0 ? 'var(--gold)' : 'transparent'}; cursor: pointer; transition: all 0.2s; padding: 0; outline: none; display: inline-block; vertical-align: middle; margin-right: 4px;" 
+                onclick="changePreviewTheme('${c}', this)" 
+                title="Select color ${c}">
+        </button>
+      `).join('');
+
+      // Checklist map
+      modalChecklist.innerHTML = t.sampleSections.map(s => `
+        <li>${s}</li>
+      `).join('');
+
+      // Buttons redirect wire-up
+      modalOrderBtn.href = `order.html?template=${t.id}`;
+      modalCustomizeBtn.href = `order.html?template=${t.id}&customize=true`;
+
+      // Mobile screen mockup values
+      modalMobileOrnament.textContent = t.ornament;
+      modalMobileCoupleNames.textContent = t.coupleNames;
+      modalMobileDate.textContent = t.weddingDate;
+      document.getElementById('modalMobileVenueName').textContent = t.venueName;
+      document.getElementById('modalMobileVenueCity').textContent = t.venueCity;
+      modalMobileCoupleNames.style.fontFamily = t.fontFamily.includes('script') || t.fontFamily.includes('Vibes') ? 'var(--font-script)' : 'var(--font-display)';
+      
+      // Gallery photos
+      const gallerySet = (t.category.includes('Buddhist') || t.category.includes('Hindu') || t.category.includes('Royal')) ? traditionalGallery : modernGallery;
+      const galleryItems = document.querySelectorAll('#modalMobileScreen .gallery-preview-item');
+      galleryItems.forEach((item, idx) => {
+        item.style.backgroundImage = `url('${gallerySet[idx % gallerySet.length]}')`;
+      });
+
+      // Auspicious times conditional visibility based on category
+      if (t.category.includes('Buddhist') || t.category.includes('Hindu') || t.category.includes('Royal')) {
+        modalMobileNekathSec.style.display = 'block';
+        modalMobileNekathSec.querySelector('.section-title').textContent = t.category.includes('Hindu') ? 'Auspicious Muhurtham' : 'Auspicious Poruwa Time';
+      } else {
+        modalMobileNekathSec.style.display = 'none';
+      }
+
+      // Initialize theme with first color swatch
+      changePreviewTheme(t.themeColors[0], null);
+
+      // Display open state
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    // Make available globally for inline onclick execution
+    window.openModal = openModal;
+
+    /* ====================================
+       URL CATEGORY FILTER INITIALIZATION
+    ==================================== */
+    (function init() {
+      // Enrich templates dataset with mock names, dates, and venues
+      const mockNames = [
+        "Malindu & Kavindi", "Kasun & Dulani", "Prabod & Sanduni", "Roshan & Nilushi", "Tharindu & Methma",
+        "Nalin & Priyanthi", "Dilshan & Amanda", "Jerome & Michelle", "Shehan & Piyumi", "Devinda & Oshadi",
+        "Karthik & Priya", "Ramanan & Divya", "Arshad & Fatima", "Sajid & Aisha", "Sanjaya & Hiranthi",
+        "Shanaka & Nimmi", "Akhila & Tharushi", "Shenal & Sarah", "Gayan & Chathuni", "Kanishka & Ishara",
+        "Piyal & Manel", "Nuwan & Nadeesha", "Isuru & Hansi", "Ruwan & Dinithi", "Sandeep & Hiruni"
+      ];
+      const mockDates = [
+        "Saturday, September 20, 2025", "Sunday, October 12, 2025", "Saturday, November 15, 2025", "Friday, December 19, 2025", "Saturday, January 10, 2026",
+        "Thursday, February 12, 2026", "Saturday, March 7, 2026", "Saturday, April 18, 2026", "Sunday, May 10, 2026", "Saturday, June 20, 2026",
+        "Monday, July 6, 2026", "Sunday, August 23, 2026", "Sunday, September 13, 2026", "Saturday, September 19, 2026", "Saturday, October 17, 2026",
+        "Saturday, November 21, 2026", "Saturday, December 12, 2026", "Saturday, January 16, 2027", "Sunday, February 14, 2027", "Saturday, March 13, 2027",
+        "Saturday, April 17, 2027", "Saturday, May 15, 2027", "Sunday, June 13, 2027", "Saturday, July 18, 2027", "Sunday, August 15, 2027"
+      ];
+      const mockVenues = [
+        { name: "The Grand Kandyan Ballroom", city: "Kandy, Sri Lanka" },
+        { name: "Shangri-La Hotel", city: "Colombo, Sri Lanka" },
+        { name: "Oak Ray Regal Palace", city: "Kandy, Sri Lanka" },
+        { name: "Cinnamon Lakeside Resort", city: "Colombo, Sri Lanka" },
+        { name: "The Kingsbury Hotel", city: "Colombo, Sri Lanka" },
+        { name: "Galle Face Hotel", city: "Colombo, Sri Lanka" },
+        { name: "Bentota Beach Hotel", city: "Bentota, Sri Lanka" },
+        { name: "St. Lucia's Cathedral", city: "Colombo, Sri Lanka" },
+        { name: "Cinnamon Grand Ballroom", city: "Colombo, Sri Lanka" },
+        { name: "Earl's Regency Hotel", city: "Kandy, Sri Lanka" },
+        { name: "Shree Kalyanarama Hall", city: "Colombo, Sri Lanka" },
+        { name: "Saraswathy Hall", city: "Colombo, Sri Lanka" },
+        { name: "Marine Grand Banquet", city: "Colombo, Sri Lanka" },
+        { name: "Galle Face Regency Ballroom", city: "Colombo, Sri Lanka" },
+        { name: "Grand Hotel", city: "Nuwara Eliya, Sri Lanka" },
+        { name: "Cape Weligama Resort", city: "Weligama, Sri Lanka" },
+        { name: "Amaya Hills Resort", city: "Kandy, Sri Lanka" },
+        { name: "Mount Lavinia Hotel", city: "Mount Lavinia, Sri Lanka" },
+        { name: "Jetwing Lake Resort", city: "Dambulla, Sri Lanka" },
+        { name: "Hilton Residences Ballroom", city: "Colombo, Sri Lanka" },
+        { name: "Heritance Kandalama", city: "Dambulla, Sri Lanka" },
+        { name: "Shangri-La Hotel", city: "Colombo, Sri Lanka" },
+        { name: "Cinnamon Red", city: "Colombo, Sri Lanka" },
+        { name: "The Blue Water Resort", city: "Wadduwa, Sri Lanka" },
+        { name: "Heritage Hotel", city: "Anuradhapura, Sri Lanka" }
+      ];
+
+      templatesDataset.forEach((t, i) => {
+        t.coupleNames = mockNames[i % mockNames.length];
+        t.weddingDate = mockDates[i % mockDates.length];
+        t.venueName = mockVenues[i % mockVenues.length].name;
+        t.venueCity = mockVenues[i % mockVenues.length].city;
+      });
+
+      // Load language preference
+      const savedLang = localStorage.getItem('prefLang') || 'en';
+      setLang(savedLang);
+
+      // Load all cards first on load
+      applyFiltersAndSort();
+
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get('category');
+      if (catParam) {
+        // Match category string or tag parameters
+        const targetChip = Array.from(filterChips).find(chip => 
+          chip.dataset.filter.toLowerCase() === catParam.toLowerCase() ||
+          chip.textContent.toLowerCase() === catParam.toLowerCase()
+        );
+        if (targetChip) {
+          filterChips.forEach(c => c.classList.remove('active'));
+          targetChip.classList.add('active');
+          activeFilter = targetChip.dataset.filter;
+          applyFiltersAndSort();
+        }
+      }
+    })();
+
+  </script>
+</body>
+</html>

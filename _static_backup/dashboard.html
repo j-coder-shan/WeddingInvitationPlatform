@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="WedLanka Customer Dashboard – Manage your digital wedding invitation, track RSVPs and share with guests." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>My Dashboard – WedLanka</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Design Tokens ─────────────────────────────────────────── */
+    :root {
+      --gold:            #C9A84C;
+      --gold-light:      #E8C97A;
+      --gold-dark:       #8B6914;
+      --crimson:         #7C1B2E;
+      --crimson-dark:    #4A0011;
+      --ivory:           #FAF6EF;
+      --ivory-dark:      #F0EAE0;
+      --dark:            #0F0A05;
+      --dark-surface:    #1C1208;
+      --dark-2:          #221810;
+      --dark-3:          #2A1F14;
+      --sidebar-bg:      #0A0705;
+      --text-dark:       #2C1810;
+      --text-medium:     #6B4C30;
+      --text-light:      #A88B70;
+      --white:           #FFFFFF;
+      --glass:           rgba(255,255,255,0.06);
+      --glass-border:    rgba(201,168,76,0.18);
+      --green:           #2ECC71;
+      --green-dim:       rgba(46,204,113,0.15);
+      --red:             #E74C3C;
+      --red-dim:         rgba(231,76,60,0.15);
+      --yellow:          #F39C12;
+      --yellow-dim:      rgba(243,156,18,0.15);
+      --blue:            #3498DB;
+      --blue-dim:        rgba(52,152,219,0.15);
+
+      --sidebar-w:       260px;
+      --topbar-h:        64px;
+      --radius:          12px;
+      --radius-lg:       20px;
+      --transition:      0.3s cubic-bezier(0.4,0,0.2,1);
+      --shadow-gold:     0 8px 32px rgba(201,168,76,0.15);
+      --shadow-card:     0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    /* ─── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark-surface);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* ─── Sidebar ────────────────────────────────────────────────── */
+    #sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 200;
+      transition: transform var(--transition);
+    }
+    #sidebar.collapsed { transform: translateX(-100%); }
+
+    .sidebar-logo {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .sidebar-logo a {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sidebar-user {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .user-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold-light);
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .user-info .user-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .user-info .user-role {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+    .sidebar-nav ul { list-style: none; }
+    .sidebar-nav li { margin-bottom: 4px; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-light);
+      transition: all var(--transition);
+      border: 1px solid transparent;
+      user-select: none;
+    }
+    .nav-link .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+    .nav-link:hover {
+      background: rgba(201,168,76,0.08);
+      color: var(--gold-light);
+    }
+    .nav-link.active {
+      background: rgba(201,168,76,0.14);
+      color: var(--gold-light);
+      border-color: rgba(201,168,76,0.25);
+    }
+    .nav-link.active .nav-icon { filter: drop-shadow(0 0 6px var(--gold)); }
+
+    .sidebar-footer {
+      padding: 16px 12px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: #E74C3C;
+      transition: all var(--transition);
+      border: 1px solid transparent;
+      background: none;
+      width: 100%;
+    }
+    .logout-btn:hover {
+      background: rgba(231,76,60,0.1);
+      border-color: rgba(231,76,60,0.2);
+    }
+
+    /* Sidebar overlay for mobile */
+    #sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 190;
+    }
+    #sidebar-overlay.active { display: block; }
+
+    /* ─── Main Layout ────────────────────────────────────────────── */
+    #main-wrapper {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      transition: margin-left var(--transition);
+    }
+
+    /* ─── Top Bar ────────────────────────────────────────────────── */
+    #topbar {
+      height: var(--topbar-h);
+      background: rgba(10,7,5,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .hamburger-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      color: var(--text-light);
+      font-size: 1.3rem;
+      transition: color var(--transition);
+    }
+    .hamburger-btn:hover { color: var(--gold); }
+    #page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .notif-btn {
+      position: relative;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text-light);
+      transition: all var(--transition);
+    }
+    .notif-btn:hover { color: var(--gold); border-color: var(--gold); }
+    .notif-badge {
+      position: absolute;
+      top: -4px; right: -4px;
+      background: var(--crimson);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── Content Area ───────────────────────────────────────────── */
+    #content {
+      flex: 1;
+      padding: 28px;
+      overflow-y: auto;
+    }
+
+    /* ─── Pages ──────────────────────────────────────────────────── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ─── Section title ──────────────────────────────────────────── */
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 28px;
+    }
+
+    /* ─── Stats Cards ────────────────────────────────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-gold); }
+
+    .stat-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .stat-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .stat-trend.up { background: var(--green-dim); color: var(--green); }
+    .stat-trend.neutral { background: var(--yellow-dim); color: var(--yellow); }
+
+    /* ─── Two-column row ─────────────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    /* ─── Card ───────────────────────────────────────────────────── */
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* ─── Status Badge ───────────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .badge-green   { background: var(--green-dim);  color: var(--green); }
+    .badge-red     { background: var(--red-dim);    color: var(--red);   }
+    .badge-yellow  { background: var(--yellow-dim); color: var(--yellow); }
+    .badge-blue    { background: var(--blue-dim);   color: var(--blue);  }
+    .badge-gold    { background: rgba(201,168,76,0.15); color: var(--gold-light); }
+
+    /* ─── Invitation Status Card ─────────────────────────────────── */
+    .invite-status-card { margin-bottom: 28px; }
+    .invite-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .invite-meta-item label {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .invite-meta-item span {
+      font-size: 0.95rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+    .url-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin: 16px 0;
+    }
+    .url-row span {
+      flex: 1;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      font-family: monospace;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: var(--dark);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.4); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text-light);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+    .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
+    .btn-ghost {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--white);
+    }
+    .btn-ghost:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); color: var(--gold-light); }
+
+    .countdown-banner {
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+      border-radius: 10px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .countdown-banner .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    /* ─── Donut Chart ────────────────────────────────────────────── */
+    .chart-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .donut-wrap { position: relative; width: 160px; height: 160px; }
+    .donut-svg { width: 160px; height: 160px; transform: rotate(-90deg); }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .donut-center .dc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .donut-center .dc-label { font-size: 0.7rem; color: var(--text-light); }
+    .chart-legend { display: flex; flex-direction: column; gap: 12px; }
+    .legend-item { display: flex; align-items: center; gap: 10px; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .legend-text { font-size: 0.85rem; }
+    .legend-text strong { color: var(--white); display: block; font-size: 0.95rem; }
+    .legend-text span { color: var(--text-light); font-size: 0.78rem; }
+
+    /* ─── Table ──────────────────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 28px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    thead th {
+      background: rgba(0,0,0,0.3);
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      border-bottom: 1px solid var(--glass-border);
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background var(--transition);
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(201,168,76,0.05); }
+    tbody td {
+      padding: 13px 16px;
+      color: var(--white);
+      vertical-align: middle;
+    }
+    .td-muted { color: var(--text-light); font-size: 0.82rem; }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .page-btn {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .page-btn:hover, .page-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.1); }
+
+    /* ─── Quick Actions ──────────────────────────────────────────── */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .qa-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .qa-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); transform: translateY(-3px); }
+    .qa-icon { font-size: 2rem; }
+    .qa-label { font-size: 0.875rem; font-weight: 600; color: var(--white); }
+    .qa-desc { font-size: 0.75rem; color: var(--text-light); }
+
+    /* ─── RSVP Tracker Filters ───────────────────────────────────── */
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-tab {
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: var(--text-light);
+      transition: all var(--transition);
+    }
+    .filter-tab.active {
+      background: rgba(201,168,76,0.15);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .filter-tab:hover:not(.active) { color: var(--gold-light); border-color: rgba(201,168,76,0.4); }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .search-input-wrap {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+    }
+    .search-input-wrap input {
+      width: 100%;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 10px 16px 10px 40px;
+      color: var(--white);
+      font-size: 0.875rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .search-input-wrap input:focus { border-color: var(--gold); }
+    .search-input-wrap input::placeholder { color: var(--text-light); }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* ─── Wishes Grid ────────────────────────────────────────────── */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .wish-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      position: relative;
+      transition: all var(--transition);
+    }
+    .wish-card:hover { border-color: rgba(201,168,76,0.35); }
+    .wish-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .wish-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+    .wish-name { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+    .wish-date { font-size: 0.72rem; color: var(--text-light); }
+    .wish-text { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+    .wish-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .toggle-approve {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-switch {
+      width: 36px; height: 20px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      position: relative;
+      transition: background var(--transition);
+      cursor: pointer;
+    }
+    .toggle-switch.on { background: var(--green); }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--white);
+      transition: transform var(--transition);
+    }
+    .toggle-switch.on::after { transform: translateX(16px); }
+
+    /* ─── Share Page ─────────────────────────────────────────────── */
+    .share-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .share-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px,1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .share-platform-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--white);
+      transition: all var(--transition);
+    }
+    .share-platform-btn:hover { transform: translateY(-3px); }
+    .share-platform-btn .sp-icon { font-size: 1.6rem; }
+    .share-platform-btn.whatsapp:hover { border-color: #25D366; background: rgba(37,211,102,0.1); }
+    .share-platform-btn.facebook:hover { border-color: #1877F2; background: rgba(24,119,242,0.1); }
+    .share-platform-btn.messenger:hover { border-color: #0099FF; background: rgba(0,153,255,0.1); }
+    .share-platform-btn.email:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .qr-card img {
+      width: 180px; height: 180px;
+      border-radius: 12px;
+      border: 3px solid var(--gold);
+      padding: 8px;
+      background: white;
+    }
+
+    .wa-preview {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(37,211,102,0.25);
+      border-radius: var(--radius);
+      padding: 18px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 14px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .share-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      #sidebar { transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      #main-wrapper { margin-left: 0; }
+      .hamburger-btn { display: flex; }
+      #content { padding: 16px; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+      .stat-number { font-size: 1.8rem; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .wishes-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── Notification Dropdown ──────────────────────────────────── */
+    .notif-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 320px;
+      background: #14100C;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      z-index: 500;
+      overflow: hidden;
+    }
+    .notif-dropdown.open { display: block; }
+    .notif-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--glass-border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--white);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .notif-header button { font-size: 0.72rem; background: none; border: none; color: var(--gold); cursor: pointer; }
+    .notif-item {
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex; align-items: flex-start; gap: 10px;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .notif-item:hover { background: rgba(201,168,76,0.06); }
+    .notif-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-top: 5px; flex-shrink: 0; }
+    .notif-body { font-size: 0.82rem; color: rgba(255,255,255,0.8); line-height: 1.5; }
+    .notif-time { font-size: 0.72rem; color: var(--text-light); margin-top: 3px; }
+    .notif-wrap { position: relative; }
+
+    /* ─── Toast ──────────────────────────────────────────────────── */
+    #toast {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      background: #1C1208;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 0.875rem;
+      color: var(--gold-light);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      z-index: 9999;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+      display: flex; align-items: center; gap: 10px;
+      max-width: 360px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ─── Scrollbar ──────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.5); }
+  </style>
+</head>
+<body>
+
+<!-- ─── Sidebar ─────────────────────────────────────────────────────── -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <a href="index.html">
+      <div class="logo-icon">💍</div>
+      <span class="logo-text">WedLanka</span>
+    </a>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">PK</div>
+    <div class="user-info">
+      <div class="user-name">Prabod Kumara</div>
+      <div class="user-role">⭐ Customer</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul>
+      <li><div class="nav-link active" data-page="overview" onclick="switchPage('overview',this)"><span class="nav-icon">📊</span> Overview</div></li>
+      <li><div class="nav-link" data-page="invitation" onclick="switchPage('invitation',this)"><span class="nav-icon">💌</span> My Invitation</div></li>
+      <li><div class="nav-link" data-page="rsvp" onclick="switchPage('rsvp',this)"><span class="nav-icon">👥</span> RSVP Tracker</div></li>
+      <li><div class="nav-link" data-page="wishes" onclick="switchPage('wishes',this)"><span class="nav-icon">💬</span> Guest Wishes</div></li>
+      <li><div class="nav-link" data-page="share" onclick="switchPage('share',this)"><span class="nav-icon">📤</span> Share Invitation</div></li>
+      <li><div class="nav-link" data-page="settings" onclick="switchPage('settings',this)"><span class="nav-icon">⚙️</span> Settings</div></li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" onclick="showToast('Logging out…','👋')">
+      <span>🚪</span> Logout
+    </button>
+  </div>
+</aside>
+
+<!-- Mobile overlay -->
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- ─── Main Wrapper ─────────────────────────────────────────────────── -->
+<div id="main-wrapper">
+
+  <!-- Top Bar -->
+  <header id="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" id="hamburger-btn" onclick="toggleSidebar()" aria-label="Toggle sidebar">☰</button>
+      <span id="page-title">Overview</span>
+    </div>
+    <div class="topbar-right">
+      <div class="notif-wrap">
+        <button class="notif-btn" onclick="toggleNotif()" aria-label="Notifications">
+          🔔
+          <span class="notif-badge">3</span>
+        </button>
+        <div class="notif-dropdown" id="notif-dropdown">
+          <div class="notif-header">
+            Notifications
+            <button onclick="clearNotifs()">Mark all read</button>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot"></div>
+            <div>
+              <div class="notif-body">Chamari Perera confirmed attendance for 2 guests</div>
+              <div class="notif-time">10 minutes ago</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot"></div>
+            <div>
+              <div class="notif-body">New wish from Rukshan Fernando 💬</div>
+              <div class="notif-time">1 hour ago</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-dot"></div>
+            <div>
+              <div class="notif-body">Your invitation has been viewed 10 times today</div>
+              <div class="notif-time">3 hours ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Content ─────────────────────────────────────────────────── -->
+  <main id="content">
+
+    <!-- ══════════ PAGE: OVERVIEW ══════════ -->
+    <section class="page active" id="page-overview">
+      <h2 class="section-heading">Welcome back, Prabod 👋</h2>
+      <p class="section-sub">Here's how your invitation is performing today — June 5, 2026</p>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">📋</span>
+          <div class="stat-number">147</div>
+          <div class="stat-label">Total RSVPs Received</div>
+          <span class="stat-trend up">↑ 12 today</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">✅</span>
+          <div class="stat-number">112</div>
+          <div class="stat-label">Attending</div>
+          <span class="stat-trend up">76% response rate</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">❌</span>
+          <div class="stat-number">23</div>
+          <div class="stat-label">Declined</div>
+          <span class="stat-trend neutral">16% of RSVPs</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">⏳</span>
+          <div class="stat-number">12</div>
+          <div class="stat-label">Pending</div>
+          <span class="stat-trend neutral">8% pending</span>
+        </div>
+      </div>
+
+      <!-- Invitation Status -->
+      <div class="card invite-status-card">
+        <div class="card-header">
+          <span class="card-title">💌 Invitation Status</span>
+          <span class="badge badge-green">PUBLISHED ✅</span>
+        </div>
+
+        <div class="url-row">
+          <span id="invite-url-text">wedlanka.lk/invite/prabod-sanduni</span>
+          <button class="btn btn-outline btn-sm" onclick="copyInviteLink()">📋 Copy</button>
+        </div>
+
+        <div class="invite-meta">
+          <div class="invite-meta-item">
+            <label>👁 Total Views</label>
+            <span>523 views</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>📅 Created</label>
+            <span>June 1, 2025</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>📅 Expires</label>
+            <span>September 30, 2025</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>🎨 Template</label>
+            <span>Royal Elegance</span>
+          </div>
+        </div>
+
+        <div class="countdown-banner">
+          <span>💒</span>
+          <div>
+            <span class="cd-num">107</span>
+            <strong> days</strong> until your wedding!
+          </div>
+          <span style="margin-left:auto;font-size:0.82rem;opacity:0.8;">September 20, 2025</span>
+        </div>
+
+        <div class="btn-row">
+          <a href="invite/prabod-sanduni.html" class="btn btn-gold" target="_blank">🔗 View Live Invitation</a>
+          <button class="btn btn-ghost" onclick="switchPage('share', document.querySelector('[data-page=share]'))">📤 Share Invitation</button>
+        </div>
+      </div>
+
+      <!-- Chart + Recent RSVPs -->
+      <div class="two-col">
+        <!-- Donut Chart -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📈 RSVP Breakdown</span>
+          </div>
+          <div class="chart-area">
+            <div class="donut-wrap">
+              <svg class="donut-svg" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="18"/>
+                <!-- Attending: 76% = 314.16 * 0.76 = 238.76, offset = 0 -->
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#2ECC71" stroke-width="18"
+                  stroke-dasharray="238.76 75.4" stroke-dashoffset="0"/>
+                <!-- Declined: 16% = 314.16 * 0.16 = 50.27, offset = -238.76 -->
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#E74C3C" stroke-width="18"
+                  stroke-dasharray="50.27 263.89" stroke-dashoffset="-238.76"/>
+                <!-- Pending: 8% = 314.16 * 0.08 = 25.13, offset = -289.03 -->
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#F39C12" stroke-width="18"
+                  stroke-dasharray="25.13 289.03" stroke-dashoffset="-289.03"/>
+              </svg>
+              <div class="donut-center">
+                <div class="dc-num">147</div>
+                <div class="dc-label">Total RSVPs</div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#2ECC71"></div>
+                <div class="legend-text">
+                  <strong>Attending</strong>
+                  <span>112 guests · 76%</span>
+                </div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#E74C3C"></div>
+                <div class="legend-text">
+                  <strong>Declined</strong>
+                  <span>23 guests · 16%</span>
+                </div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#F39C12"></div>
+                <div class="legend-text">
+                  <strong>Pending</strong>
+                  <span>12 guests · 8%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">⚡ Quick Actions</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="qa-card" onclick="shareWhatsApp()">
+              <div class="qa-icon">💬</div>
+              <div class="qa-label">WhatsApp</div>
+              <div class="qa-desc">Share instantly</div>
+            </div>
+            <div class="qa-card" onclick="copyInviteLink()">
+              <div class="qa-icon">🔗</div>
+              <div class="qa-label">Copy Link</div>
+              <div class="qa-desc">Copy invite URL</div>
+            </div>
+            <div class="qa-card" onclick="downloadCSV()">
+              <div class="qa-icon">⬇️</div>
+              <div class="qa-label">Guest List CSV</div>
+              <div class="qa-desc">Download data</div>
+            </div>
+            <div class="qa-card" onclick="sendReminders()">
+              <div class="qa-icon">📣</div>
+              <div class="qa-label">Send Reminders</div>
+              <div class="qa-desc">Nudge pending RSVPs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent RSVPs Table -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📋 Recent RSVPs</span>
+          <button class="btn btn-outline btn-sm" onclick="switchPage('rsvp', document.querySelector('[data-page=rsvp]'))">View All</button>
+        </div>
+        <div class="table-wrap">
+          <table id="overview-rsvp-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th># Guests</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chamari Perera</td>
+                <td class="td-muted">077-123-4567</td>
+                <td><span class="badge badge-green">Attending</span></td>
+                <td>2</td>
+                <td class="td-muted">Jun 4, 2026</td>
+              </tr>
+              <tr>
+                <td>Rukshan Fernando</td>
+                <td class="td-muted">071-234-5678</td>
+                <td><span class="badge badge-green">Attending</span></td>
+                <td>3</td>
+                <td class="td-muted">Jun 4, 2026</td>
+              </tr>
+              <tr>
+                <td>Sandamali Jayawardena</td>
+                <td class="td-muted">076-345-6789</td>
+                <td><span class="badge badge-red">Declined</span></td>
+                <td>0</td>
+                <td class="td-muted">Jun 3, 2026</td>
+              </tr>
+              <tr>
+                <td>Kavinda Rathnayake</td>
+                <td class="td-muted">070-456-7890</td>
+                <td><span class="badge badge-green">Attending</span></td>
+                <td>4</td>
+                <td class="td-muted">Jun 3, 2026</td>
+              </tr>
+              <tr>
+                <td>Nadeeka Dissanayake</td>
+                <td class="td-muted">075-567-8901</td>
+                <td><span class="badge badge-yellow">Pending</span></td>
+                <td>—</td>
+                <td class="td-muted">Jun 2, 2026</td>
+              </tr>
+              <tr>
+                <td>Isuru Weerasinghe</td>
+                <td class="td-muted">078-678-9012</td>
+                <td><span class="badge badge-green">Attending</span></td>
+                <td>2</td>
+                <td class="td-muted">Jun 2, 2026</td>
+              </tr>
+              <tr>
+                <td>Sachini Bandara</td>
+                <td class="td-muted">072-789-0123</td>
+                <td><span class="badge badge-green">Attending</span></td>
+                <td>1</td>
+                <td class="td-muted">Jun 1, 2026</td>
+              </tr>
+              <tr>
+                <td>Tharaka Senevirathne</td>
+                <td class="td-muted">077-890-1234</td>
+                <td><span class="badge badge-red">Declined</span></td>
+                <td>0</td>
+                <td class="td-muted">Jun 1, 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">…</button>
+          <button class="page-btn">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PAGE: MY INVITATION ══════════ -->
+    <section class="page" id="page-invitation">
+      <h2 class="section-heading">💌 My Invitation</h2>
+      <p class="section-sub">Manage your live wedding invitation details</p>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header">
+          <span class="card-title">Invitation Details</span>
+          <span class="badge badge-green">PUBLISHED ✅</span>
+        </div>
+        <div class="invite-meta">
+          <div class="invite-meta-item">
+            <label>Bride</label>
+            <span>Sanduni Madushani</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>Groom</label>
+            <span>Prabod Kumara</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>Wedding Date</label>
+            <span>September 20, 2025</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>Venue</label>
+            <span>Hotel Galadari, Colombo</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>Ceremony Time</label>
+            <span>10:00 AM</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>Reception Time</label>
+            <span>6:00 PM</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>Template</label>
+            <span>Royal Elegance</span>
+          </div>
+          <div class="invite-meta-item">
+            <label>Package</label>
+            <span>Premium – LKR 8,500</span>
+          </div>
+        </div>
+        <div class="url-row">
+          <span>wedlanka.lk/invite/prabod-sanduni</span>
+          <button class="btn btn-outline btn-sm" onclick="copyInviteLink()">📋 Copy</button>
+        </div>
+        <div class="btn-row">
+          <a href="invite/prabod-sanduni.html" class="btn btn-gold" target="_blank">🔗 View Live Invitation</a>
+          <button class="btn btn-ghost" onclick="showToast('To make changes, please contact WedLanka support via WhatsApp.','📞')">✏️ Request Edit</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><span class="card-title">📊 Invitation Performance</span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;">
+          <div style="text-align:center;padding:16px;background:rgba(0,0,0,0.2);border-radius:12px;">
+            <div style="font-size:2rem;font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--gold-light);">523</div>
+            <div style="font-size:0.8rem;color:var(--text-light);margin-top:4px;">Total Views</div>
+          </div>
+          <div style="text-align:center;padding:16px;background:rgba(0,0,0,0.2);border-radius:12px;">
+            <div style="font-size:2rem;font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--gold-light);">147</div>
+            <div style="font-size:0.8rem;color:var(--text-light);margin-top:4px;">RSVPs Received</div>
+          </div>
+          <div style="text-align:center;padding:16px;background:rgba(0,0,0,0.2);border-radius:12px;">
+            <div style="font-size:2rem;font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--gold-light);">28%</div>
+            <div style="font-size:0.8rem;color:var(--text-light);margin-top:4px;">RSVP Rate</div>
+          </div>
+          <div style="text-align:center;padding:16px;background:rgba(0,0,0,0.2);border-radius:12px;">
+            <div style="font-size:2rem;font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--gold-light);">34</div>
+            <div style="font-size:0.8rem;color:var(--text-light);margin-top:4px;">Wishes Left</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PAGE: RSVP TRACKER ══════════ -->
+    <section class="page" id="page-rsvp">
+      <h2 class="section-heading">👥 RSVP Tracker</h2>
+      <p class="section-sub">Full guest RSVP list with filtering and search</p>
+
+      <div class="filter-tabs">
+        <div class="filter-tab active" onclick="filterRSVP('all',this)">All (147)</div>
+        <div class="filter-tab" onclick="filterRSVP('attending',this)">Attending (112)</div>
+        <div class="filter-tab" onclick="filterRSVP('declined',this)">Declined (23)</div>
+        <div class="filter-tab" onclick="filterRSVP('pending',this)">Pending (12)</div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="rsvp-search" placeholder="Search by name or phone…" oninput="searchRSVP(this.value)" />
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="downloadCSV()">⬇️ Export CSV</button>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table id="rsvp-full-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Status</th>
+              <th># Guests</th>
+              <th>Message</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="rsvp-tbody">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══════════ PAGE: GUEST WISHES ══════════ -->
+    <section class="page" id="page-wishes">
+      <h2 class="section-heading">💬 Guest Wishes</h2>
+      <p class="section-sub">Read and moderate messages from your guests</p>
+
+      <div class="wishes-grid" id="wishes-grid">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- ══════════ PAGE: SHARE INVITATION ══════════ -->
+    <section class="page" id="page-share">
+      <h2 class="section-heading">📤 Share Invitation</h2>
+      <p class="section-sub">Spread the love — share your invitation with family and friends</p>
+
+      <div class="share-grid">
+        <div class="card">
+          <div class="card-header"><span class="card-title">🔗 Invitation Link</span></div>
+          <div class="url-row">
+            <span>wedlanka.lk/invite/prabod-sanduni</span>
+            <button class="btn btn-outline btn-sm" onclick="copyInviteLink()">📋 Copy</button>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-light);margin-bottom:20px;">Share this link on any platform to let your guests RSVP and leave wishes.</p>
+
+          <div class="card-header" style="margin-bottom:12px;"><span class="card-title" style="font-size:1rem;">Share on</span></div>
+          <div class="share-btn-grid">
+            <div class="share-platform-btn whatsapp" onclick="shareWhatsApp()">
+              <div class="sp-icon">💬</div>
+              <span>WhatsApp</span>
+            </div>
+            <div class="share-platform-btn facebook" onclick="shareFacebook()">
+              <div class="sp-icon">📘</div>
+              <span>Facebook</span>
+            </div>
+            <div class="share-platform-btn messenger" onclick="shareMessenger()">
+              <div class="sp-icon">💙</div>
+              <span>Messenger</span>
+            </div>
+            <div class="share-platform-btn email" onclick="shareEmail()">
+              <div class="sp-icon">📧</div>
+              <span>Email</span>
+            </div>
+          </div>
+
+          <div class="card-header" style="margin:20px 0 12px;"><span class="card-title" style="font-size:1rem;">💬 WhatsApp Message Preview</span></div>
+          <div class="wa-preview">
+            🎊 *You're Invited!* 🎊<br><br>
+            We joyfully invite you to celebrate the wedding of<br>
+            *Prabod Kumara* 💍 *Sanduni Madushani*<br><br>
+            📅 September 20, 2025<br>
+            🕙 Ceremony: 10:00 AM | Reception: 6:00 PM<br>
+            📍 Hotel Galadari, Colombo<br><br>
+            Please RSVP via our digital invitation:<br>
+            👉 https://wedlanka.lk/invite/prabod-sanduni<br><br>
+            _With love, Prabod &amp; Sanduni_ 💕
+          </div>
+          <button class="btn btn-gold" onclick="shareWhatsApp()" style="width:100%;">💬 Send via WhatsApp</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">📱 QR Code</span></div>
+          <div class="qr-card">
+            <p style="font-size:0.82rem;color:var(--text-light);text-align:center;margin-bottom:8px;">Print or share this QR code — guests scan to view your invitation instantly</p>
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://wedlanka.lk/invite/prabod-sanduni&bgcolor=FFFFFF&color=1C1208"
+              alt="Invitation QR Code"
+              id="qr-code-img"
+              loading="lazy"
+            />
+            <div style="text-align:center;">
+              <div style="font-family:'Great Vibes',cursive;font-size:1.4rem;color:var(--gold);margin-bottom:4px;">Prabod & Sanduni</div>
+              <div style="font-size:0.78rem;color:var(--text-light);">September 20, 2025</div>
+            </div>
+            <button class="btn btn-gold" onclick="downloadQR()" style="width:100%;">⬇️ Download QR Code</button>
+            <button class="btn btn-ghost" onclick="copyInviteLink()" style="width:100%;">📋 Copy Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PAGE: SETTINGS ══════════ -->
+    <section class="page" id="page-settings">
+      <h2 class="section-heading">⚙️ Settings</h2>
+      <p class="section-sub">Manage your account preferences</p>
+
+      <div class="card" style="margin-bottom:20px;max-width:600px;">
+        <div class="card-header"><span class="card-title">👤 Profile Settings</span></div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px;">Full Name</label>
+            <input type="text" value="Prabod Kumara" style="width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);border-radius:10px;padding:10px 14px;color:var(--white);font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px;">Email Address</label>
+            <input type="email" value="prabod@email.com" style="width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);border-radius:10px;padding:10px 14px;color:var(--white);font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px;">Phone Number</label>
+            <input type="tel" value="+94 77 123 4567" style="width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);border-radius:10px;padding:10px 14px;color:var(--white);font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;" />
+          </div>
+          <button class="btn btn-gold" onclick="showToast('Profile updated successfully! ✅','👤')">Save Changes</button>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:600px;">
+        <div class="card-header"><span class="card-title">🔔 Notification Preferences</span></div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:0.9rem;font-weight:500;">New RSVP notifications</div>
+              <div style="font-size:0.78rem;color:var(--text-light);">Get notified when someone RSVPs</div>
+            </div>
+            <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:0.9rem;font-weight:500;">Guest wish notifications</div>
+              <div style="font-size:0.78rem;color:var(--text-light);">Get notified when guests leave wishes</div>
+            </div>
+            <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:0.9rem;font-weight:500;">Weekly summary email</div>
+              <div style="font-size:0.78rem;color:var(--text-light);">Get a weekly summary of invitation performance</div>
+            </div>
+            <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast"><span id="toast-icon">✅</span><span id="toast-msg">Copied!</span></div>
+
+<script>
+  /* ─── RSVP DATA ───────────────────────────────────────────────────── */
+  const rsvpData = [
+    { id:1,  name:'Chamari Perera',         phone:'077-123-4567', status:'attending', guests:2, msg:'Congratulations! Can\'t wait!',          date:'Jun 4, 2026' },
+    { id:2,  name:'Rukshan Fernando',        phone:'071-234-5678', status:'attending', guests:3, msg:'Wishing you eternal happiness!',          date:'Jun 4, 2026' },
+    { id:3,  name:'Sandamali Jayawardena',   phone:'076-345-6789', status:'declined',  guests:0, msg:'Sorry, travelling abroad that week.',     date:'Jun 3, 2026' },
+    { id:4,  name:'Kavinda Rathnayake',      phone:'070-456-7890', status:'attending', guests:4, msg:'We will all be there!',                   date:'Jun 3, 2026' },
+    { id:5,  name:'Nadeeka Dissanayake',     phone:'075-567-8901', status:'pending',   guests:0, msg:'—',                                       date:'Jun 2, 2026' },
+    { id:6,  name:'Isuru Weerasinghe',       phone:'078-678-9012', status:'attending', guests:2, msg:'Such wonderful news!',                    date:'Jun 2, 2026' },
+    { id:7,  name:'Sachini Bandara',         phone:'072-789-0123', status:'attending', guests:1, msg:'Looking forward to the celebration!',     date:'Jun 1, 2026' },
+    { id:8,  name:'Tharaka Senevirathne',    phone:'077-890-1234', status:'declined',  guests:0, msg:'Sorry, prior commitment.',                date:'Jun 1, 2026' },
+    { id:9,  name:'Amaya Gunawardena',       phone:'074-901-2345', status:'attending', guests:2, msg:'Congratulations to the happy couple!',   date:'May 31, 2026' },
+    { id:10, name:'Dinesh Wickramasinghe',   phone:'071-012-3456', status:'attending', guests:3, msg:'Excited to celebrate with you!',         date:'May 31, 2026' },
+    { id:11, name:'Thilini Samaraweera',     phone:'076-123-4567', status:'attending', guests:1, msg:'Best wishes for a beautiful life together!',date:'May 30, 2026' },
+    { id:12, name:'Pradeep Madhushanka',     phone:'070-234-5678', status:'pending',   guests:0, msg:'—',                                       date:'May 30, 2026' },
+  ];
+
+  /* ─── WISHES DATA ─────────────────────────────────────────────────── */
+  const wishesData = [
+    { name:'Chamari Perera',        initials:'CP', color:'#7C1B2E', text:'Wishing you both a lifetime of love, laughter, and endless happiness! May your journey together be filled with beautiful moments. Congratulations! 💕', date:'Jun 4, 2026', approved:true  },
+    { name:'Rukshan Fernando',      initials:'RF', color:'#1A5276', text:'May God bless your union with love and grace. Looking forward to celebrating this special day with you both. Warmest congratulations! 🙏', date:'Jun 4, 2026', approved:true  },
+    { name:'Kavinda Rathnayake',    initials:'KR', color:'#1E8449', text:'Here\'s to a marriage full of adventure, deep friendship, and unconditional love. You two are perfect together! 🌟', date:'Jun 3, 2026', approved:true  },
+    { name:'Isuru Weerasinghe',     initials:'IW', color:'#884EA0', text:'Congratulations on finding your forever person! May every day of your married life be better than the last. 💍', date:'Jun 2, 2026', approved:true  },
+    { name:'Sachini Bandara',       initials:'SB', color:'#B7950B', text:'So happy for you both! The wedding invitation is absolutely stunning — can\'t wait to be there in person! ✨', date:'Jun 1, 2026', approved:true  },
+    { name:'Amaya Gunawardena',     initials:'AG', color:'#117A65', text:'Two beautiful souls joining as one. Wishing you a marriage full of joy, laughter and love that grows stronger each day! 🌹', date:'May 31, 2026', approved:false },
+  ];
+
+  /* ─── Current filter state ────────────────────────────────────────── */
+  let currentFilter = 'all';
+
+  /* ─── Switch Page ─────────────────────────────────────────────────── */
+  function switchPage(pageId, elem) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    if (elem) elem.classList.add('active');
+    const titles = { overview:'Overview', invitation:'My Invitation', rsvp:'RSVP Tracker', wishes:'Guest Wishes', share:'Share Invitation', settings:'Settings' };
+    document.getElementById('page-title').textContent = titles[pageId] || pageId;
+
+    if (pageId === 'rsvp') renderRSVP(rsvpData);
+    if (pageId === 'wishes') renderWishes();
+
+    // Close mobile sidebar
+    closeSidebar();
+  }
+
+  /* ─── Sidebar ─────────────────────────────────────────────────────── */
+  function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    const ov = document.getElementById('sidebar-overlay');
+    sb.classList.toggle('open');
+    ov.classList.toggle('active');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebar-overlay').classList.remove('active');
+  }
+
+  /* ─── Notifications ───────────────────────────────────────────────── */
+  function toggleNotif() {
+    document.getElementById('notif-dropdown').classList.toggle('open');
+  }
+  function clearNotifs() {
+    document.querySelectorAll('.notif-dot').forEach(d => d.style.background = 'transparent');
+    document.querySelector('.notif-badge').textContent = '0';
+    document.querySelector('.notif-badge').style.opacity = '0';
+  }
+  document.addEventListener('click', e => {
+    const nd = document.getElementById('notif-dropdown');
+    if (!e.target.closest('.notif-wrap') && nd.classList.contains('open')) nd.classList.remove('open');
+  });
+
+  /* ─── RSVP Render ─────────────────────────────────────────────────── */
+  function renderRSVP(data) {
+    const tbody = document.getElementById('rsvp-tbody');
+    const statusMap = {
+      attending: '<span class="badge badge-green">Attending</span>',
+      declined:  '<span class="badge badge-red">Declined</span>',
+      pending:   '<span class="badge badge-yellow">Pending</span>',
+    };
+    tbody.innerHTML = data.map((r,i) => `
+      <tr>
+        <td class="td-muted">${i+1}</td>
+        <td>${r.name}</td>
+        <td class="td-muted">${r.phone}</td>
+        <td>${statusMap[r.status]}</td>
+        <td>${r.guests || '—'}</td>
+        <td class="td-muted" style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.msg}</td>
+        <td class="td-muted">${r.date}</td>
+      </tr>`).join('');
+  }
+
+  function filterRSVP(filter, elem) {
+    currentFilter = filter;
+    document.querySelectorAll('#page-rsvp .filter-tab').forEach(t => t.classList.remove('active'));
+    elem.classList.add('active');
+    const filtered = filter === 'all' ? rsvpData : rsvpData.filter(r => r.status === filter);
+    renderRSVP(filtered);
+  }
+
+  function searchRSVP(val) {
+    const term = val.toLowerCase();
+    const filtered = rsvpData.filter(r =>
+      (currentFilter === 'all' || r.status === currentFilter) &&
+      (r.name.toLowerCase().includes(term) || r.phone.includes(term))
+    );
+    renderRSVP(filtered);
+  }
+
+  /* ─── Wishes Render ───────────────────────────────────────────────── */
+  function renderWishes() {
+    const grid = document.getElementById('wishes-grid');
+    grid.innerHTML = wishesData.map((w, i) => `
+      <div class="wish-card" id="wish-${i}">
+        <div class="wish-top">
+          <div class="wish-avatar" style="background:${w.color};">${w.initials}</div>
+          <div>
+            <div class="wish-name">${w.name}</div>
+            <div class="wish-date">${w.date}</div>
+          </div>
+        </div>
+        <div class="wish-text">"${w.text}"</div>
+        <div class="wish-actions">
+          <div class="toggle-approve">
+            <div class="toggle-switch ${w.approved ? 'on' : ''}" id="wt-${i}" onclick="toggleWish(${i})"></div>
+            <span id="wl-${i}">${w.approved ? 'Approved' : 'Hidden'}</span>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="showToast('Wish deleted.','🗑️')">🗑️</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function toggleWish(i) {
+    const sw = document.getElementById(`wt-${i}`);
+    const lb = document.getElementById(`wl-${i}`);
+    const on = sw.classList.toggle('on');
+    lb.textContent = on ? 'Approved' : 'Hidden';
+    showToast(on ? 'Wish approved and visible to all guests.' : 'Wish hidden from invitation page.', on ? '✅' : '🚫');
+  }
+
+  /* ─── Share / Copy / Download ─────────────────────────────────────── */
+  const INVITE_URL = 'https://wedlanka.lk/invite/prabod-sanduni';
+  const WA_MSG = encodeURIComponent(`🎊 You're Invited!\n\nPrabod Kumara 💍 Sanduni Madushani\n📅 September 20, 2025 | Hotel Galadari, Colombo\n\nRSVP: ${INVITE_URL}`);
+
+  function copyInviteLink() {
+    navigator.clipboard.writeText(INVITE_URL).then(() => {
+      showToast('Invitation link copied to clipboard! 🎉', '📋');
+    }).catch(() => showToast('Could not copy — please copy manually.', '⚠️'));
+  }
+
+  function shareWhatsApp() { window.open(`https://wa.me/?text=${WA_MSG}`, '_blank'); }
+  function shareFacebook() { window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(INVITE_URL)}`, '_blank'); }
+  function shareMessenger() { window.open(`https://m.me/?link=${encodeURIComponent(INVITE_URL)}`, '_blank'); }
+  function shareEmail() { window.location.href = `mailto:?subject=Wedding Invitation – Prabod %26 Sanduni&body=Please join us!%0A%0A${INVITE_URL}`; }
+
+  function downloadCSV() {
+    const header = 'Name,Phone,Status,Guests,Message,Date';
+    const rows = rsvpData.map(r => `"${r.name}",${r.phone},${r.status},${r.guests},"${r.msg}",${r.date}`).join('\n');
+    const blob = new Blob([header + '\n' + rows], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'guest_list.csv'; a.click();
+    showToast('Guest list CSV downloading…', '⬇️');
+  }
+
+  function sendReminders() { showToast('RSVP reminders sent to 12 pending guests! 📣', '✅'); }
+
+  function downloadQR() { showToast('QR Code download started (right-click the image to save).', '📱'); }
+
+  /* ─── Toast ───────────────────────────────────────────────────────── */
+  let toastTimer;
+  function showToast(msg, icon = '✅') {
+    clearTimeout(toastTimer);
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    document.getElementById('toast-icon').textContent = icon;
+    t.classList.add('show');
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  /* ─── Init ────────────────────────────────────────────────────────── */
+  document.addEventListener('DOMContentLoaded', () => {
+    renderRSVP(rsvpData);
+    renderWishes();
+  });
+</script>
+</body>
+</html>
